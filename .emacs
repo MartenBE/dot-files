@@ -66,7 +66,7 @@
     (scroll-bar-mode -1)
     (show-paren-mode 1) ; Licht overeenkomstige haakjes op
     (tool-bar-mode -1) ; Geen toolbar
-    (global-visual-line-mode 1)
+    (global-visual-line-mode t)
     (defun display-tilde-empty-line ()
         (setq-default indicate-empty-lines t)
         (define-fringe-bitmap 'tilde [0 0 0 113 219 142 0 0] nil nil 'center)
@@ -422,6 +422,25 @@
         )
     )
 
+(use-package tabbar
+    :ensure t
+    :config
+    (progn
+        (setq tabbar-use-images nil)
+        (setq tabbar-buffer-groups-function (lambda () (list "All")))
+        (defun tabbar-add-tab (tabset object &optional append_ignored)
+            "Add to TABSET a tab with value OBJECT if there isn't one there yet. If the tab is added, it is added at the beginning of the tab list, unless the optional argument APPEND is non-nil, in which case it is added at the end."
+            (let ((tabs (tabbar-tabs tabset)))
+                (if (tabbar-get-tab object tabset)
+                    tabs
+                    (let ((tab (tabbar-make-tab object tabset)))
+                        (tabbar-set-template tabset nil)
+                        (set tabset (sort (cons tab tabs)
+                                        (lambda (a b) (string< (buffer-name (car a)) (buffer-name (car b))))))))))
+        (tabbar-mode t)
+        )
+    )
+
 (use-package spaceline-config
     :ensure spaceline
     :config
@@ -429,10 +448,10 @@
         (setq powerline-default-separator 'arrow) ;; alternates: arrow, arrow-fade, bar, box, brace, butt, chamfer, contour, curve, rounded, roundstub, slant, wave, zigzag, nil
         (spaceline-emacs-theme)
         (setq spaceline-highlight-face-func 'spaceline-highlight-face-modified)
-        (set-face-attribute 'spaceline-highlight-face nil :background "DarkGoldenRod")
-        (set-face-attribute 'spaceline-modified nil :background "DodgerBlue" :bold t)
-        (set-face-attribute 'spaceline-read-only nil :background "DimGray")
-        (set-face-attribute 'spaceline-unmodified nil :background "ForestGreen")
+        ;; (set-face-attribute 'spaceline-highlight-face nil :background "DarkGoldenRod")
+        ;; (set-face-attribute 'spaceline-modified nil :background "DodgerBlue" :bold t)
+        ;; (set-face-attribute 'spaceline-read-only nil :background "DimGray")
+        ;; (set-face-attribute 'spaceline-unmodified nil :background "ForestGreen")
         )
     )
 
@@ -775,7 +794,8 @@
 (define-key my-keys-minor-mode-map (kbd "M-,") 'ggtags-prev-mark)
 (define-key my-keys-minor-mode-map (kbd "M-.") 'ggtags-next-mark)
 (define-key my-keys-minor-mode-map (kbd "C-M-<mouse-1>") 'ggtags-find-tag-dwim)
-
+;; (define-key dired-mode-map (kbd "RET") 'dired-find-alternate-file)
+;; (define-key dired-mode-map (kbd "<mouse-1>") 'dired-mouse-find-alternate-file)
 (windmove-default-keybindings 'meta) ; Springen van venster met M-<up|left|down|right>
 (define-minor-mode my-keys-minor-mode
     "A minor mode so that my key settings override annoying major modes."
@@ -790,3 +810,4 @@
 (provide 'emacs)
 
 ;;; .emacs ends here
+(put 'dired-find-alternate-file 'disabled nil)
