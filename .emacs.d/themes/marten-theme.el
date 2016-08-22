@@ -17,7 +17,8 @@
     '(font-lock-type-face ((t (:foreground "#569cd6"))))
     '(font-lock-variable-name-face ((t (:foreground "#ff80ff"))))
     '(font-lock-warning-face ((t (:foreground "#ff0000" :bold ultra-bold))))
-    '(font-lock-function-name-face ((t (:foreground "#00bfff" :slant italic ))))
+    '(font-lock-function-name-face ((t (:foreground "#00bfff" :slant italic))))
+    '(font-lock-operator-face ((t (:foreground "#00ffff")))) ;; Must be defined manually
 
     '(hl-line ((t (:background "#292929"))))
 

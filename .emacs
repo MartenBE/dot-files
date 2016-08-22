@@ -382,6 +382,13 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+(defface font-lock-operator-face '((t ()))  "Face for highlighting operators." :group 'basic-faces)
+(font-lock-add-keywords 'c-mode '(("[-+/\*&|<>=]" 0 'font-lock-operator-face)))
+(font-lock-add-keywords 'c++-mode '(("[-+/\*&|<>=]" 0 'font-lock-operator-face)))
+(font-lock-add-keywords 'java-mode '(("[-+/\*&|<>=]" 0 'font-lock-operator-face)))
+
+(setq auto-revert-interval 1)
+
 (eval-when-compile
     (require 'use-package))
 
@@ -428,6 +435,7 @@
     (progn
         (setq tabbar-use-images nil)
         (setq tabbar-buffer-groups-function (lambda () (list "All")))
+        (setq tabbar-separator '(2))
         (defun tabbar-add-tab (tabset object &optional append_ignored)
             "Add to TABSET a tab with value OBJECT if there isn't one there yet. If the tab is added, it is added at the beginning of the tab list, unless the optional argument APPEND is non-nil, in which case it is added at the end."
             (let ((tabs (tabbar-tabs tabset)))
