@@ -66,6 +66,7 @@
     (scroll-bar-mode -1)
     (show-paren-mode 1) ; Licht overeenkomstige haakjes op
     (tool-bar-mode -1) ; Geen toolbar
+    (toggle-truncate-lines -1)
     (global-visual-line-mode t)
     (defun display-tilde-empty-line ()
         (setq-default indicate-empty-lines t)
@@ -81,7 +82,7 @@
         (setcdr (assq 'empty-line fringe-indicator-alist) 'tilde)
         (set-fringe-bitmap-face 'tilde 'font-lock-builtin-face)
         )
-    (display-tilde-empty-line)
+    ;;(display-tilde-empty-line)
     (setq next-line-add-newlines nil) ; Don't automatically add new lines when scrolling down at the bottom of a buffer
     (defalias 'yes-or-no-p 'y-or-n-p)  ; Nobody likes to have to type out the full yes or no when Emacs asks. Which it does often. Make it one character.
     (add-to-list 'default-frame-alist '(fullscreen . maximized)) ; Start maximized
@@ -305,7 +306,7 @@
                         (file-name-sans-extension file)
                         " "
                         file
-                        " -std=c++11 && "
+                        " -std=c++14 && "
                         executable))))))
 
 (add-hook 'c-mode-hook
@@ -383,9 +384,15 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (defface font-lock-operator-face '((t ()))  "Face for highlighting operators." :group 'basic-faces)
-(font-lock-add-keywords 'c-mode '(("[-+/\*&|<>=]" 0 'font-lock-operator-face)))
-(font-lock-add-keywords 'c++-mode '(("[-+/\*&|<>=]" 0 'font-lock-operator-face)))
-(font-lock-add-keywords 'java-mode '(("[-+/\*&|<>=]" 0 'font-lock-operator-face)))
+(font-lock-add-keywords 'c-mode '(("[-+/\*&|<>=!^~%]" 0 'font-lock-operator-face)))
+(font-lock-add-keywords 'c-mode '(("\\<[A-Z]+[A-Z_]+\\>" 0 'font-lock-constant-face))) ;; preprocessor_constant
+(font-lock-add-keywords 'c-mode '(("\\<0[xX][0-9A-Fa-f]+\\>" 0 'font-lock-constant-face))) ;; hexadecimal numbers
+(font-lock-add-keywords 'c-mode '(("\\<[\\-+]*[0-9]*\\.?[0-9]+\\([ulUL]+\\|[eE][\\-+]?[0-9]+\\)?\\>" 0 'font-lock-constant-face))) ;; integer/float/scientific numbers
+(font-lock-add-keywords 'c++-mode '(("[-+/\*&|<>=!^~%]" 0 'font-lock-operator-face)))
+(font-lock-add-keywords 'c++-mode '(("\\<[A-Z]+[A-Z_]+\\>" 0 'font-lock-constant-face))) ;; preprocessor_constant
+(font-lock-add-keywords 'c++-mode '(("\\<0[xX][0-9A-Fa-f]+\\>" 0 'font-lock-constant-face))) ;; hexadecimal numbers
+(font-lock-add-keywords 'c++-mode '(("\\<[\\-+]*[0-9]*\\.?[0-9]+\\([ulUL]+\\|[eE][\\-+]?[0-9]+\\)?\\>" 0 'font-lock-constant-face))) ;; integer/float/scientific numbers
+(font-lock-add-keywords 'java-mode '(("[-+/\*&|<>=!^~%]" 0 'font-lock-operator-face)))
 
 (setq auto-revert-interval 1)
 
@@ -429,25 +436,25 @@
         )
     )
 
-(use-package tabbar
-    :ensure t
-    :config
-    (progn
-        (setq tabbar-use-images nil)
-        (setq tabbar-buffer-groups-function (lambda () (list "All")))
-        (setq tabbar-separator '(2))
-        (defun tabbar-add-tab (tabset object &optional append_ignored)
-            "Add to TABSET a tab with value OBJECT if there isn't one there yet. If the tab is added, it is added at the beginning of the tab list, unless the optional argument APPEND is non-nil, in which case it is added at the end."
-            (let ((tabs (tabbar-tabs tabset)))
-                (if (tabbar-get-tab object tabset)
-                    tabs
-                    (let ((tab (tabbar-make-tab object tabset)))
-                        (tabbar-set-template tabset nil)
-                        (set tabset (sort (cons tab tabs)
-                                        (lambda (a b) (string< (buffer-name (car a)) (buffer-name (car b))))))))))
-        (tabbar-mode t)
-        )
-    )
+;; (use-package tabbar
+;;     :ensure t
+;;     :config
+;;     (progn
+;;         (setq tabbar-use-images nil)
+;;         (setq tabbar-buffer-groups-function (lambda () (list "All")))
+;;         (setq tabbar-separator '(2))
+;;         (defun tabbar-add-tab (tabset object &optional append_ignored)
+;;             "Add to TABSET a tab with value OBJECT if there isn't one there yet. If the tab is added, it is added at the beginning of the tab list, unless the optional argument APPEND is non-nil, in which case it is added at the end."
+;;             (let ((tabs (tabbar-tabs tabset)))
+;;                 (if (tabbar-get-tab object tabset)
+;;                     tabs
+;;                     (let ((tab (tabbar-make-tab object tabset)))
+;;                         (tabbar-set-template tabset nil)
+;;                         (set tabset (sort (cons tab tabs)
+;;                                         (lambda (a b) (string< (buffer-name (car a)) (buffer-name (car b))))))))))
+;;         (tabbar-mode t)
+;;         )
+;;     )
 
 (use-package spaceline-config
     :ensure spaceline
@@ -818,4 +825,3 @@
 (provide 'emacs)
 
 ;;; .emacs ends here
-(put 'dired-find-alternate-file 'disabled nil)
