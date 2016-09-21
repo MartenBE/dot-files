@@ -576,7 +576,8 @@
     :init (add-hook 'after-init-hook 'global-company-mode)
     :config
     (setq company-idle-delay .3
-        company-minimum-prefix-length 2)
+        company-minimum-prefix-length 2
+        )
     )
 
 (use-package company-c-headers
@@ -589,7 +590,8 @@
 (use-package flycheck
     :ensure t
     :defer t
-    :config (add-hook 'after-init-hook #'global-flycheck-mode))
+    :init (add-hook 'after-init-hook #'global-flycheck-mode)
+    )
 
 ;; (use-package magit
 ;;   :ensure t
