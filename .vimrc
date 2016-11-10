@@ -1,3 +1,27 @@
 
+" General
+
+set cul
+set number
+
+if has("gui_running")
+	if has("gui_win32")
+       set guifont=Consolas:h10:cANSI
+	else
+		set guifont=Inconsolata\ 12
+  endif
+endif
+
+colorscheme martijn-vim-colorscheme
+
+" Code specific
+
 syntax on
-set cul # highlight current line
+
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
+set noexpandtab
+
+set colorcolumn=110
+highlight ColorColumn ctermbg=darkgray
