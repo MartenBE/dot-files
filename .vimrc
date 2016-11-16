@@ -1,5 +1,5 @@
 
-" General
+"General
 
 set cul
 set number
@@ -12,9 +12,11 @@ if has("gui_running")
   endif
 endif
 
+"Syntax coloring
+
 colorscheme martijn-vim-colorscheme
 
-" Code specific
+"Code specific
 
 syntax on
 

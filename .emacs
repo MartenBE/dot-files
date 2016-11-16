@@ -538,6 +538,7 @@
     :config
     (setq company-idle-delay .3
         company-minimum-prefix-length 2
+        company-clang-arguments '("-std=c++11")
         )
     )
 
