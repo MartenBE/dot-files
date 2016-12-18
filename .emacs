@@ -57,17 +57,18 @@
 (package-initialize)
 
 (defun initialize-emacs-gui ()
-
     (if (eq system-type 'windows-nt) ;; windows
-        (progn
-            (set-frame-font "Consolas 10"))
+        (set-frame-font "Consolas 10")
         (set-frame-font "Inconsolata 10")) ;; linux
+    (setq-default line-spacing 1)
     (setq frame-title-format "%b - Emacs")
     (scroll-bar-mode -1)
     (show-paren-mode 1) ; Licht overeenkomstige haakjes op
     (tool-bar-mode -1) ; Geen toolbar
     (toggle-truncate-lines -1)
-    (global-visual-line-mode t)
+                                        ; (global-visual-line-mode t)
+    (setq scroll-conservatively 10000
+        scroll-preserve-screen-position t)
     (defun display-tilde-empty-line ()
         (setq-default indicate-empty-lines t)
         (define-fringe-bitmap 'tilde [0 0 0 113 219 142 0 0] nil nil 'center)
@@ -145,6 +146,7 @@
     )
 (my-personal-code-style)
 
+(global-auto-revert-mode t) ; When something changes a file, automatically refresh the buffer containing that file so they can't get out of sync.
 (setq make-backup-files nil)                                    ; Some people like to have them. I don't. Rather than pushing them to a folder, never to be used, just turn the whole thing off.
 (setq backup-inhibited t)                                       ; Disable backup
 (setq auto-save-default nil)                                    ; Disable auto save
@@ -472,6 +474,19 @@
     :config
     (progn
         (setq-local imenu-create-index-function #'ggtags-build-imenu-index)
+        (defun gtags-root-dir ()
+            "Returns GTAGS root directory or nil if doesn't exist."
+            (with-temp-buffer
+                (if (zerop (call-process "global" nil t nil "-pr"))
+                    (buffer-substring (point-min) (1- (point-max)))
+                    nil)))
+        (defun gtags-update ()
+            "Make GTAGS incremental update"
+            (call-process "global" nil nil nil "-u"))
+        (defun gtags-update-hook ()
+            (when (gtags-root-dir)
+                (gtags-update)))
+        (add-hook 'after-save-hook #'gtags-update-hook)
         )
     )
 
@@ -497,6 +512,28 @@
         (setq indent-guide-recursive t)
         (set-face-foreground 'indent-guide-face "#404040")
         (setq indent-guide-char "¦")))
+
+(use-package highlight-indentation
+    :ensure t
+    :defer t
+    :init (add-hook 'prog-mode-hook 'highlight-indentation-mode)
+    ;; :config
+    ;; (progn
+    ;;     (set-face-background 'highlight-indentation-face "#404040")
+    ;;     (set-face-background 'highlight-indentation-current-column-face "yellow")
+    ;;     )
+    )
+
+;; (use-package highlight-indent-guides
+;;     :ensure t
+;;     :defer t
+;;     :init (add-hook 'prog-mode-hook 'highlight-indent-guides-mode)
+;;     :config
+;;     (progn
+;;         (setq highlight-indent-guides-method 'character)
+;;         (setq highlight-indent-guides-character ?\|)
+;;         )
+;;     )
 
 (use-package web-mode
     :ensure t
@@ -538,7 +575,7 @@
     :config
     (setq company-idle-delay .3
         company-minimum-prefix-length 2
-        company-clang-arguments '("-std=c++11")
+        company-clang-arguments '("-std=gnu++11")
         )
     )
 
@@ -645,7 +682,6 @@
         (highlight-symbol-mode 1)
         )
     )
-
 
 (use-package rainbow-mode
     :ensure t
