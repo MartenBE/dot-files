@@ -54,6 +54,8 @@
 
 (setq gc-cons-threshold 100000000) ;; speed up by upping gc treshold
 
+;; (byte-recompile-directory (expand-file-name "~/.emacs.d") 0)
+
 (package-initialize)
 
 (defun initialize-emacs-gui ()
@@ -170,6 +172,8 @@
     (setq x-select-enable-clipboard t)          ; Cut/Copy fix Cua on Linux
     )
 (pretend-windows-cua)
+
+(setq font-lock-maximum-size 3000)
 
 ;; functions ===================================================================
 
@@ -315,9 +319,8 @@
 (package-initialize)
 (setq package-enable-at-startup nil)
 (setq package-archives '(("melpa" . "https://melpa.org/packages/")
-                            ("gnu" . "https://elpa.gnu.org/packages/")))
-;; ("elpa" . "https://tromey.com/elpa/")
-;; ("marmalade" . "https://marmalade-repo.org/packages/")
+                            ("gnu" . "https://elpa.gnu.org/packages/")
+                            ("marmalade" . "https://marmalade-repo.org/packages/")))
 
 ;; Bootstrap `use-package'
 (unless (package-installed-p 'use-package)
@@ -383,19 +386,19 @@
     (progn
         (global-nlinum-mode 1)
         (set-face-attribute 'linum nil :foreground "#2b91af")
-        ;; Preset width nlinum
-        (add-hook 'nlinum-mode-hook
-            (lambda ()
-                (unless (boundp 'nlinum--width)
-                    (setq nlinum--width
-                        (length (number-to-string
-                                    (count-lines (point-min) (point-max))
-                                    )
-                            )
-                        )
-                    )
-                )
-            )
+
+        ;;(setq nlinum-highlight-current-line 1)
+        ;;(set-face-attribute 'nlinum-current-line nil :foreground "yellow")
+
+        ;; Preset `nlinum-format' for minimum width.
+        (defun my-nlinum-mode-hook ()
+            (when nlinum-mode
+                (setq-local nlinum-format
+                    (concat "%" (number-to-string
+                                    ;; Guesstimate number of buffer lines.
+                                    (ceiling (log (max 1 (/ (buffer-size) 80)) 10)))
+                        "d"))))
+        (add-hook 'nlinum-mode-hook #'my-nlinum-mode-hook)
         )
     )
 
@@ -697,10 +700,10 @@
     :config
     (progn
         (setq shr-blocked-images ".*")
-        (setq eww-header-line-format "%u: %t")
+        ;;(setq eww-header-line-format "%u: %t")
         (setq shr-use-fonts nil)
         (set-face-attribute 'shr-link nil :foreground "#569cd6" :underline t)
-        (add-hook 'eww-after-render-hook 'my-set-eww-buffer-title)
+        ;;(add-hook 'eww-after-render-hook 'my-set-eww-buffer-title)
         )
     )
 
