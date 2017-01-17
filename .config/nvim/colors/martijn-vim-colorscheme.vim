@@ -35,6 +35,24 @@ highlight ColorColumn    ctermfg=darkgray
 
 " cterm colors
 " -----------------------------------------------------------------------------
+" 0 Black 
+" 1 DarkRed
+" 2 Green
+" 3 Brown, DarkYellow
+" 4 DarkBlue
+" 5 Magenta
+" 6 Cyan
+" 7 Grey
+" 8 DarkGrey
+" 9 Red
+" 10 Green
+" 11 Yellow
+" 12 DarkBlue
+" 13 DarkMagenta
+" 14 Cyan
+" 15 White
+
+
 " NR-16   NR-8    COLOR NAME 
 " 0       0       Black
 " 1       4       DarkBlue
