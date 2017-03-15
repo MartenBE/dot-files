@@ -8,22 +8,22 @@ endif
 
 let g:colors_name = 'martijn-vim-colorscheme'
 
-highlight Normal         ctermfg=7 ctermbg=0 guifg=#bebebe guibg=#1e1e1e gui=none
-highlight CursorLine     guibg=#292929 gui=none
-highlight LineNr         ctermfg=8 guifg=#2b91af gui=none
-highlight Constant       ctermfg=3 guifg=#ee8262 gui=none
-highlight String         ctermfg=1 guifg=#ff4646 gui=none
-highlight Character      ctermfg=1 guifg=#ff4646 gui=none
-highlight Boolean        ctermfg=3 guibg=#569cd6 gui=none
-highlight Comment        ctermfg=2 guifg=#228b22 gui=none
-highlight PreProc        ctermfg=8 guifg=#9b9b9b gui=none
-highlight Type           ctermfg=12 guifg=#569cd6 gui=none
-highlight Statement      ctermfg=12 guifg=#569cd6 gui=none
-highlight Identifier     ctermfg=3 guifg=#ff80ff gui=none
-highlight Function       ctermfg=1 guifg=#00bfff gui=none
-highlight Error          ctermbg=12 guifg=#ff0000 gui=none
-highlight Visual         ctermfg=15 ctermbg=12 guibg=#0e4583 gui=none
-highlight ColorColumn    ctermfg=darkgray
+highlight Normal        ctermfg=7 ctermbg=0 guifg=#bebebe guibg=#1e1e1e gui=none
+highlight CursorLine    guibg=#292929 gui=none
+highlight LineNr        ctermfg=8 guifg=#2b91af gui=none
+highlight Constant      ctermfg=3 guifg=#ee8262 gui=none
+highlight String        ctermfg=1 guifg=#ff4646 gui=none
+highlight Character     ctermfg=1 guifg=#ff4646 gui=none
+highlight Boolean       ctermfg=3 guibg=#569cd6 gui=none
+highlight Comment       ctermfg=2 guifg=#228b22 gui=none
+highlight PreProc       ctermfg=8 guifg=#9b9b9b gui=none
+highlight Type          ctermfg=12 guifg=#569cd6 gui=none
+highlight Statement     ctermfg=12 guifg=#569cd6 gui=none
+highlight Identifier    ctermfg=3 guifg=#ff80ff gui=none
+highlight Function      ctermfg=1 guifg=#00bfff gui=none
+highlight Error         ctermbg=12 guifg=#ff0000 gui=none
+highlight Visual        ctermfg=15 ctermbg=12 guibg=#0e4583 gui=none
+highlight VertSplit     ctermfg=8 ctermbg=0 
 
 " gui=...
 " -----------------------------------------------------------------------------
