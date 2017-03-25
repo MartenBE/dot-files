@@ -18,6 +18,7 @@ colorscheme martijn-vim-colorscheme
 
 syntax on
 
+" http://vim.wikia.com/wiki/VimTip83
 set tabstop=4
 set softtabstop=4
 set shiftwidth=4
@@ -41,13 +42,15 @@ autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current 
 
 let mapleader="\<SPACE>"
 
-nmap <silent> <leader>ev :e $MYVIMRC<CR> " Quickly edit the vimrc file
-nmap <silent> <leader>sv :so $MYVIMRC<CR> " Quickly reload the vimrc file>
+nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
+nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
 
 map <Leader>tn :NERDTreeToggle<CR>
 map <Leader>tm :MinimapToggle<CR>
 map <Leader>c :TComment<CR>
 map <Leader>tig :IndentGuidesToggle<CR>
+
+map <Leader>f mzgg=G`z
 
 " *** syntastic ***************************************************************
 " set statusline+=%#warningmsg#
