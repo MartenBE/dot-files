@@ -33,6 +33,8 @@ call plug#begin('~/.config/nvim/plugged')
     Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' }
     Plug 'Yggdroot/indentLine'
     Plug 'tomtom/tcomment_vim'
+    Plug 'Valloric/YouCompleteMe'
+    Plug 'djoshea/vim-autoread'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -48,9 +50,11 @@ nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
 map <Leader>tn :NERDTreeToggle<CR>
 map <Leader>tm :MinimapToggle<CR>
 map <Leader>c :TComment<CR>
+map <Leader>cb :TCommentBlock<CR>
 map <Leader>tig :IndentGuidesToggle<CR>
 
 map <Leader>f mzgg=G`z
+map <Leader><Tab> :bNext<CR>
 
 " *** syntastic ***************************************************************
 " set statusline+=%#warningmsg#
@@ -77,4 +81,6 @@ autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isT
 
 " *** tcomment ****************************************************************
 
+" *** YouCompleteMe ***********************************************************
 
+let g:ycm_global_ycm_extra_conf = $XDG_CONFIG_HOME . '/nvim/plugged/YouCompleteMe/third_party/ycmd/cpp/ycm/.ycm_extra_conf.py'
