@@ -1,5 +1,9 @@
 
 " set $XDG_CONFIG_HOME to ~/.config
+let $NVIM_TUI_ENABLE_TRUE_COLOR=1
+if $COLORTERM ==? "truecolor"
+    set termguicolors
+endif
 
 set ruler " show current row and column
 set number " show line numbers
@@ -13,6 +17,7 @@ set gdefault
 set hidden " Hides buffers instead of closing them
 set nobackup
 set noswapfile
+set clipboard+=unnamedplus
 
 colorscheme martijn-vim-colorscheme
 
@@ -27,14 +32,14 @@ set expandtab
 set colorcolumn=80
 
 call plug#begin('~/.config/nvim/plugged')
-    Plug 'vim-syntastic/syntastic'
     Plug 'vim-airline/vim-airline'
     Plug 'vim-airline/vim-airline-themes'
-    Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' }
+    Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' } " filetree
     Plug 'Yggdroot/indentLine'
     Plug 'tomtom/tcomment_vim'
-    Plug 'Valloric/YouCompleteMe'
-    Plug 'djoshea/vim-autoread'
+    Plug 'Valloric/YouCompleteMe' " syntax
+    Plug 'djoshea/vim-autoread' " auto-update changed files
+    Plug 'bronson/vim-trailing-whitespace'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -47,24 +52,10 @@ let mapleader="\<SPACE>"
 nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
 nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
 
-map <Leader>tn :NERDTreeToggle<CR>
-map <Leader>tm :MinimapToggle<CR>
-map <Leader>c :TComment<CR>
-map <Leader>cb :TCommentBlock<CR>
-map <Leader>tig :IndentGuidesToggle<CR>
-
-map <Leader>f mzgg=G`z
-map <Leader><Tab> :bNext<CR>
-
-" *** syntastic ***************************************************************
-" set statusline+=%#warningmsg#
-" set statusline+=%{SyntasticStatuslineFlag()}
-" set statusline+=%*
-
-" let g:syntastic_always_populate_loc_list = 1
-" let g:syntastic_auto_loc_list = 1
-" let g:syntastic_check_on_open = 1
-" let g:syntastic_check_on_wq = 0
+nmap <Leader>s :split
+nmap <Leader>v :vsplit
+map <Leader>f mzgg=G`z " Format buffer
+nmap <Leader><Tab> :bNext<CR>
 
 " *** vim-airline *************************************************************
 
@@ -79,8 +70,25 @@ let NERDTreeShowHidden=1 " Show hidden files
 " autocmd vimenter * NERDTree " Show tree on boot
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif " Close vim if tree is the last open window
 
+map <Leader>tn :NERDTreeToggle<CR>
+
+" *** indentLine **************************************************************
+
+map <Leader>tig :IndentGuidesToggle<CR>
+
 " *** tcomment ****************************************************************
+
+map <Leader>c :TComment<CR>
+map <Leader>cb :TCommentBlock<CR>
 
 " *** YouCompleteMe ***********************************************************
 
 let g:ycm_global_ycm_extra_conf = $XDG_CONFIG_HOME . '/nvim/plugged/YouCompleteMe/third_party/ycmd/cpp/ycm/.ycm_extra_conf.py'
+
+map <Leader>gd :YouCompleteMe GoToDefinition<CR>
+map <Leader>gd :YouCompleteMe GoToDeclaration<CR>
+
+" *** vim-trailing-whitespace *************************************************
+
+map <Leader>dw :FixWhitespace<CR>
+
