@@ -37,9 +37,10 @@ call plug#begin('~/.config/nvim/plugged')
     Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' } " filetree
     Plug 'Yggdroot/indentLine'
     Plug 'tomtom/tcomment_vim'
-    Plug 'Valloric/YouCompleteMe' " syntax
+    " Plug 'Valloric/YouCompleteMe' " syntax
     Plug 'djoshea/vim-autoread' " auto-update changed files
     Plug 'bronson/vim-trailing-whitespace'
+    Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -47,7 +48,10 @@ autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current 
 " *** keymap ******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
 
-let mapleader="\<SPACE>"
+let mapleader = "\<SPACE>"
+" let commandkey = :
+" noremap ; :
+" noremap : ;
 
 nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
 nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
@@ -60,9 +64,9 @@ nmap <Leader><Tab> :bNext<CR>
 " *** vim-airline *************************************************************
 
 " let g:airline#extensions#tabline#enabled = 1
-let g:airline_theme='jellybeans'
+let g:airline_theme = 'jellybeans'
 let g:airline_symbols_ascii = 1
-let g:airline_detect_modified=1
+let g:airline_detect_modified = 1
 
 " *** nerdtree ****************************************************************
 
@@ -81,12 +85,18 @@ map <Leader>tig :IndentGuidesToggle<CR>
 map <Leader>c :TComment<CR>
 map <Leader>cb :TCommentBlock<CR>
 
+" *** deoplete ****************************************************************
+
+" $ cflags -R -V . --fields+=language (???)
+
+let g:deoplete#enable_at_startup = 1
+
 " *** YouCompleteMe ***********************************************************
 
-let g:ycm_global_ycm_extra_conf = $XDG_CONFIG_HOME . '/nvim/plugged/YouCompleteMe/third_party/ycmd/cpp/ycm/.ycm_extra_conf.py'
+"let g:ycm_global_ycm_extra_conf = $XDG_CONFIG_HOME . '/nvim/plugged/YouCompleteMe/third_party/ycmd/cpp/ycm/.ycm_extra_conf.py'
 
-map <Leader>gd :YouCompleteMe GoToDefinition<CR>
-map <Leader>gd :YouCompleteMe GoToDeclaration<CR>
+"map <Leader>gd :YouCompleteMe GoToDefinition<CR>
+"map <Leader>gd :YouCompleteMe GoToDeclaration<CR>
 
 " *** vim-trailing-whitespace *************************************************
 

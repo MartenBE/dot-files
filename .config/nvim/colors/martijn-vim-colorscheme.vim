@@ -8,7 +8,7 @@ endif
 
 let g:colors_name = 'martijn-vim-colorscheme'
 
-highlight Normal        ctermfg=7 ctermbg=0 guifg=#bebebe guibg=#1e1e1e gui=none cterm=none
+highlight Normal        ctermfg=7 ctermbg=0 guifg=#cecece guibg=#1e1e1e gui=none cterm=none
 highlight Comment       ctermfg=2 guifg=#228b22 gui=none cterm=none
 
 highlight Constant      ctermfg=3 guifg=#ee8262 gui=none cterm=none
