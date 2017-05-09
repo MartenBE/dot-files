@@ -41,6 +41,7 @@ call plug#begin('~/.config/nvim/plugged')
     Plug 'djoshea/vim-autoread' " auto-update changed files
     Plug 'bronson/vim-trailing-whitespace'
     Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
+    Plug 'vim-scripts/occur.vim'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -56,10 +57,11 @@ let mapleader = "\<SPACE>"
 nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
 nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
 
-nmap <Leader>s :split
-nmap <Leader>v :vsplit
+nmap <Leader>s :split<CR>
+nmap <Leader>v :vsplit<CR>
 map <Leader>f mzgg=G`z " Format buffer
-nmap <Leader><Tab> :bNext<CR>
+nmap <Leader><Tab> :bn<CR>
+nmap <Leader>d :bd<CR>
 
 " *** vim-airline *************************************************************
 
