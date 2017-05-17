@@ -2,4 +2,5 @@
 [user]
 	name = MartenBE
 	email = martijn.saelens@protonmail.com
-
+[alias]
+    tree = log --all --decorate --oneline --graph
