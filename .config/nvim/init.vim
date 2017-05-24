@@ -29,7 +29,8 @@ set softtabstop=4
 set shiftwidth=4
 set expandtab
 
-set colorcolumn=80
+let &colorcolumn="80,120" " Highlights the last column
+" let &colorcolumn="80," . join(range(120, 999), ",") " Highlights everything past 120
 
 call plug#begin('~/.config/nvim/plugged')
     Plug 'vim-airline/vim-airline'
