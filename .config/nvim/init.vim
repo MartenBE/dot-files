@@ -108,9 +108,11 @@ map <Leader>dw :FixWhitespace<CR>
 " *** Custom functions *********************************************************
 
 function! DrawHRule(end_column)
-    let l:char = input("Enter character for horizontal rule: ")
-    let l:length = a:end_column - col("$") + 1
-    let l:hr = repeat(l:char, l:length)
+    let l:fillstr = input("Enter character for horizontal rule: ")
+    let l:length = a:end_column - col("$") + 1 " Amount of chars to fill
+    let l:amount_of_full_fillstr = float2nr(floor(l:length / strlen(l:fillstr))) " amount of full length fillstrings
+    let l:part_of_fillstr = strpart(l:fillstr, 0, (l:length % strlen(l:fillstr))) " first part of fillstring to append, so that all chars to fill are filled
+    let l:hr = repeat(l:fillstr, l:amount_of_full_fillstr) . l:part_of_fillstr
     let l:current_line = getline('.')
     let l:appended_line = l:current_line . l:hr
     call setline('.', l:appended_line)
