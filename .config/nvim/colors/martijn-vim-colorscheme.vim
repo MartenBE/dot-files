@@ -29,72 +29,122 @@ highlight Operator      ctermfg=14 guifg=#00ffff gui=none cterm=none
 highlight Keyword       ctermfg=12 guifg=#569cd6 gui=none cterm=none
 highlight Exception     ctermfg=12 guifg=#569cd6 gui=none cterm=none
 
-
-
-
-
-
-
-
-highlight CursorLine    guibg=#292929 gui=none
-highlight LineNr        ctermfg=8 guifg=#2b91af gui=none
-highlight Boolean       ctermfg=3 guibg=#569cd6 gui=none
 highlight PreProc       ctermfg=8 guifg=#9b9b9b gui=none
+highlight Include       ctermfg=8 guifg=#9b9b9b gui=none
+highlight Define        ctermfg=8 guifg=#9b9b9b gui=none
+highlight Macro         ctermfg=8 guifg=#9b9b9b gui=none
+highlight PreCondit     ctermfg=8 guifg=#9b9b9b gui=none
+
 highlight Type          ctermfg=12 guifg=#569cd6 gui=none
+highlight StorageClass  ctermfg=12 guifg=#569cd6 gui=none
+highlight Structure     ctermfg=12 guifg=#569cd6 gui=none
+highlight Typedef       ctermfg=12 guifg=#569cd6 gui=none
 
-highlight Error         ctermbg=12 guifg=#ff0000 gui=none
-highlight Visual        ctermfg=15 ctermbg=12 guibg=#0e4583 gui=none
-highlight VertSplit     ctermfg=8 ctermbg=0 
+" *Special	any special symbol
+"  SpecialChar	special character in a constant
+"  Tag		you can use CTRL-] on this
+"  Delimiter	character that needs attention
+"  SpecialComment	special things inside a comment
+"  Debug		debugging statements
 
-"   *Comment	any comment
+" *Underlined	text that stands out, HTML links
+
+" *Ignore		left blank, hidden  |hl-Ignore|
+
+" *Error		any erroneous construct
+
+" *Todo		anything that needs extra attention; mostly the keywords TODO FIXME and XXX
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+" These are the default highlighting groups.  These groups are used by the
+" 'highlight' option default.  Note that the highlighting depends on the value
+" of 'background'.  You can see the current settings with the ":highlight"
+" command.
+" ColorColumn	used for the columns set with 'colorcolumn'
+" Conceal		placeholder characters substituted for concealed
+" 		text (see 'conceallevel')
+" Cursor		the character under the cursor
+" CursorIM	like Cursor, but used when in IME mode |CursorIM|
+" CursorColumn	the screen column that the cursor is in when 'cursorcolumn' is set
+" CursorLine	the screen line that the cursor is in when 'cursorline' is set
+
+highlight CursorLine guibg=#292929 gui=none
+
+" Directory	directory names (and other special names in listings)
+" DiffAdd		diff mode: Added line |diff.txt|
+" DiffChange	diff mode: Changed line |diff.txt|
+" DiffDelete	diff mode: Deleted line |diff.txt|
+" DiffText	diff mode: Changed text within a changed line |diff.txt|
+" EndOfBuffer	filler lines (~) after the end of the buffer.
+" 		By default, this is highlighted like |hl-NonText|.
+" TermCursor	cursor in a focused terminal
+" TermCursorNC	cursor in an unfocused terminal
+" ErrorMsg	error messages on the command line
+" VertSplit	the column separating vertically split windows
+" Folded		line used for closed folds
+" FoldColumn	'foldcolumn'
+" SignColumn	column where |signs| are displayed
+" IncSearch	'incsearch' highlighting; also used for the text replaced with ":s///c"
+" Substitute	|:substitute| replacement text highlighting
+" LineNr		Line number for ":number" and ":#" commands, and when 'number' or 'relativenumber' option is set.
+
+highlight LineNr ctermfg=8 guifg=#2b91af gui=none
+
+" CursorLineNr	Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line.
+" MatchParen	The character under the cursor or just before it, if it is a paired bracket, and its match. |pi_paren.txt|
+" ModeMsg		'showmode' message (e.g., "-- INSERT --")
+" MoreMsg		|more-prompt|
+" NonText		'@' at the end of the window, characters from 'showbreak' and other characters that do not really exist in the text 
+" 		(e.g., ">" displayed when a double-wide character doesn't fit at the end of the line). See also |hl-EndOfBuffer|.
+highlight NonText guifg=#9b9b9b gui=none
+" Normal		normal text
+" Pmenu		Popup menu: normal item.
+" PmenuSel	Popup menu: selected item.
+" PmenuSbar	Popup menu: scrollbar.
+" PmenuThumb	Popup menu: Thumb of the scrollbar.
+" Question	|hit-enter| prompt and yes/no questions
+" QuickFixLine	Current |quickfix| item in the quickfix window. Combined with |hl-CursorLine| when the cursor is there.
+" Search		Last search pattern highlighting (see 'hlsearch').  Also used for similar items that need to stand out.
+" SpecialKey	Unprintable characters: text displayed differently from what it really is. But not 'listchars' whitespace. |hl-Whitespace|
+" SpellBad	Word that is not recognized by the spellchecker. |spell| Combined with the highlighting used otherwise.
+" SpellCap	Word that should start with a capital. |spell| Combined with the highlighting used otherwise.
+" SpellLocal	Word that is recognized by the spellchecker as one that is used in another region. |spell| Combined with the highlighting used otherwise.
+" SpellRare	Word that is recognized by the spellchecker as one that is hardly ever used. |spell| Combined with the highlighting used otherwise.
+" StatusLine	status line of current window
+" StatusLineNC	status lines of not-current windows
+" 		Note: if this is equal to "StatusLine" Vim will use "^^^" in
+" 		the status line of the current window.
+" TabLine		tab pages line, not active tab page label
+" TabLineFill	tab pages line, where there are no labels
+" TabLineSel	tab pages line, active tab page label
+" Title		titles for output from ":set all", ":autocmd" etc.
+" Visual		Visual mode selection
+" WarningMsg	warning messages
+" Whitespace	"nbsp", "space", "tab" and "trail" in 'listchars'
+" WildMenu	current match in 'wildmenu' completion
 "
-" 	*Constant	any constant
-" 	 String		a string constant: "this is a string"
-" 	 Character	a character constant: 'c', '\n'
-" 	 Number		a number constant: 234, 0xff
-" 	 Boolean	a boolean constant: TRUE, false
-" 	 Float		a floating point constant: 2.3e10
+" The 'statusline' syntax allows the use of 9 different highlights in the
+" statusline and ruler (via 'rulerformat').  The names are User1 to User9.
 "
-" 	*Identifier	any variable name
-" 	 Function	function name (also: methods for classes)
+" For the GUI you can use the following groups to set the colors for the menu,
+" scrollbars and tooltips.  They don't have defaults.  This doesn't work for the
+" Win32 GUI.  Only three highlight arguments have any effect here: font, guibg,
+" and guifg.
 "
-" 	*Statement	any statement
-" 	 Conditional	if, then, else, endif, switch, etc.
-" 	 Repeat		for, do, while, etc.
-" 	 Label		case, default, etc.
-" 	 Operator	"sizeof", "+", "*", etc.
-" 	 Keyword	any other keyword
-" 	 Exception	try, catch, throw
+" Menu		Current font, background and foreground colors of the menus.  Also used for the toolbar.
+" 		Applicable highlight arguments: font, guibg, guifg.
 "
-" 	*PreProc	generic Preprocessor
-" 	 Include	preprocessor #include
-" 	 Define		preprocessor #define
-" 	 Macro		same as Define
-" 	 PreCondit	preprocessor #if, #else, #endif, etc.
+" Scrollbar	Current background and foreground of the main window's scrollbars.
+" 		Applicable highlight arguments: guibg, guifg.
 "
-" 	*Type		int, long, char, etc.
-" 	 StorageClass	static, register, volatile, etc.
-" 	 Structure	struct, union, enum, etc.
-" 	 Typedef	A typedef
+" Tooltip		Current font, background and foreground of the tooltips.
+" 		Applicable highlight arguments: font, guibg, guifg.
 "
-" 	*Special	any special symbol
-" 	 SpecialChar	special character in a constant
-" 	 Tag		you can use CTRL-] on this
-" 	 Delimiter	character that needs attention
-" 	 SpecialComment	special things inside a comment
-" 	 Debug		debugging statements
 "
-" 	*Underlined	text that stands out, HTML links
-"
-" 	*Ignore		left blank, hidden  |hl-Ignore|
-"
-" 	*Error		any erroneous construct
-"
-" 	*Todo		anything that needs extra attention; mostly the
-" 			keywords TODO FIXME and XXX
-"
-" -----------------------------------------------------------------------------
-"
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
 " gui=...
 " -----------------------------------------------------------------------------
 " bold
