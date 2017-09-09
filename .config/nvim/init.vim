@@ -18,17 +18,24 @@ set hidden " Hides buffers instead of closing them
 set nobackup
 set noswapfile
 set clipboard+=unnamedplus
+set breakindent " https://bluz71.github.io/2017/05/15/vim-tips-tricks.html
+set showbreak=░░░░ " →
+set splitbelow " Open new split panes to right and bottom, which feels more natural than Vim’s default
+set splitright
 
 colorscheme martijn-vim-colorscheme
 
 syntax on
+
+" For showing whitespace characters
+set listchars=tab:»\ ,space:•,eol:¶
 
 " http://vim.wikia.com/wiki/VimTip83
 set tabstop=4
 set softtabstop=4
 set shiftwidth=4
 set expandtab
-
+"
 let &colorcolumn="80,120" " Highlights the last column
 " let &colorcolumn="80," . join(range(120, 999), ",") " Highlights everything past 120
 
@@ -38,11 +45,12 @@ call plug#begin('~/.config/nvim/plugged')
     Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' } " filetree
     Plug 'Yggdroot/indentLine'
     Plug 'tomtom/tcomment_vim'
-    " Plug 'Valloric/YouCompleteMe' " syntax
     Plug 'djoshea/vim-autoread' " auto-update changed files
     Plug 'bronson/vim-trailing-whitespace'
     Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
     Plug 'vim-scripts/occur.vim'
+    Plug 'rhysd/vim-clang-format'
+    " Plug 'alvan/vim-closetag'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -51,9 +59,6 @@ autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current 
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
 
 let mapleader = "\<SPACE>"
-" let commandkey = :
-" noremap ; :
-" noremap : ;
 
 nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
 nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
@@ -63,6 +68,7 @@ nmap <Leader>v :vsplit<CR>
 map <Leader>f mzgg=G`z " Format buffer
 nmap <Leader><Tab> :bn<CR>
 nmap <Leader>d :bd<CR>
+nmap <Leader>tws :set list!<CR> " Toggle view whitespace
 
 " *** vim-airline **************************************************************
 
@@ -76,12 +82,16 @@ let g:airline_detect_modified = 1
 let NERDTreeShowHidden=1 " Show hidden files
 " autocmd vimenter * NERDTree " Show tree on boot
 autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif " Close vim if tree is the last open window
-
+"
 map <Leader>tn :NERDTreeToggle<CR>
 
 " *** indentLine ***************************************************************
 
 map <Leader>tig :IndentGuidesToggle<CR>
+
+" https://vi.stackexchange.com/questions/12520/markdown-in-neovim-which-plugin-sets-conceallevel-2/12521#12521
+autocmd FileType markdown let g:indentLine_enabled=0
+autocmd FileType json let g:indentLine_enabled=0
 
 " *** tcomment *****************************************************************
 
@@ -90,20 +100,45 @@ map <Leader>cb :TCommentBlock<CR>
 
 " *** deoplete *****************************************************************
 
-" $ cflags -R -V . --fields+=language (???)
+" $ cflags -R -V .
 
 let g:deoplete#enable_at_startup = 1
-
-" *** YouCompleteMe ************************************************************
-
-"let g:ycm_global_ycm_extra_conf = $XDG_CONFIG_HOME . '/nvim/plugged/YouCompleteMe/third_party/ycmd/cpp/ycm/.ycm_extra_conf.py'
-
-"map <Leader>gd :YouCompleteMe GoToDefinition<CR>
-"map <Leader>gd :YouCompleteMe GoToDeclaration<CR>
 
 " *** vim-trailing-whitespace **************************************************
 
 map <Leader>dw :FixWhitespace<CR>
+
+" *** clangformat **************************************************************
+
+autocmd FileType c,cpp,objc vnoremap <buffer><Leader>cf :ClangFormat<CR>
+
+" https://github.com/rhysd/vim-clang-format
+let g:clang_format#style_options = {
+    \ "Standard" : "C++11",
+    \ "AccessModifierOffset" : -4,
+    \ "AllowShortBlocksOnASingleLine" : "false",
+    \ "AllowShortIfStatementsOnASingleLine" : "false",
+    \ "AllowShortLoopsOnASingleLine" : "false",
+    \ "AlignTrailingComments" : "false",
+    \ "BinPackArguments" : "false",
+    \ "BinPackParameters" : "false",
+    \ "BreakBeforeBinaryOperators" : "All",
+    \ "BreakBeforeBraces" : "Allman",
+    \ "BreakBeforeTernaryOperators" : "true",
+    \ "BreakStringLiterals" : "false",
+    \ "ColumnLimit" : 120,
+    \ "ContinuationIndentWidth" : 8,
+    \ "IndentWidth" : 4,
+    \ "PointerAlignment" : "Left",
+    \ "SpaceAfterCStyleCast" : "true",
+    \ "SpacesBeforeTrailingComments" : 1 }
+
+" *** vim-closetag *************************************************************
+
+" filenames like *.xml, *.html, *.xhtml, ...
+" Then after you press <kbd>&gt;</kbd> in these files, this plugin will try to close the current tag.
+
+let g:closetag_filenames = '*.html,*.xhtml,*.phtml'
 
 " *** Custom functions *********************************************************
 
