@@ -1,6 +1,6 @@
 # This is Git's per-user configuration file.
 [user]
-	name = MartenBE
-	email = martijn.saelens@protonmail.com
+    name = MartenBE
+    email = martijn.saelens@protonmail.com
 [alias]
-    tree = log --all --decorate --oneline --graph
+    tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(green)(%cr)%Creset %C(bold blue)<%an>%Creset' --graph

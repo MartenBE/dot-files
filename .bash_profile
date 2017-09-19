@@ -13,6 +13,12 @@ export PATH
 XDG_CONFIG_HOME=~/.config
 export XDG_CONFIG_HOME
 
+TERMINAL=tilix
+export TERMINAL
+
+EDITOR=nvim
+export EDITOR
+
 # LANG 	Defines all locale settings at once, while allowing further individual customization via the LC_* settings below.
 LANG=en_US.UTF-8
 

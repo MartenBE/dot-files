@@ -50,7 +50,6 @@ call plug#begin('~/.config/nvim/plugged')
     Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
     Plug 'vim-scripts/occur.vim'
     Plug 'rhysd/vim-clang-format'
-    " Plug 'alvan/vim-closetag'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -91,7 +90,8 @@ map <Leader>tig :IndentGuidesToggle<CR>
 
 " https://vi.stackexchange.com/questions/12520/markdown-in-neovim-which-plugin-sets-conceallevel-2/12521#12521
 autocmd FileType markdown let g:indentLine_enabled=0
-autocmd FileType json let g:indentLine_enabled=0
+autocmd FileType json let g:indentLine_enabled=0let
+let g:tex_conceal = ""
 
 " *** tcomment *****************************************************************
 
