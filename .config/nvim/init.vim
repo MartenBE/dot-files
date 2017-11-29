@@ -40,19 +40,34 @@ let &colorcolumn="80,120" " Highlights the last column
 " let &colorcolumn="80," . join(range(120, 999), ",") " Highlights everything past 120
 
 call plug#begin('~/.config/nvim/plugged')
-    Plug 'vim-airline/vim-airline'
-    Plug 'vim-airline/vim-airline-themes'
-    Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' } " filetree
-    Plug 'Yggdroot/indentLine'
-    Plug 'tomtom/tcomment_vim'
-    Plug 'djoshea/vim-autoread' " auto-update changed files
-    Plug 'bronson/vim-trailing-whitespace'
-    Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
-    Plug 'vim-scripts/occur.vim'
-    Plug 'rhysd/vim-clang-format'
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' } " filetree
+Plug 'Yggdroot/indentLine'
+Plug 'tomtom/tcomment_vim'
+Plug 'djoshea/vim-autoread' " auto-update changed files
+Plug 'bronson/vim-trailing-whitespace'
+Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
+Plug 'vim-scripts/occur.vim'
+Plug 'rhysd/vim-clang-format'
+Plug 'craigemery/vim-autotag'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
+
+" Disable arrow keys
+" no <down> <Nop>
+" no <left> <Nop>
+" no <right> <Nop>
+" no <up> <Nop>
+" ino <down> <Nop>
+" ino <left> <Nop>
+" ino <right> <Nop>
+" ino <up> <Nop>
+" vno <down> <Nop>
+" vno <left> <Nop>
+" vno <right> <Nop>
+" vno <up> <Nop>
 
 " *** keymap *******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
@@ -69,6 +84,10 @@ nmap <Leader><Tab> :bn<CR>
 nmap <Leader>d :bd<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
 
+
+let g:html_indent_script1 = "inc"
+let g:html_indent_style1 = "inc"
+let g:html_indent_inctags = "html,body,head"
 " *** vim-airline **************************************************************
 
 let g:airline#extensions#tabline#enabled = 1
@@ -110,28 +129,31 @@ map <Leader>dw :FixWhitespace<CR>
 
 " *** clangformat **************************************************************
 
-autocmd FileType c,cpp,objc vnoremap <buffer><Leader>cf :ClangFormat<CR>
+autocmd FileType c,cpp,objc nnoremap <buffer><Leader>f :ClangFormat<CR>
+autocmd FileType c,cpp,objc vnoremap <buffer><Leader>f :ClangFormat<CR>
 
 " https://github.com/rhysd/vim-clang-format
 let g:clang_format#style_options = {
-    \ "Standard" : "C++11",
-    \ "AccessModifierOffset" : -4,
-    \ "AllowShortBlocksOnASingleLine" : "false",
-    \ "AllowShortIfStatementsOnASingleLine" : "false",
-    \ "AllowShortLoopsOnASingleLine" : "false",
-    \ "AlignTrailingComments" : "false",
-    \ "BinPackArguments" : "false",
-    \ "BinPackParameters" : "false",
-    \ "BreakBeforeBinaryOperators" : "All",
-    \ "BreakBeforeBraces" : "Allman",
-    \ "BreakBeforeTernaryOperators" : "true",
-    \ "BreakStringLiterals" : "false",
-    \ "ColumnLimit" : 120,
-    \ "ContinuationIndentWidth" : 8,
-    \ "IndentWidth" : 4,
-    \ "PointerAlignment" : "Left",
-    \ "SpaceAfterCStyleCast" : "true",
-    \ "SpacesBeforeTrailingComments" : 1 }
+            \ "Standard" : "C++11",
+            \ "AccessModifierOffset" : -4,
+            \ "AllowShortBlocksOnASingleLine" : "false",
+            \ "AllowShortFunctionsOnASingleLine" : "None",
+            \ "AllowShortIfStatementsOnASingleLine" : "false",
+            \ "AllowShortLoopsOnASingleLine" : "false",
+            \ "AlignTrailingComments" : "false",
+            \ "BinPackArguments" : "false",
+            \ "BinPackParameters" : "false",
+            \ "BreakBeforeBinaryOperators" : "All",
+            \ "BreakBeforeBraces" : "Allman",
+            \ "BreakBeforeTernaryOperators" : "true",
+            \ "BreakStringLiterals" : "false",
+            \ "ColumnLimit" : 120,
+            \ "ContinuationIndentWidth" : 8,
+            \ "IndentWidth" : 4,
+            \ "DerivePointerAlignment" : "false",
+            \ "PointerAlignment" : "Left",
+            \ "SpaceAfterCStyleCast" : "true",
+            \ "SpacesBeforeTrailingComments" : 1 }
 
 " *** vim-closetag *************************************************************
 
