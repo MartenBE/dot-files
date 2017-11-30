@@ -48,6 +48,8 @@ Plug 'tomtom/tcomment_vim'
 Plug 'djoshea/vim-autoread' " auto-update changed files
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
+Plug 'zchee/deoplete-clang'
+"Plug 'tweekmonster/deoplete-clang2'
 Plug 'vim-scripts/occur.vim'
 Plug 'rhysd/vim-clang-format'
 Plug 'craigemery/vim-autotag'
@@ -122,6 +124,11 @@ map <Leader>cb :TCommentBlock<CR>
 " $ cflags -R -V .
 
 let g:deoplete#enable_at_startup = 1
+
+" *** deoplete-clang ***********************************************************
+
+let g:deoplete#sources#clang#libclang_path = "/usr/lib64/libclang.so" " On GNU/Linux: [sudo] find / -name libclang.so
+let g:deoplete#sources#clang#clang_header = "/usr/lib64/clang"
 
 " *** vim-trailing-whitespace **************************************************
 

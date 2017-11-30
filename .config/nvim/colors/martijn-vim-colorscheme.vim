@@ -1,4 +1,6 @@
 
+" https://www.w3schools.com/colors/colors_names.asp
+
 set background=dark
 
 hi clear
@@ -103,10 +105,18 @@ highlight LineNr ctermfg=6 guifg=#2b91af gui=none cterm=none
 " MoreMsg		|more-prompt|
 " NonText		'@' at the end of the window, characters from 'showbreak' and other characters that do not really exist in the text 
 " 		(e.g., ">" displayed when a double-wide character doesn't fit at the end of the line). See also |hl-EndOfBuffer|.
+"
 highlight NonText guifg=#9b9b9b gui=none
+
 " Normal		normal text
 " Pmenu		Popup menu: normal item.
+"
+highlight PMenu guifg=#9b9b9b guibg=#000000 gui=none
+
 " PmenuSel	Popup menu: selected item.
+
+highlight PMenuSel guifg=#000000 guibg=#a9a9a9 gui=none
+
 " PmenuSbar	Popup menu: scrollbar.
 " PmenuThumb	Popup menu: Thumb of the scrollbar.
 " Question	|hit-enter| prompt and yes/no questions
