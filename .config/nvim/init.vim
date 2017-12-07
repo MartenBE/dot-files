@@ -129,6 +129,7 @@ let g:deoplete#enable_at_startup = 1
 
 let g:deoplete#sources#clang#libclang_path = "/usr/lib64/libclang.so" " On GNU/Linux: [sudo] find / -name libclang.so
 let g:deoplete#sources#clang#clang_header = "/usr/lib64/clang"
+set completeopt -=preview " https://github.com/zchee/deoplete-clang/issues/55
 
 " *** vim-trailing-whitespace **************************************************
 
