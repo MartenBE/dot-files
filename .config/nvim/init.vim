@@ -1,4 +1,4 @@
-
+﻿
 " set $XDG_CONFIG_HOME to ~/.config
 let $NVIM_TUI_ENABLE_TRUE_COLOR=1
 if $COLORTERM ==? "truecolor"
@@ -49,7 +49,6 @@ Plug 'djoshea/vim-autoread' " auto-update changed files
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
 Plug 'zchee/deoplete-clang'
-"Plug 'tweekmonster/deoplete-clang2'
 Plug 'vim-scripts/occur.vim'
 Plug 'rhysd/vim-clang-format'
 Plug 'craigemery/vim-autotag'
@@ -70,6 +69,10 @@ autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current 
 " vno <left> <Nop>
 " vno <right> <Nop>
 " vno <up> <Nop>
+
+" Only on windows:
+let g:python3_host_prog=$PYTHON3_BIN " e.g. 'C:\ProgramData\Anaconda3\python.exe'
+" let g:python_host_prog='../python.exe'
 
 " *** keymap *******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
@@ -128,8 +131,15 @@ let g:deoplete#enable_at_startup = 1
 
 " *** deoplete-clang ***********************************************************
 
-let g:deoplete#sources#clang#libclang_path = "/usr/lib64/libclang.so" " On GNU/Linux: [sudo] find / -name libclang.so
-let g:deoplete#sources#clang#clang_header = "/usr/lib64/clang"
+let g:deoplete#sources#clang#libclang_path=$LIBCLANG_BIN
+let g:deoplete#sources#clang#clang_header=$CLANG_BIN
+" e.g.
+"   $LIBCLANG_BIN = '/usr/lib64/libclang.so', on GNU/Linux: [sudo] find / -name libclang.so
+"   $CLANG_BIN = '/usr/lib64/clang'
+" or
+"   $LIBCLANG_BIN = 'C:\Program Files\LLVM\bin\libclang.dll'
+"   $CLANG_BIN = 'C:\Program Files\LLVM\lib\clang'
+
 set completeopt -=preview " https://github.com/zchee/deoplete-clang/issues/55
 
 " *** vim-trailing-whitespace **************************************************
