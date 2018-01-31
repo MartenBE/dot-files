@@ -23,6 +23,9 @@ then
     elif [ -f /usr/share/powerline/bash/powerline.sh ] # Fedora
     then
         . /usr/share/powerline/bash/powerline.sh
+    elif [ -f /usr/share/powerline/bindings/bash/powerline.sh ] # Ubuntu
+    then
+        . /usr/share/powerline/bindings/bash/powerline.sh
     else
         echo "Could not find powerline.sh"
     fi

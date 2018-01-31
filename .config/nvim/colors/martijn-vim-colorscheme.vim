@@ -1,9 +1,11 @@
 
+" https://www.w3schools.com/colors/colors_names.asp
+
 set background=dark
 
 hi clear
 if exists("syntax_on")
-  syntax reset
+    syntax reset
 endif
 
 let g:colors_name = 'martijn-vim-colorscheme'
@@ -18,27 +20,27 @@ highlight Number        ctermfg=3 guifg=#ee8262 gui=none cterm=none
 highlight Boolean       ctermfg=3 guifg=#ee8262 gui=none cterm=none
 highlight Float         ctermfg=3 guifg=#ee8262 gui=none cterm=none
 
-highlight Identifier    ctermfg=13 guifg=#ff80ff gui=none cterm=none
-highlight Function      ctermfg=1 guifg=#00bfff gui=none cterm=none
+highlight Identifier    ctermfg=6 guifg=#ff80ff gui=none cterm=bold
+highlight Function      ctermfg=1 guifg=#00bfff gui=none cterm=bold
 
-highlight Statement     ctermfg=12 guifg=#569cd6 gui=none cterm=none
-highlight Conditional   ctermfg=12 guifg=#569cd6 gui=none cterm=none
-highlight Repeat        ctermfg=12 guifg=#569cd6 gui=none cterm=none
-highlight Label         ctermfg=12 guifg=#569cd6 gui=none cterm=none
-highlight Operator      ctermfg=14 guifg=#00ffff gui=none cterm=none
-highlight Keyword       ctermfg=12 guifg=#569cd6 gui=none cterm=none
-highlight Exception     ctermfg=12 guifg=#569cd6 gui=none cterm=none
+highlight Statement     ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Conditional   ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Repeat        ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Label         ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Operator      ctermfg=6 guifg=#00ffff gui=none cterm=bold
+highlight Keyword       ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Exception     ctermfg=4 guifg=#569cd6 gui=none cterm=bold
 
-highlight PreProc       ctermfg=8 guifg=#9b9b9b gui=none
-highlight Include       ctermfg=8 guifg=#9b9b9b gui=none
-highlight Define        ctermfg=8 guifg=#9b9b9b gui=none
-highlight Macro         ctermfg=8 guifg=#9b9b9b gui=none
-highlight PreCondit     ctermfg=8 guifg=#9b9b9b gui=none
+highlight PreProc       ctermfg=8 guifg=#9b9b9b gui=none cterm=none
+highlight Include       ctermfg=8 guifg=#9b9b9b gui=none cterm=none
+highlight Define        ctermfg=8 guifg=#9b9b9b gui=none cterm=none
+highlight Macro         ctermfg=8 guifg=#9b9b9b gui=none cterm=none
+highlight PreCondit     ctermfg=8 guifg=#9b9b9b gui=none cterm=none
 
-highlight Type          ctermfg=12 guifg=#569cd6 gui=none
-highlight StorageClass  ctermfg=12 guifg=#569cd6 gui=none
-highlight Structure     ctermfg=12 guifg=#569cd6 gui=none
-highlight Typedef       ctermfg=12 guifg=#569cd6 gui=none
+highlight Type          ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight StorageClass  ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Structure     ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Typedef       ctermfg=4 guifg=#569cd6 gui=none cterm=bold
 
 " *Special	any special symbol
 "  SpecialChar	special character in a constant
@@ -62,6 +64,9 @@ highlight Typedef       ctermfg=12 guifg=#569cd6 gui=none
 " of 'background'.  You can see the current settings with the ":highlight"
 " command.
 " ColorColumn	used for the columns set with 'colorcolumn'
+
+highlight ColorColumn guibg=#4d0000 gui=none
+
 " Conceal		placeholder characters substituted for concealed
 " 		text (see 'conceallevel')
 " Cursor		the character under the cursor
@@ -82,6 +87,9 @@ highlight CursorLine guibg=#292929 gui=none
 " TermCursorNC	cursor in an unfocused terminal
 " ErrorMsg	error messages on the command line
 " VertSplit	the column separating vertically split windows
+
+highlight CursorLine guibg=#292929 gui=none
+
 " Folded		line used for closed folds
 " FoldColumn	'foldcolumn'
 " SignColumn	column where |signs| are displayed
@@ -89,7 +97,7 @@ highlight CursorLine guibg=#292929 gui=none
 " Substitute	|:substitute| replacement text highlighting
 " LineNr		Line number for ":number" and ":#" commands, and when 'number' or 'relativenumber' option is set.
 
-highlight LineNr ctermfg=8 guifg=#2b91af gui=none
+highlight LineNr ctermfg=6 guifg=#2b91af gui=none cterm=none
 
 " CursorLineNr	Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line.
 " MatchParen	The character under the cursor or just before it, if it is a paired bracket, and its match. |pi_paren.txt|
@@ -97,10 +105,18 @@ highlight LineNr ctermfg=8 guifg=#2b91af gui=none
 " MoreMsg		|more-prompt|
 " NonText		'@' at the end of the window, characters from 'showbreak' and other characters that do not really exist in the text 
 " 		(e.g., ">" displayed when a double-wide character doesn't fit at the end of the line). See also |hl-EndOfBuffer|.
+"
 highlight NonText guifg=#9b9b9b gui=none
+
 " Normal		normal text
 " Pmenu		Popup menu: normal item.
+"
+highlight PMenu guifg=#9b9b9b guibg=#000000 gui=none
+
 " PmenuSel	Popup menu: selected item.
+
+highlight PMenuSel guifg=#000000 guibg=#a9a9a9 gui=none
+
 " PmenuSbar	Popup menu: scrollbar.
 " PmenuThumb	Popup menu: Thumb of the scrollbar.
 " Question	|hit-enter| prompt and yes/no questions
@@ -142,33 +158,4 @@ highlight NonText guifg=#9b9b9b gui=none
 " 		Applicable highlight arguments: font, guibg, guifg.
 "
 "
-
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-" gui=...
-" -----------------------------------------------------------------------------
-" bold
-" underline
-" reverse
-" italic
-" none
-
-" cterm colors
-" -----------------------------------------------------------------------------
-" 0 Black 
-" 1 DarkRed
-" 2 Green
-" 3 Brown, DarkYellow
-" 4 DarkBlue
-" 5 Magenta
-" 6 DarkCyan
-" 7 Grey
-" 8 DarkGrey
-" 9 Red
-" 10 Green
-" 11 Yellow
-" 12 DarkBlue
-" 13 DarkMagenta
-" 14 Cyan
-" 15 White
 
