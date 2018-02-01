@@ -6,6 +6,7 @@ if $COLORTERM ==? "truecolor"
 endif
 
 set ruler " show current row and column
+set cursorline
 set number " show line numbers
 set autoread " check if the file has been changed
 set encoding=utf-8 " enable UTF-8 support
@@ -53,6 +54,7 @@ Plug 'zchee/deoplete-clang'
 Plug 'vim-scripts/occur.vim'
 Plug 'rhysd/vim-clang-format'
 Plug 'craigemery/vim-autotag'
+Plug 'chrisbra/csv.vim'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -90,6 +92,7 @@ nmap <Leader>tws :set list!<CR> " Toggle view whitespace
 let g:html_indent_script1 = "inc"
 let g:html_indent_style1 = "inc"
 let g:html_indent_inctags = "html,body,head"
+
 " *** vim-airline **************************************************************
 
 let g:airline#extensions#tabline#enabled = 1
