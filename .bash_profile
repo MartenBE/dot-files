@@ -10,14 +10,14 @@ fi
 PATH=$PATH:$HOME/.local/bin:$HOME/bin
 export PATH
 
-XDG_CONFIG_HOME=~/.config
-export XDG_CONFIG_HOME
-
-TERMINAL=tilix
-export TERMINAL
-
 EDITOR=nvim
+XDG_CONFIG_HOME=~/.config
+LIBCLANG_BIN=/usr/lib64/libclang.so
+CLANG_BIN=/usr/lib64/clang
 export EDITOR
+export XDG_CONFIG_HOME
+export LIBCLANG_BIN
+export CLANG_BIN
 
 # LANG 	Defines all locale settings at once, while allowing further individual customization via the LC_* settings below.
 LANG=en_US.UTF-8

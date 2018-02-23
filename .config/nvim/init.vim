@@ -54,6 +54,7 @@ Plug 'vim-scripts/occur.vim'
 Plug 'rhysd/vim-clang-format'
 Plug 'craigemery/vim-autotag'
 Plug 'chrisbra/csv.vim'
+"Plug 'octol/vim-cpp-enhanced-highlight'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -72,9 +73,10 @@ autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current 
 " vno <right> <Nop>
 " vno <up> <Nop>
 
-" Only on windows:
-let g:python3_host_prog=$PYTHON3_BIN " e.g. 'C:\ProgramData\Anaconda3\python.exe'
-" let g:python_host_prog='../python.exe'
+if has('win32')
+    let g:python3_host_prog=$PYTHON3_BIN " e.g. 'C:\ProgramData\Anaconda3\python.exe'
+    " let g:python_host_prog='../python.exe'
+endif
 
 " *** keymap *******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
