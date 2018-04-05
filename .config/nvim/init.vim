@@ -39,6 +39,14 @@ set expandtab
 "
 let &colorcolumn="80,120" " Highlights the last column
 " let &colorcolumn="80," . join(range(120, 999), ",") " Highlights everything past 120
+"
+" Install Vim Plug if not installed
+if executable("curl")
+    if empty(glob('~/.config/nvim/autoload/plug.vim'))
+        silent !curl -fLo ~/.config/nvim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+        autocmd VimEnter * PlugInstall
+    endif
+endif
 
 call plug#begin('~/.config/nvim/plugged')
 Plug 'vim-airline/vim-airline'
@@ -54,7 +62,8 @@ Plug 'vim-scripts/occur.vim'
 Plug 'rhysd/vim-clang-format'
 Plug 'craigemery/vim-autotag'
 Plug 'chrisbra/csv.vim'
-"Plug 'octol/vim-cpp-enhanced-highlight'
+" Plug 'Valloric/vim-operator-highlight'
+" Plug 'octol/vim-cpp-enhanced-highlight'
 call plug#end()
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
@@ -77,6 +86,8 @@ if has('win32')
     let g:python3_host_prog=$PYTHON3_BIN " e.g. 'C:\ProgramData\Anaconda3\python.exe'
     " let g:python_host_prog='../python.exe'
 endif
+
+let g:loaded_sql_completion = 0 " Vermijden fout: 'SQLComplete: The dbext plugin must be loaded for dynamic SQL completion'
 
 " *** keymap *******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
@@ -160,24 +171,46 @@ autocmd FileType c,cpp,objc vnoremap <buffer><Leader>f :ClangFormat<CR>
 let g:clang_format#style_options = {
             \ "Standard" : "C++11",
             \ "AccessModifierOffset" : -4,
+            \ "AlignAfterOpenBracket" : "Align",
+            \ "AlignTrailingComments" : "false",
+            \ "AlignOperands" : "true",
+            \ "AllowShortCaseLabelsOnASingleLine" : "false",
             \ "AllowShortBlocksOnASingleLine" : "false",
             \ "AllowShortFunctionsOnASingleLine" : "None",
             \ "AllowShortIfStatementsOnASingleLine" : "false",
             \ "AllowShortLoopsOnASingleLine" : "false",
-            \ "AlignTrailingComments" : "false",
+            \ "AlwaysBreakAfterReturnType" : "None",
             \ "BinPackArguments" : "false",
             \ "BinPackParameters" : "false",
-            \ "BreakBeforeBinaryOperators" : "All",
+            \ "BreakBeforeBinaryOperators" : "NonAssignment",
             \ "BreakBeforeBraces" : "Allman",
             \ "BreakBeforeTernaryOperators" : "true",
+            \ "BreakConstructorInitializers" : "BeforeComma",
             \ "BreakStringLiterals" : "false",
             \ "ColumnLimit" : 120,
+            \ "ConstructorInitializerAllOnOneLineOrOnePerLine" : "true",
+            \ "ConstructorInitializerIndentWidth" : 0,
             \ "ContinuationIndentWidth" : 8,
-            \ "IndentWidth" : 4,
             \ "DerivePointerAlignment" : "false",
+            \ "IndentWidth" : 4,
+            \ "JavaScriptQuotes" : "Double",
+            \ "JavaScriptWrapImports" : "true",
             \ "PointerAlignment" : "Left",
+            \ "ReflowComments" : "false",
+            \ "SortIncludes" : "true",
+            \ "SortUsingDeclarations" : "true",
             \ "SpaceAfterCStyleCast" : "true",
-            \ "SpacesBeforeTrailingComments" : 1 }
+            \ "SpaceAfterTemplateKeyword" : "true",
+            \ "SpaceBeforeAssignmentOperators" : "true",
+            \ "SpaceBeforeParens" : "ControlStatements",
+            \ "SpacesBeforeTrailingComments" : 1,
+            \ "TabWidth" : 4,
+            \ "UseTab" : "Never" }
+
+" IndentPPDirectives : AfterHash,
+" SpaceBeforeInheritanceColon : true,
+" SpaceBeforeCtorInitializerColon : true,
+" SpaceBeforeRangeBasedForLoopColon : true,
 
 " *** vim-closetag *************************************************************
 
