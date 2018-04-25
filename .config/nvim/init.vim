@@ -5,6 +5,7 @@ if $COLORTERM ==? "truecolor"
     set termguicolors
 endif
 
+
 set ruler " show current row and column
 set cursorline
 set number " show line numbers
@@ -23,10 +24,7 @@ set breakindent " https://bluz71.github.io/2017/05/15/vim-tips-tricks.html
 set showbreak=░░░░ " →
 set splitbelow " Open new split panes to right and bottom, which feels more natural than Vim’s default
 set splitright
-
-colorscheme martijn-vim-colorscheme
-
-syntax on
+" set signcolumn=yes
 
 " For showing whitespace characters
 set listchars=tab:»\ ,space:•,eol:¶
@@ -64,7 +62,13 @@ Plug 'craigemery/vim-autotag'
 Plug 'chrisbra/csv.vim'
 " Plug 'Valloric/vim-operator-highlight'
 " Plug 'octol/vim-cpp-enhanced-highlight'
+Plug 'fidian/hexmode'
+" Plug 'airblade/vim-gitgutter'
+Plug 'chrisbra/changesPlugin'
 call plug#end()
+
+colorscheme martijn-vim-colorscheme
+syntax on
 
 autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
 
@@ -103,7 +107,7 @@ map <Leader>f mzgg=G`z " Format buffer
 nmap <Leader><Tab> :bn<CR>
 nmap <Leader>d :bd<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
-
+nnoremap <C-q> :bp\|bd #<CR>
 
 let g:html_indent_script1 = "inc"
 let g:html_indent_style1 = "inc"
@@ -233,6 +237,26 @@ function! DrawHRule(end_column)
 endfunction
 
 map <Leader>dr :call DrawHRule(&colorcolumn)<CR>
+
+" *** gitgutter ****************************************************************
+
+set updatetime=100
+let g:gitgutter_max_signs = 500  " default value
+let g:gitgutter_map_keys = 0
+let g:gitgutter_sign_added = '++'
+let g:gitgutter_sign_modified = '**'
+let g:gitgutter_sign_removed = '--'
+let g:gitgutter_sign_removed_first_line = '^^'
+let g:gitgutter_sign_modified_removed = 'ww'
+highlight GitGutterAddLine    ctermfg=2 guifg=#228b22 gui=bold cterm=bold
+highlight GitGutterChangeLine ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
+highlight GitGutterDeleteLine ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
+
+" *** changesPlugin ************************************************************
+
+highlight ChangesSignTextAdd ctermfg=2 guifg=#228b22 gui=bold cterm=bold
+highlight ChangesSignTextCh  ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
+highlight ChangesSignTextDel ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
 
 " *** Useful info **************************************************************
 

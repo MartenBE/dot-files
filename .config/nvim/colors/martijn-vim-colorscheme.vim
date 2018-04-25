@@ -10,37 +10,32 @@ endif
 
 let g:colors_name = 'martijn-vim-colorscheme'
 
-highlight Normal        ctermfg=7 ctermbg=0 guifg=#cecece guibg=#1e1e1e gui=none cterm=none
-highlight Comment       ctermfg=2 guifg=#228b22 gui=none cterm=none
-
-highlight Constant      ctermfg=3 guifg=#ee8262 gui=none cterm=none
-highlight String        ctermfg=1 guifg=#ff4646 gui=none cterm=none
-highlight Character     ctermfg=3 guifg=#ff4646 gui=none cterm=none
-highlight Number        ctermfg=3 guifg=#ee8262 gui=none cterm=none
-highlight Boolean       ctermfg=3 guifg=#ee8262 gui=none cterm=none
-highlight Float         ctermfg=3 guifg=#ee8262 gui=none cterm=none
-
-highlight Identifier    ctermfg=6 guifg=#ff80ff gui=none cterm=bold
-highlight Function      ctermfg=1 guifg=#00bfff gui=none cterm=bold
-
-highlight Statement     ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight Conditional   ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight Repeat        ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight Label         ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight Operator      ctermfg=6 guifg=#00ffff gui=none cterm=bold
-highlight Keyword       ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight Exception     ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-
-highlight PreProc       ctermfg=8 guifg=#9b9b9b gui=none cterm=none
-highlight Include       ctermfg=8 guifg=#9b9b9b gui=none cterm=none
-highlight Define        ctermfg=8 guifg=#9b9b9b gui=none cterm=none
-highlight Macro         ctermfg=8 guifg=#9b9b9b gui=none cterm=none
-highlight PreCondit     ctermfg=8 guifg=#9b9b9b gui=none cterm=none
-
-highlight Type          ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight StorageClass  ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight Structure     ctermfg=4 guifg=#569cd6 gui=none cterm=bold
-highlight Typedef       ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight Normal                ctermfg=7 ctermbg=0 guifg=#cecece guibg=#1e1e1e gui=none cterm=none
+highlight Comment               ctermfg=2 guifg=#228b22 gui=none cterm=none
+highlight Constant              ctermfg=3 guifg=#ee8262 gui=none cterm=none
+highlight String                ctermfg=1 guifg=#ff4646 gui=none cterm=none
+highlight! link Character       String
+highlight! link Number          Constant
+highlight! link Boolean         Constant
+highlight! link Float           Constant
+highlight Identifier            ctermfg=6 guifg=#ff80ff gui=none cterm=bold
+highlight Function              ctermfg=1 guifg=#00bfff gui=none cterm=bold
+highlight Keyword               ctermfg=4 guifg=#569cd6 gui=none cterm=bold
+highlight! link Statement       Keyword
+highlight! link Conditional     Keyword
+highlight! link Repeat          Keyword
+highlight! link Label           Keyword
+highlight Operator              ctermfg=6 guifg=#00ffff gui=none cterm=bold
+highlight! link Exception       Keyword
+highlight PreProc               ctermfg=8 guifg=#9b9b9b gui=none cterm=none
+highlight! link Include         PreProc
+highlight! link Define          PreProc
+highlight! link Macro           PreProc
+highlight! link PreCondit       PreProc
+highlight! link Type            Keyword
+highlight! link StorageClass    Keyword
+highlight! link Structure       Keyword
+highlight! link Typedef         Keyword
 
 " *Special	any special symbol
 "  SpecialChar	special character in a constant
@@ -80,16 +75,18 @@ highlight CursorLine guibg=#292929 gui=none
 " DiffAdd		diff mode: Added line |diff.txt|
 " DiffChange	diff mode: Changed line |diff.txt|
 " DiffDelete	diff mode: Deleted line |diff.txt|
-" DiffText	diff mode: Changed text within a changed line |diff.txt|
+" DiffText	    diff mode: Changed text within a changed line |diff.txt|
+
+highlight! link DiffAdd         Comment
+highlight! link DiffChange      Keyword
+highlight! link DiffDelete      String
+
 " EndOfBuffer	filler lines (~) after the end of the buffer.
 " 		By default, this is highlighted like |hl-NonText|.
 " TermCursor	cursor in a focused terminal
 " TermCursorNC	cursor in an unfocused terminal
 " ErrorMsg	error messages on the command line
 " VertSplit	the column separating vertically split windows
-
-highlight CursorLine guibg=#292929 gui=none
-
 " Folded		line used for closed folds
 " FoldColumn	'foldcolumn'
 " SignColumn	column where |signs| are displayed
@@ -103,14 +100,14 @@ highlight LineNr ctermfg=6 guifg=#2b91af gui=none cterm=none
 " MatchParen	The character under the cursor or just before it, if it is a paired bracket, and its match. |pi_paren.txt|
 " ModeMsg		'showmode' message (e.g., "-- INSERT --")
 " MoreMsg		|more-prompt|
-" NonText		'@' at the end of the window, characters from 'showbreak' and other characters that do not really exist in the text 
+" NonText		'@' at the end of the window, characters from 'showbreak' and other characters that do not really exist in the text
 " 		(e.g., ">" displayed when a double-wide character doesn't fit at the end of the line). See also |hl-EndOfBuffer|.
 "
 highlight NonText guifg=#9b9b9b gui=none
 
 " Normal		normal text
 " Pmenu		Popup menu: normal item.
-"
+
 highlight PMenu guifg=#9b9b9b guibg=#000000 gui=none
 
 " PmenuSel	Popup menu: selected item.

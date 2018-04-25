@@ -19,6 +19,8 @@ export XDG_CONFIG_HOME
 export LIBCLANG_BIN
 export CLANG_BIN
 
+HISTFILESIZE=1000000000
+HISTSIZE=1000000
 
 LANG=en_US.UTF-8            # LANG Defines all locale settings at once, while allowing further individual customization via the LC_* settings below.
 LC_COLLATE=en_US.UTF-8      # LC_COLLATE Define alphabetical ordering of strings. This affects e.g. output of sorted directory listings.
