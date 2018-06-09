@@ -30,3 +30,7 @@ then
         echo "Could not find powerline.sh"
     fi
 fi
+
+alias ls='ls --color=auto'
+alias ll='ls -la'
+
