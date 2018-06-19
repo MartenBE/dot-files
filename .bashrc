@@ -30,3 +30,10 @@ then
         echo "Could not find powerline.sh"
     fi
 fi
+
+alias showdisks="ls -l /dev/disk/by-id"
+alias bitcoin="bitcoin-chart-cli --hours 14 --currency EUR"
+alias monero="bitcoin-chart-cli --coin XMR --hours 14 --currency EUR"
+alias coins="bitcoin && monero"
+alias contiker="docker run --privileged --rm=true -v ~/git/contiki-marsaele:/home/user/contiki-marsaele -v ~/git/contiki:/home/user/contiki -v ~/git/contiki-ng:/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng"
+alias tensorflow="docker run -it tensorflow/tensorflow bash"

@@ -55,13 +55,8 @@ Plug 'tomtom/tcomment_vim'
 Plug 'djoshea/vim-autoread' " auto-update changed files
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
-Plug 'zchee/deoplete-clang'
-Plug 'vim-scripts/occur.vim'
-Plug 'rhysd/vim-clang-format'
-Plug 'craigemery/vim-autotag'
+Plug 'autozimu/LanguageClient-neovim', { 'branch': 'next', 'do': 'bash install.sh' }
 Plug 'chrisbra/csv.vim'
-" Plug 'Valloric/vim-operator-highlight'
-" Plug 'octol/vim-cpp-enhanced-highlight'
 Plug 'fidian/hexmode'
 " Plug 'airblade/vim-gitgutter'
 Plug 'chrisbra/changesPlugin'
@@ -109,9 +104,9 @@ nmap <Leader>d :bd<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
 nnoremap <C-q> :bp\|bd #<CR>
 
-let g:html_indent_script1 = "inc"
-let g:html_indent_style1 = "inc"
-let g:html_indent_inctags = "html,body,head"
+" let g:html_indent_script1 = "inc"
+" let g:html_indent_style1 = "inc"
+" let g:html_indent_inctags = "html,body,head"
 
 " *** vim-airline **************************************************************
 
@@ -145,85 +140,84 @@ map <Leader>cb :TCommentBlock<CR>
 
 " *** deoplete *****************************************************************
 
-" $ cflags -R -V .
-
 let g:deoplete#enable_at_startup = 1
-
-" *** deoplete-clang ***********************************************************
-
-let g:deoplete#sources#clang#libclang_path=$LIBCLANG_BIN
-let g:deoplete#sources#clang#clang_header=$CLANG_BIN
-" e.g.
-"   $LIBCLANG_BIN = '/usr/lib64/libclang.so', on GNU/Linux: [sudo] find / -name libclang.so
-"   $CLANG_BIN = '/usr/lib64/clang'
-" or
-"   $LIBCLANG_BIN = 'C:\Program Files\LLVM\bin\libclang.dll'
-"   $CLANG_BIN = 'C:\Program Files\LLVM\lib\clang'
-
 set completeopt -=preview " https://github.com/zchee/deoplete-clang/issues/55
+
+" *** LanguageClient ***********************************************************
+
+set hidden
+set signcolumn=yes
+
+let g:LanguageClient_serverCommands = {}
+
+if executable('clangd')
+    let g:LanguageClient_serverCommands.c = ['clangd']
+    let g:LanguageClient_serverCommands.cpp = ['clangd']
+    autocmd FileType c,cpp,objc nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
+    autocmd FileType c,cpp,objc vnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
+else
+    echo "LSP: clangd not installed!\n"
+endif
+
+if executable('html-languageserver')
+    let g:LanguageClient_serverCommands.html = ['html-languageserver', '--stdio'] " npm install -g vscode-html-languageserver-bin
+else
+    echo "LSP: html-languageserver not installed!\n"
+endif
+
+if executable('css-languageserver')
+    let g:LanguageClient_serverCommands.css = ['css-languageserver', '--stdio'] " npm install -g vscode-css-languageserver-bin
+else
+    echo "LSP: css-languageserver not installed!\n"
+endif
+
+if executable('json-languageserver')
+    let g:LanguageClient_serverCommands.json = ['json-languageserver', '--stdio'] " npm install -g vscode-json-languageserver-bin
+else
+    echo "LSP: json-languageserver not installed!\n"
+endif
+
+if executable('javascript-typescript-stdio')
+    let g:LanguageClient_serverCommands.javascript = ['javascript-typescript-stdio'] " npm install -g javascript-typescript-langserver
+else
+    echo "LSP: javascript-typescript-stdio not installed!\n"
+endif
+
+if executable('pyls')
+    let g:LanguageClient_serverCommands.python = ['pyls'] " pip install 'python-language-server[all]'
+else
+    echo "LSP: pyls not installed!\n"
+endif
+
+let g:LanguageClient_autoStart = 1
 
 " *** vim-trailing-whitespace **************************************************
 
 map <Leader>dw :FixWhitespace<CR>
 
-" *** clangformat **************************************************************
+" *** gitgutter ****************************************************************
 
-autocmd FileType c,cpp,objc nnoremap <buffer><Leader>f :ClangFormat<CR>
-autocmd FileType c,cpp,objc vnoremap <buffer><Leader>f :ClangFormat<CR>
+" set updatetime=100
+" let g:gitgutter_max_signs = 500  " default value
+" let g:gitgutter_map_keys = 0
+" let g:gitgutter_sign_added = '++'
+" let g:gitgutter_sign_modified = '**'
+" let g:gitgutter_sign_removed = '--'
+" let g:gitgutter_sign_removed_first_line = '^^'
+" let g:gitgutter_sign_modified_removed = 'ww'
+" highlight GitGutterAddLine    ctermfg=2 guifg=#228b22 gui=bold cterm=bold
+" highlight GitGutterChangeLine ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
+" highlight GitGutterDeleteLine ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
 
-" https://github.com/rhysd/vim-clang-format
-let g:clang_format#style_options = {
-            \ "Standard" : "C++11",
-            \ "AccessModifierOffset" : -4,
-            \ "AlignAfterOpenBracket" : "Align",
-            \ "AlignTrailingComments" : "false",
-            \ "AlignOperands" : "true",
-            \ "AllowShortCaseLabelsOnASingleLine" : "false",
-            \ "AllowShortBlocksOnASingleLine" : "false",
-            \ "AllowShortFunctionsOnASingleLine" : "None",
-            \ "AllowShortIfStatementsOnASingleLine" : "false",
-            \ "AllowShortLoopsOnASingleLine" : "false",
-            \ "AlwaysBreakAfterReturnType" : "None",
-            \ "BinPackArguments" : "false",
-            \ "BinPackParameters" : "false",
-            \ "BreakBeforeBinaryOperators" : "NonAssignment",
-            \ "BreakBeforeBraces" : "Allman",
-            \ "BreakBeforeTernaryOperators" : "true",
-            \ "BreakConstructorInitializers" : "BeforeComma",
-            \ "BreakStringLiterals" : "false",
-            \ "ColumnLimit" : 120,
-            \ "ConstructorInitializerAllOnOneLineOrOnePerLine" : "true",
-            \ "ConstructorInitializerIndentWidth" : 0,
-            \ "ContinuationIndentWidth" : 8,
-            \ "DerivePointerAlignment" : "false",
-            \ "IndentWidth" : 4,
-            \ "JavaScriptQuotes" : "Double",
-            \ "JavaScriptWrapImports" : "true",
-            \ "PointerAlignment" : "Left",
-            \ "ReflowComments" : "false",
-            \ "SortIncludes" : "true",
-            \ "SortUsingDeclarations" : "true",
-            \ "SpaceAfterCStyleCast" : "true",
-            \ "SpaceAfterTemplateKeyword" : "true",
-            \ "SpaceBeforeAssignmentOperators" : "true",
-            \ "SpaceBeforeParens" : "ControlStatements",
-            \ "SpacesBeforeTrailingComments" : 1,
-            \ "TabWidth" : 4,
-            \ "UseTab" : "Never" }
+" *** changesPlugin ************************************************************
 
-" IndentPPDirectives : AfterHash,
-" SpaceBeforeInheritanceColon : true,
-" SpaceBeforeCtorInitializerColon : true,
-" SpaceBeforeRangeBasedForLoopColon : true,
+highlight ChangesSignTextAdd ctermfg=2 guifg=#228b22 gui=bold cterm=bold
+highlight ChangesSignTextCh  ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
+highlight ChangesSignTextDel ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
 
-" *** vim-closetag *************************************************************
-
-" filenames like *.xml, *.html, *.xhtml, ...
-" Then after you press <kbd>&gt;</kbd> in these files, this plugin will try to close the current tag.
-
-let g:closetag_filenames = '*.html,*.xhtml,*.phtml'
-
+" ******************************************************************************
 " *** Custom functions *********************************************************
+" ******************************************************************************
 
 function! DrawHRule(end_column)
     let l:fillstr = input("Enter character for horizontal rule: ")
@@ -238,27 +232,35 @@ endfunction
 
 map <Leader>dr :call DrawHRule(&colorcolumn)<CR>
 
-" *** gitgutter ****************************************************************
+" https://github.com/vim-scripts/occur.vim/blob/master/plugin/occur.vim
 
-set updatetime=100
-let g:gitgutter_max_signs = 500  " default value
-let g:gitgutter_map_keys = 0
-let g:gitgutter_sign_added = '++'
-let g:gitgutter_sign_modified = '**'
-let g:gitgutter_sign_removed = '--'
-let g:gitgutter_sign_removed_first_line = '^^'
-let g:gitgutter_sign_modified_removed = 'ww'
-highlight GitGutterAddLine    ctermfg=2 guifg=#228b22 gui=bold cterm=bold
-highlight GitGutterChangeLine ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
-highlight GitGutterDeleteLine ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
+function! Occur(...)
+    " Clear the results window
+    cexpr "================= occur result ================="
+    cclose
 
-" *** changesPlugin ************************************************************
+    " let pattern = get(a:, 1)
+    " if pattern
+    "     exec 'vimgrep "' . pattern . '" %'
+    " else
+    "     let original_errorformat = &errorformat
+    "     let &errorformat = '%f:%l:%m'
 
-highlight ChangesSignTextAdd ctermfg=2 guifg=#228b22 gui=bold cterm=bold
-highlight ChangesSignTextCh  ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
-highlight ChangesSignTextDel ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
+    let expr = 'caddexpr expand("%") . ":" . line(".") . ":" . getline(".")'
+    exec 'silent keepjumps g/' . @/ . '/' . expr
 
+    "     let &errorformat = original_errorformat
+    " endif
+
+    copen
+    only
+endfunction
+
+map <Leader>o :call Occur()<CR>
+
+" ******************************************************************************
 " *** Useful info **************************************************************
+" ******************************************************************************
 
 " There is an art to exiting properly from Vim. :x is (I'd argue) a better way than :wq to exit Vim, because it only saves the buffer if the buffer is modified. ZZ is a synonym for :x so that works as well if you prefer that.
 "
