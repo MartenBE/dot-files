@@ -31,6 +31,8 @@ then
     fi
 fi
 
+alias ls='ls --color=auto'
+alias ll='ls -la'
 alias showdisks="ls -l /dev/disk/by-id"
 alias bitcoin="bitcoin-chart-cli --hours 14 --currency EUR"
 alias monero="bitcoin-chart-cli --coin XMR --hours 14 --currency EUR"
