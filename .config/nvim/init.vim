@@ -16,7 +16,6 @@ set incsearch
 set ignorecase
 set smartcase
 set gdefault
-set hidden " Hides buffers instead of closing them
 set nobackup
 set noswapfile
 set clipboard+=unnamedplus
@@ -24,7 +23,6 @@ set breakindent " https://bluz71.github.io/2017/05/15/vim-tips-tricks.html
 set showbreak=░░░░ " →
 set splitbelow " Open new split panes to right and bottom, which feels more natural than Vim’s default
 set splitright
-" set signcolumn=yes
 
 " For showing whitespace characters
 set listchars=tab:»\ ,space:•,eol:¶
@@ -65,29 +63,6 @@ call plug#end()
 colorscheme martijn-vim-colorscheme
 syntax on
 
-autocmd BufEnter * silent! lcd %:p:h " Set the working directory to the current file
-
-" Disable arrow keys
-" no <down> <Nop>
-" no <left> <Nop>
-" no <right> <Nop>
-" no <up> <Nop>
-" ino <down> <Nop>
-" ino <left> <Nop>
-" ino <right> <Nop>
-" ino <up> <Nop>
-" vno <down> <Nop>
-" vno <left> <Nop>
-" vno <right> <Nop>
-" vno <up> <Nop>
-
-if has('win32')
-    let g:python3_host_prog=$PYTHON3_BIN " e.g. 'C:\ProgramData\Anaconda3\python.exe'
-    " let g:python_host_prog='../python.exe'
-endif
-
-let g:loaded_sql_completion = 0 " Vermijden fout: 'SQLComplete: The dbext plugin must be loaded for dynamic SQL completion'
-
 " *** keymap *******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
 
@@ -100,9 +75,8 @@ nmap <Leader>s :split<CR>
 nmap <Leader>v :vsplit<CR>
 map <Leader>f mzgg=G`z " Format buffer
 nmap <Leader><Tab> :bn<CR>
-nmap <Leader>d :bd<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
-nnoremap <C-q> :bp\|bd #<CR>
+nnoremap <C-q> :bp\|bd #<CR> " kill buffer
 
 " let g:html_indent_script1 = "inc"
 " let g:html_indent_style1 = "inc"
@@ -154,37 +128,41 @@ if executable('clangd')
     let g:LanguageClient_serverCommands.c = ['clangd']
     let g:LanguageClient_serverCommands.cpp = ['clangd']
     autocmd FileType c,cpp,objc nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-    autocmd FileType c,cpp,objc vnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: clangd not installed!\n"
 endif
 
 if executable('html-languageserver')
     let g:LanguageClient_serverCommands.html = ['html-languageserver', '--stdio'] " npm install -g vscode-html-languageserver-bin
+    autocmd FileType html nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: html-languageserver not installed!\n"
 endif
 
 if executable('css-languageserver')
     let g:LanguageClient_serverCommands.css = ['css-languageserver', '--stdio'] " npm install -g vscode-css-languageserver-bin
+    autocmd FileType css nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: css-languageserver not installed!\n"
 endif
 
 if executable('json-languageserver')
     let g:LanguageClient_serverCommands.json = ['json-languageserver', '--stdio'] " npm install -g vscode-json-languageserver-bin
+    autocmd FileType json nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: json-languageserver not installed!\n"
 endif
 
 if executable('javascript-typescript-stdio')
     let g:LanguageClient_serverCommands.javascript = ['javascript-typescript-stdio'] " npm install -g javascript-typescript-langserver
+    autocmd FileType javascript nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: javascript-typescript-stdio not installed!\n"
 endif
 
 if executable('pyls')
     let g:LanguageClient_serverCommands.python = ['pyls'] " pip install 'python-language-server[all]'
+    autocmd FileType python nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: pyls not installed!\n"
 endif
@@ -194,20 +172,6 @@ let g:LanguageClient_autoStart = 1
 " *** vim-trailing-whitespace **************************************************
 
 map <Leader>dw :FixWhitespace<CR>
-
-" *** gitgutter ****************************************************************
-
-" set updatetime=100
-" let g:gitgutter_max_signs = 500  " default value
-" let g:gitgutter_map_keys = 0
-" let g:gitgutter_sign_added = '++'
-" let g:gitgutter_sign_modified = '**'
-" let g:gitgutter_sign_removed = '--'
-" let g:gitgutter_sign_removed_first_line = '^^'
-" let g:gitgutter_sign_modified_removed = 'ww'
-" highlight GitGutterAddLine    ctermfg=2 guifg=#228b22 gui=bold cterm=bold
-" highlight GitGutterChangeLine ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
-" highlight GitGutterDeleteLine ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
 
 " *** changesPlugin ************************************************************
 
