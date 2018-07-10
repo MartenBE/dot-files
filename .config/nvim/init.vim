@@ -64,13 +64,14 @@ Plug 'Yggdroot/indentLine'
 Plug 'tomtom/tcomment_vim'
 Plug 'djoshea/vim-autoread' " auto-update changed files
 Plug 'bronson/vim-trailing-whitespace'
-Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
-Plug 'junegunn/fzf'
+Plug 'ncm2/ncm2'
+Plug 'roxma/nvim-yarp' " ncm2 requires nvim-yarp
+Plug 'ncm2/ncm2-bufword'
+Plug 'ncm2/ncm2-path'
 Plug 'autozimu/LanguageClient-neovim', { 'branch': 'next', 'do': 'bash install.sh' }
 Plug 'chrisbra/csv.vim'
 Plug 'chrisbra/changesPlugin'
 Plug 'alvan/vim-closetag'
-Plug 'mustache/vim-mustache-handlebars'
 call plug#end()
 
 colorscheme martijn-vim-colorscheme
@@ -121,10 +122,17 @@ map <Leader>c :TComment<CR>
 map <Leader>cb :TCommentBlock<CR>
 
 " *** deoplete *****************************************************************
+"
+" set completeopt -=preview " menuone,preview " https://github.com/zchee/deoplete-clang/issues/55
+"
+" let g:deoplete#enable_at_startup = 1
+"
+" *** ncm2 *********************************************************************
 
-set completeopt -=preview " menuone,preview " https://github.com/zchee/deoplete-clang/issues/55
+set completeopt=noinsert,menuone,noselect " note that must keep noinsert in completeopt, the others is optional
+autocmd BufEnter * call ncm2#enable_for_buffer() " enable ncm2 for all buffer
 
-let g:deoplete#enable_at_startup = 1
+let g:ncm2#complete_length = 2
 
 " *** LanguageClient ***********************************************************
 
@@ -151,59 +159,59 @@ else
     echo "LSP: clangd not installed!\n"
 endif
 
-" if executable('html-languageserver')
-"     let g:LanguageClient_serverCommands.html = ['html-languageserver', '--stdio'] " npm install -g vscode-html-languageserver-bin
-"
-"     set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
-"     autocmd FileType html nnoremap <buffer><Leader>f gggqG<CR>
-"
-"     " Add this to .vim/settings.json
-"     "
-"     " {
-"     " "html": {
-"     " 	"format": {
-"     " 		"enable": true
-"     " 	}
-"     " }
-" else
-"     echo "LSP: html-languageserver not installed!\n"
-" endif
-"
-" if executable('css-languageserver')
-"     let g:LanguageClient_serverCommands.css = ['css-languageserver', '--stdio'] " npm install -g vscode-css-languageserver-bin
-"
-"     set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
-"     autocmd FileType css nnoremap <buffer><Leader>f gggqG<CR>
-"
-"     " Add this to .vim/settings.json
-"     "
-"     " {
-"     " "css": {
-"     " 	"format": {
-"     " 		"enable": true
-"     " 	}
-"     " }
-" else
-"     echo "LSP: css-languageserver not installed!\n"
-" endif
-"
-" if executable('json-languageserver')
-"     let g:LanguageClient_serverCommands.json = ['json-languageserver', '--stdio'] " npm install -g vscode-json-languageserver-bin
-"
-"     set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
-"     autocmd FileType json nnoremap <buffer><Leader>f gggqG<CR>
-"
-"     " Add this to .vim/settings.json
-"     "
-"     " {
-"     " "json": {
-"     " 	"format": {
-"     " 		"enable": true
-"     " 	}
-"     " }
-" else
-"     echo "LSP: json-languageserver not installed!\n"
-" endif
+if executable('html-languageserver')
+    let g:LanguageClient_serverCommands.html = ['html-languageserver', '--stdio'] " npm install -g vscode-html-languageserver-bin
+
+    set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
+    autocmd FileType html nnoremap <buffer><Leader>f gggqG<CR>
+
+    " Add this to .vim/settings.json
+    "
+    " {
+    " "html": {
+    " 	"format": {
+    " 		"enable": true
+    " 	}
+    " }
+else
+    echo "LSP: html-languageserver not installed!\n"
+endif
+
+if executable('css-languageserver')
+    let g:LanguageClient_serverCommands.css = ['css-languageserver', '--stdio'] " npm install -g vscode-css-languageserver-bin
+
+    set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
+    autocmd FileType css nnoremap <buffer><Leader>f gggqG<CR>
+
+    " Add this to .vim/settings.json
+    "
+    " {
+    " "css": {
+    " 	"format": {
+    " 		"enable": true
+    " 	}
+    " }
+else
+    echo "LSP: css-languageserver not installed!\n"
+endif
+
+if executable('json-languageserver')
+    let g:LanguageClient_serverCommands.json = ['json-languageserver', '--stdio'] " npm install -g vscode-json-languageserver-bin
+
+    set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
+    autocmd FileType json nnoremap <buffer><Leader>f gggqG<CR>
+
+    " Add this to .vim/settings.json
+    "
+    " {
+    " "json": {
+    " 	"format": {
+    " 		"enable": true
+    " 	}
+    " }
+else
+    echo "LSP: json-languageserver not installed!\n"
+endif
 
 if executable('javascript-typescript-stdio')
     let g:LanguageClient_serverCommands.javascript = ['javascript-typescript-stdio'] " npm install -g javascript-typescript-langserver
@@ -220,14 +228,14 @@ else
 endif
 
 if executable('bash-language-server')
-    let g:LanguageClient_serverCommands.python = ['bash-language-server'] " npm -g install bash-language-server
+    let g:LanguageClient_serverCommands.sh = ['bash-language-server'] " npm -g install bash-language-server
     autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: bash-language-server not installed!\n"
 endif
 
 if executable('docker-langserver')
-    let g:LanguageClient_serverCommands.python = ['docker-langserver', '--stdio'] " npm -g install dockerfile-language-server-nodejs
+    let g:LanguageClient_serverCommands.docker = ['docker-langserver', '--stdio'] " npm -g install dockerfile-language-server-nodejs
     autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
 else
     echo "LSP: docker-langserver not installed!\n"
@@ -287,7 +295,7 @@ function! Occur()
 
     let &errorformat = original_errorformat
 
-    copen
+    rightbelow copen
 endfunction
 
 map <Leader>o :call Occur()<CR>
