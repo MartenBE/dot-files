@@ -36,6 +36,7 @@ highlight! link Type            Keyword
 highlight! link StorageClass    Keyword
 highlight! link Structure       Keyword
 highlight! link Typedef         Keyword
+highlight Todo                  ctermfg=3 guifg=#FFFFFF guibg=#FF0000 gui=none cterm=bold
 
 " *Special	any special symbol
 "  SpecialChar	special character in a constant

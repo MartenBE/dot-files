@@ -5,37 +5,49 @@ if $COLORTERM ==? "truecolor"
     set termguicolors
 endif
 
+" ******************************************************************************
 
 set ruler " show current row and column
-set cursorline
+set cursorline " highlight cursorline
 set number " show line numbers
+
 set autoread " check if the file has been changed
 set encoding=utf-8 " enable UTF-8 support
-set hlsearch
-set incsearch
-set ignorecase
-set smartcase
+
+set hlsearch " Highlight found searches
+set incsearch " Shows the match while typing
+set ignorecase " Ignore case by default
+set smartcase " Make search case sensitive only if it contains uppercase letters
+set wrapscan " Search again from top when reached the bottom
+
 set gdefault
-set nobackup
-set noswapfile
 set clipboard+=unnamedplus
 set breakindent " https://bluz71.github.io/2017/05/15/vim-tips-tricks.html
-set showbreak=░░░░ " →
+
 set splitbelow " Open new split panes to right and bottom, which feels more natural than Vim’s default
 set splitright
 
+set noswapfile " Don't use swapfile
+set nobackup " Don't create backup files
+
 " For showing whitespace characters
-set listchars=tab:»\ ,space:•,eol:¶
+set nolist " Do not show listchars by default
+set listchars=tab:»\ ,space:•,eol:¶,nbsp:␣,trail:•,extends:⟩,precedes:⟨
+set showbreak=↪ " ░░░░ → ↪
 
 " http://vim.wikia.com/wiki/VimTip83
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
-set expandtab
-"
+set tabstop=4 " Tell vim how many columns a tab counts for
+set softtabstop=4 " control how many columns vim uses when you hit Tab in insert mode
+set shiftwidth=4 " Control how many columns text is indented with the reindent operations
+set expandtab " Hitting Tab in insert mode will produce the appropriate number of spaces
+
+set showcmd " Show command
+" set nowrap " Don't wrap lines
+
 let &colorcolumn="80,120" " Highlights the last column
-" let &colorcolumn="80," . join(range(120, 999), ",") " Highlights everything past 120
-"
+
+" ******************************************************************************
+
 " Install Vim Plug if not installed
 if executable("curl")
     if empty(glob('~/.config/nvim/autoload/plug.vim'))
@@ -53,35 +65,31 @@ Plug 'tomtom/tcomment_vim'
 Plug 'djoshea/vim-autoread' " auto-update changed files
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'Shougo/deoplete.nvim', { 'do': ':UpdateRemotePlugins' }
+Plug 'junegunn/fzf'
 Plug 'autozimu/LanguageClient-neovim', { 'branch': 'next', 'do': 'bash install.sh' }
 Plug 'chrisbra/csv.vim'
-Plug 'fidian/hexmode'
-" Plug 'airblade/vim-gitgutter'
 Plug 'chrisbra/changesPlugin'
+Plug 'alvan/vim-closetag'
+Plug 'mustache/vim-mustache-handlebars'
 call plug#end()
 
 colorscheme martijn-vim-colorscheme
 syntax on
-
+"
 " *** keymap *******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
-
+"
 let mapleader = "\<SPACE>"
-
+"
 nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
 nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
-
+"
 nmap <Leader>s :split<CR>
 nmap <Leader>v :vsplit<CR>
 map <Leader>f mzgg=G`z " Format buffer
 nmap <Leader><Tab> :bn<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
-nnoremap <C-q> :bp\|bd #<CR> " kill buffer
-
-" let g:html_indent_script1 = "inc"
-" let g:html_indent_style1 = "inc"
-" let g:html_indent_inctags = "html,body,head"
-
+"
 " *** vim-airline **************************************************************
 
 let g:airline#extensions#tabline#enabled = 1
@@ -104,7 +112,7 @@ map <Leader>tig :IndentGuidesToggle<CR>
 
 " https://vi.stackexchange.com/questions/12520/markdown-in-neovim-which-plugin-sets-conceallevel-2/12521#12521
 autocmd FileType markdown let g:indentLine_enabled=0
-autocmd FileType json let g:indentLine_enabled=0let
+autocmd FileType json let g:indentLine_enabled=0
 let g:tex_conceal = ""
 
 " *** tcomment *****************************************************************
@@ -114,15 +122,26 @@ map <Leader>cb :TCommentBlock<CR>
 
 " *** deoplete *****************************************************************
 
+set completeopt -=preview " menuone,preview " https://github.com/zchee/deoplete-clang/issues/55
+
 let g:deoplete#enable_at_startup = 1
-set completeopt -=preview " https://github.com/zchee/deoplete-clang/issues/55
 
 " *** LanguageClient ***********************************************************
 
 set hidden
 set signcolumn=yes
 
+" https://github.com/autozimu/LanguageClient-neovim/blob/next/doc/LanguageClient.txt
+
+let g:LanguageClient_loggingFile = '/tmp/LanguageClient.log'
+let g:LanguageClient_loggingLevel = 'INFO'
+let g:LanguageClient_serverStderr = '/tmp/LanguageServer.log'
+let g:LanguageClient_autoStart = 1
 let g:LanguageClient_serverCommands = {}
+
+" weghalen als sql server is toegevoegd
+let g:loaded_sql_completion = 0 " Vermijden fout: 'SQLComplete: The dbext plugin must be loaded for dynamic SQL completion'
+let g:omni_sql_no_default_maps = 1
 
 if executable('clangd')
     let g:LanguageClient_serverCommands.c = ['clangd']
@@ -132,30 +151,63 @@ else
     echo "LSP: clangd not installed!\n"
 endif
 
-if executable('html-languageserver')
-    let g:LanguageClient_serverCommands.html = ['html-languageserver', '--stdio'] " npm install -g vscode-html-languageserver-bin
-    autocmd FileType html nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-else
-    echo "LSP: html-languageserver not installed!\n"
-endif
-
-if executable('css-languageserver')
-    let g:LanguageClient_serverCommands.css = ['css-languageserver', '--stdio'] " npm install -g vscode-css-languageserver-bin
-    autocmd FileType css nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-else
-    echo "LSP: css-languageserver not installed!\n"
-endif
-
-if executable('json-languageserver')
-    let g:LanguageClient_serverCommands.json = ['json-languageserver', '--stdio'] " npm install -g vscode-json-languageserver-bin
-    autocmd FileType json nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-else
-    echo "LSP: json-languageserver not installed!\n"
-endif
+" if executable('html-languageserver')
+"     let g:LanguageClient_serverCommands.html = ['html-languageserver', '--stdio'] " npm install -g vscode-html-languageserver-bin
+"
+"     set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
+"     autocmd FileType html nnoremap <buffer><Leader>f gggqG<CR>
+"
+"     " Add this to .vim/settings.json
+"     "
+"     " {
+"     " "html": {
+"     " 	"format": {
+"     " 		"enable": true
+"     " 	}
+"     " }
+" else
+"     echo "LSP: html-languageserver not installed!\n"
+" endif
+"
+" if executable('css-languageserver')
+"     let g:LanguageClient_serverCommands.css = ['css-languageserver', '--stdio'] " npm install -g vscode-css-languageserver-bin
+"
+"     set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
+"     autocmd FileType css nnoremap <buffer><Leader>f gggqG<CR>
+"
+"     " Add this to .vim/settings.json
+"     "
+"     " {
+"     " "css": {
+"     " 	"format": {
+"     " 		"enable": true
+"     " 	}
+"     " }
+" else
+"     echo "LSP: css-languageserver not installed!\n"
+" endif
+"
+" if executable('json-languageserver')
+"     let g:LanguageClient_serverCommands.json = ['json-languageserver', '--stdio'] " npm install -g vscode-json-languageserver-bin
+"
+"     set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
+"     autocmd FileType json nnoremap <buffer><Leader>f gggqG<CR>
+"
+"     " Add this to .vim/settings.json
+"     "
+"     " {
+"     " "json": {
+"     " 	"format": {
+"     " 		"enable": true
+"     " 	}
+"     " }
+" else
+"     echo "LSP: json-languageserver not installed!\n"
+" endif
 
 if executable('javascript-typescript-stdio')
     let g:LanguageClient_serverCommands.javascript = ['javascript-typescript-stdio'] " npm install -g javascript-typescript-langserver
-    autocmd FileType javascript nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
+    " autocmd FileType javascript nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR> " Nog niet geimplementeerd
 else
     echo "LSP: javascript-typescript-stdio not installed!\n"
 endif
@@ -167,7 +219,19 @@ else
     echo "LSP: pyls not installed!\n"
 endif
 
-let g:LanguageClient_autoStart = 1
+if executable('bash-language-server')
+    let g:LanguageClient_serverCommands.python = ['bash-language-server'] " npm -g install bash-language-server
+    autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
+else
+    echo "LSP: bash-language-server not installed!\n"
+endif
+
+if executable('docker-langserver')
+    let g:LanguageClient_serverCommands.python = ['docker-langserver', '--stdio'] " npm -g install dockerfile-language-server-nodejs
+    autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
+else
+    echo "LSP: docker-langserver not installed!\n"
+endif
 
 " *** vim-trailing-whitespace **************************************************
 
@@ -178,6 +242,10 @@ map <Leader>dw :FixWhitespace<CR>
 highlight ChangesSignTextAdd ctermfg=2 guifg=#228b22 gui=bold cterm=bold
 highlight ChangesSignTextCh  ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
 highlight ChangesSignTextDel ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
+
+" *** vim-closetag *************************************************************
+
+let g:closetag_filenames = '*.xml,*.htm,*.html,*.xhtml,*.phtml,*.php'
 
 " ******************************************************************************
 " *** Custom functions *********************************************************
@@ -198,26 +266,28 @@ map <Leader>dr :call DrawHRule(&colorcolumn)<CR>
 
 " https://github.com/vim-scripts/occur.vim/blob/master/plugin/occur.vim
 
-function! Occur(...)
-    " Clear the results window
-    cexpr "================= occur result ================="
+function! Occur()
+    let l:pattern = input("Pattern: ")
+
+    if !empty(l:pattern)
+        let @/ = l:pattern
+    elseif empty(@/)
+        echo "There was no search pattern in @"
+        return
+    endif
+
+    cexpr "Occur result:"
     cclose
 
-    " let pattern = get(a:, 1)
-    " if pattern
-    "     exec 'vimgrep "' . pattern . '" %'
-    " else
-    "     let original_errorformat = &errorformat
-    "     let &errorformat = '%f:%l:%m'
+    let original_errorformat = &errorformat
+    let &errorformat = '%l:%m'
 
-    let expr = 'caddexpr expand("%") . ":" . line(".") . ":" . getline(".")'
+    let expr = 'caddexpr line(".") . ":" . getline(".")'
     exec 'silent keepjumps g/' . @/ . '/' . expr
 
-    "     let &errorformat = original_errorformat
-    " endif
+    let &errorformat = original_errorformat
 
     copen
-    only
 endfunction
 
 map <Leader>o :call Occur()<CR>
