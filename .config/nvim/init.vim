@@ -26,6 +26,7 @@ set breakindent " https://bluz71.github.io/2017/05/15/vim-tips-tricks.html
 
 set splitbelow " Open new split panes to right and bottom, which feels more natural than Vim’s default
 set splitright
+set fillchars=vert:\ 
 
 set noswapfile " Don't use swapfile
 set nobackup " Don't create backup files
@@ -72,25 +73,27 @@ Plug 'autozimu/LanguageClient-neovim', { 'branch': 'next', 'do': 'bash install.s
 Plug 'chrisbra/csv.vim'
 Plug 'chrisbra/changesPlugin'
 Plug 'alvan/vim-closetag'
+Plug 'sakhnik/nvim-gdb'
+Plug 'https://gitlab.com/Lenovsky/nuake.git'
 call plug#end()
 
 colorscheme martijn-vim-colorscheme
 syntax on
-"
+
 " *** keymap *******************************************************************
 " http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
-"
+
 let mapleader = "\<SPACE>"
-"
+
 nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
-nmap <silent> <leader>sv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
-"
+nmap <silent> <leader>rv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
+
 nmap <Leader>s :split<CR>
 nmap <Leader>v :vsplit<CR>
 map <Leader>f mzgg=G`z " Format buffer
 nmap <Leader><Tab> :bn<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
-"
+
 " *** vim-airline **************************************************************
 
 let g:airline#extensions#tabline#enabled = 1
@@ -98,6 +101,15 @@ let g:airline_theme = 'jellybeans'
 let g:airline_symbols_ascii = 1
 let g:airline_detect_modified = 1
 let g:airline_powerline_fonts = 1
+
+" *** nuake ********************************************************************
+
+nnoremap <F4> :Nuake<CR>
+inoremap <F4> <C-\><C-n>:Nuake<CR>
+tnoremap <F4> <C-\><C-n>:Nuake<CR>
+
+let g:nuake_position = 1 " 0: horizontal, 1: vertical (default 0)
+let g:nuake_size = 0.5 " (default 0.25)
 
 " *** nerdtree *****************************************************************
 
@@ -115,18 +127,17 @@ map <Leader>tig :IndentGuidesToggle<CR>
 autocmd FileType markdown let g:indentLine_enabled=0
 autocmd FileType json let g:indentLine_enabled=0
 let g:tex_conceal = ""
+let g:indentLine_char = '┆,' " ¦, ┆, │, ⎸, or ▏
 
 " *** tcomment *****************************************************************
 
 map <Leader>c :TComment<CR>
 map <Leader>cb :TCommentBlock<CR>
 
-" *** deoplete *****************************************************************
-"
-" set completeopt -=preview " menuone,preview " https://github.com/zchee/deoplete-clang/issues/55
-"
-" let g:deoplete#enable_at_startup = 1
-"
+let g:tcomment#filetype#guess = 0
+
+" call tcomment#type#Define('c', '// %s')
+
 " *** ncm2 *********************************************************************
 
 set completeopt=noinsert,menuone,noselect " note that must keep noinsert in completeopt, the others is optional

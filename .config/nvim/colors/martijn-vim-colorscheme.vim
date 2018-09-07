@@ -88,6 +88,9 @@ highlight! link DiffDelete      String
 " TermCursorNC	cursor in an unfocused terminal
 " ErrorMsg	error messages on the command line
 " VertSplit	the column separating vertically split windows
+
+highlight! link VertSplit LineNr
+
 " Folded		line used for closed folds
 " FoldColumn	'foldcolumn'
 " SignColumn	column where |signs| are displayed
