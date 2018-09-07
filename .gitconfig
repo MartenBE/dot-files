@@ -4,3 +4,7 @@
     email = martijn.saelens@protonmail.com
 [alias]
     tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(green)(%cr)%Creset %C(bold blue)<%an>%Creset' --graph
+[color]
+	ui = always
+[core]
+	pager = less -R
