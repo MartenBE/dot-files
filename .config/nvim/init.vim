@@ -166,8 +166,8 @@ if executable('clangd')
     let g:LanguageClient_serverCommands.c = ['clangd']
     let g:LanguageClient_serverCommands.cpp = ['clangd']
     autocmd FileType c,cpp,objc nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-else
-    echo "LSP: clangd not installed!\n"
+" else
+"     echo "LSP: clangd not installed!\n"
 endif
 
 if executable('html-languageserver')
@@ -184,8 +184,8 @@ if executable('html-languageserver')
     " 		"enable": true
     " 	}
     " }
-else
-    echo "LSP: html-languageserver not installed!\n"
+" else
+"     echo "LSP: html-languageserver not installed!\n"
 endif
 
 if executable('css-languageserver')
@@ -202,8 +202,8 @@ if executable('css-languageserver')
     " 		"enable": true
     " 	}
     " }
-else
-    echo "LSP: css-languageserver not installed!\n"
+" else
+"     echo "LSP: css-languageserver not installed!\n"
 endif
 
 if executable('json-languageserver')
@@ -220,36 +220,36 @@ if executable('json-languageserver')
     " 		"enable": true
     " 	}
     " }
-else
-    echo "LSP: json-languageserver not installed!\n"
+" else
+"     echo "LSP: json-languageserver not installed!\n"
 endif
 
 if executable('javascript-typescript-stdio')
     let g:LanguageClient_serverCommands.javascript = ['javascript-typescript-stdio'] " npm install -g javascript-typescript-langserver
     " autocmd FileType javascript nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR> " Nog niet geimplementeerd
-else
-    echo "LSP: javascript-typescript-stdio not installed!\n"
+" else
+"     echo "LSP: javascript-typescript-stdio not installed!\n"
 endif
 
 if executable('pyls')
     let g:LanguageClient_serverCommands.python = ['pyls'] " pip install 'python-language-server[all]'
     autocmd FileType python nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-else
-    echo "LSP: pyls not installed!\n"
+" else
+"     echo "LSP: pyls not installed!\n"
 endif
 
 if executable('bash-language-server')
     let g:LanguageClient_serverCommands.sh = ['bash-language-server'] " npm -g install bash-language-server
     autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-else
-    echo "LSP: bash-language-server not installed!\n"
+" else
+"     echo "LSP: bash-language-server not installed!\n"
 endif
 
 if executable('docker-langserver')
     let g:LanguageClient_serverCommands.docker = ['docker-langserver', '--stdio'] " npm -g install dockerfile-language-server-nodejs
     autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-else
-    echo "LSP: docker-langserver not installed!\n"
+" else
+"     echo "LSP: docker-langserver not installed!\n"
 endif
 
 " *** vim-trailing-whitespace **************************************************
