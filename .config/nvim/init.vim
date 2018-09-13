@@ -53,7 +53,7 @@ let &colorcolumn="80,120" " Highlights the last column
 if executable("curl")
     if empty(glob('~/.config/nvim/autoload/plug.vim'))
         silent !curl -fLo ~/.config/nvim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-        autocmd VimEnter * PlugInstall
+        autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
     endif
 endif
 
