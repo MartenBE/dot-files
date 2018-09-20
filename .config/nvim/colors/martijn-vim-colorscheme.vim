@@ -36,6 +36,7 @@ highlight! link Structure       Keyword
 highlight! link Typedef         Keyword
 highlight Todo                  ctermfg=3 guifg=#FFFFFF guibg=#FF0000 gui=none cterm=bold
 highlight ColorColumn           guibg=#4d0000 gui=none
+highlight! link SideColumn      Normal
 highlight CursorLine            guibg=#292929 gui=none
 highlight! link DiffAdd         Comment
 highlight! link DiffChange      Keyword
