@@ -75,6 +75,8 @@ Plug 'chrisbra/changesPlugin'
 Plug 'alvan/vim-closetag'
 Plug 'sakhnik/nvim-gdb'
 Plug 'https://gitlab.com/Lenovsky/nuake.git'
+Plug 'fidian/hexmode'
+Plug 'junegunn/fzf.vim'
 call plug#end()
 
 colorscheme martijn-vim-colorscheme
@@ -93,6 +95,10 @@ nmap <Leader>v :vsplit<CR>
 map <Leader>f mzgg=G`z " Format buffer
 nmap <Leader><Tab> :bn<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
+
+" *** hexmode ******************************************************************
+
+nmap <Leader>hm :Hexmode<CR>
 
 " *** vim-airline **************************************************************
 
@@ -266,6 +272,12 @@ highlight ChangesSignTextDel ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
 
 let g:closetag_filenames = '*.xml,*.htm,*.html,*.xhtml,*.phtml,*.php'
 
+" *** fzf **********************************************************************
+
+nnoremap <leader>p :History<CR>
+nnoremap <leader>b :Buffers<CR>
+nnoremap <leader>t :Files<CR>
+
 " ******************************************************************************
 " *** Custom functions *********************************************************
 " ******************************************************************************
@@ -328,3 +340,4 @@ map <Leader>o :call Occur()<CR>
 " So there you have it. I just spent 5 paragraphs on exiting from Vim. oO
 "
 " Anyway, the wiki should say <ESC>:x<RET> and not <ESC>:wq<RET> :)
+"

@@ -12,12 +12,8 @@ export PATH
 
 EDITOR=nvim
 XDG_CONFIG_HOME=~/.config
-LIBCLANG_BIN=/usr/lib64/libclang.so
-CLANG_BIN=/usr/lib64/clang
 export EDITOR
 export XDG_CONFIG_HOME
-export LIBCLANG_BIN
-export CLANG_BIN
 
 HISTFILESIZE=1000000000
 HISTSIZE=1000000
