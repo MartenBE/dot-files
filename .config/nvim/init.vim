@@ -21,7 +21,7 @@ set smartcase " Make search case sensitive only if it contains uppercase letters
 set wrapscan " Search again from top when reached the bottom
 
 set gdefault
-set clipboard+=unnamedplus
+set clipboard^=unnamedplus
 set breakindent " https://bluz71.github.io/2017/05/15/vim-tips-tricks.html
 
 set splitbelow " Open new split panes to right and bottom, which feels more natural than Vim’s default
@@ -89,6 +89,7 @@ let mapleader = "\<SPACE>"
 
 nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
 nmap <silent> <leader>rv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
+nnoremap <silent> <leader>/ /search_disabled<CR> " enable/disable search highlight
 
 nmap <Leader>s :split<CR>
 nmap <Leader>v :vsplit<CR>
