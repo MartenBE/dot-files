@@ -8,4 +8,7 @@
     "window.closeWhenEmpty": true,
     "window.restoreWindows": "none",
     "window.zoomLevel": 1,
+    "terminal.explorerKind": "external",
+    "terminal.external.linuxExec": "konsole",
+    "terminal.integrated.fontSize": 12,
 }
