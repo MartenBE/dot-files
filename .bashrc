@@ -39,3 +39,5 @@ alias monero="bitcoin-chart-cli --coin XMR --hours 14 --currency EUR"
 alias coins="bitcoin && monero"
 alias contiker="docker run --privileged --rm=true -v ~/git/contiki-marsaele:/home/user/contiki-marsaele -v ~/git/contiki:/home/user/contiki -v ~/git/contiki-ng:/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng"
 alias tensorflow="docker run -it tensorflow/tensorflow bash"
+
+export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"

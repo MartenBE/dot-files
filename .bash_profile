@@ -31,23 +31,29 @@ LC_PAPER=nl_BE.UTF-8        # LC_PAPER Defines default paper size.
 # KDE: Delete ~/.config/plasma-locale-settings.sh
 
 ctmux() {
-    if [ -z "$HOSTS" ]; then
-       echo -n "Please provide of list of hosts separated by spaces [ENTER]: "
-       read HOSTS
+    if [[ -z $@ ]]
+    then
+        echo "No hosts given"
+        return 1
     fi
 
-    local hosts=( $HOSTS )
+    TMUX_SESSION=mssh
 
+    tmux new -s $TMUX_SESSION -d
 
-    tmux new-window "ssh ${hosts[0]}"
-    unset hosts[0];
-    for i in "${hosts[@]}"; do
-        tmux split-window -h  "ssh $i"
-        tmux select-layout tiled > /dev/null
+    tmux send-keys -t $TMUX_SESSION "ssh $1" C-m
+
+    for h in ${@:2}
+    do
+        tmux split-window -h -t $TMUX_SESSION
+        tmux select-layout -t $TMUX_SESSION tiled
+        tmux send-keys -t $TMUX_SESSION "ssh $h" C-m
     done
-    tmux select-pane -t 0
-    tmux set-window-option synchronize-panes on > /dev/null
 
-    HOSTS=${HOSTS:=$*}
+    tmux set-window-option synchronize-panes on
+
+    tmux attach -t $TMUX_SESSION
 }
+
+export -f ctmux
 

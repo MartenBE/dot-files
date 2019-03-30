@@ -45,6 +45,9 @@ set expandtab " Hitting Tab in insert mode will produce the appropriate number o
 set showcmd " Show command
 " set nowrap " Don't wrap lines
 
+set hidden
+set signcolumn=yes
+
 let &colorcolumn="80,120" " Highlights the last column
 
 " ******************************************************************************
@@ -65,18 +68,12 @@ Plug 'Yggdroot/indentLine'
 Plug 'tomtom/tcomment_vim'
 Plug 'djoshea/vim-autoread' " auto-update changed files
 Plug 'bronson/vim-trailing-whitespace'
-Plug 'ncm2/ncm2'
-Plug 'roxma/nvim-yarp' " ncm2 requires nvim-yarp
-Plug 'ncm2/ncm2-bufword'
-Plug 'ncm2/ncm2-path'
-Plug 'autozimu/LanguageClient-neovim', { 'branch': 'next', 'do': 'bash install.sh' }
 Plug 'chrisbra/csv.vim'
-Plug 'chrisbra/changesPlugin'
+" Plug 'chrisbra/changesPlugin'
 Plug 'alvan/vim-closetag'
-Plug 'sakhnik/nvim-gdb'
-Plug 'https://gitlab.com/Lenovsky/nuake.git'
 Plug 'fidian/hexmode'
-Plug 'junegunn/fzf.vim'
+Plug 'neoclide/coc.nvim', {'tag': '*', 'do': { -> coc#util#install()}}
+Plug 'sakhnik/nvim-gdb', { 'do': './install.sh' }
 call plug#end()
 
 colorscheme martijn-vim-colorscheme
@@ -93,9 +90,11 @@ nnoremap <silent> <leader>/ /search_disabled<CR> " enable/disable search highlig
 
 nmap <Leader>s :split<CR>
 nmap <Leader>v :vsplit<CR>
-map <Leader>f mzgg=G`z " Format buffer
+map <Leader>f gg=G " Format buffer
 nmap <Leader><Tab> :bn<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
+
+" *** varia ********************************************************************
 
 " *** hexmode ******************************************************************
 
@@ -109,15 +108,6 @@ let g:airline_symbols_ascii = 1
 let g:airline_detect_modified = 1
 let g:airline_powerline_fonts = 1
 
-" *** nuake ********************************************************************
-
-nnoremap <F4> :Nuake<CR>
-inoremap <F4> <C-\><C-n>:Nuake<CR>
-tnoremap <F4> <C-\><C-n>:Nuake<CR>
-
-let g:nuake_position = 1 " 0: horizontal, 1: vertical (default 0)
-let g:nuake_size = 0.5 " (default 0.25)
-
 " *** nerdtree *****************************************************************
 
 let NERDTreeShowHidden=1 " Show hidden files
@@ -130,9 +120,13 @@ map <Leader>tn :NERDTreeToggle<CR>
 
 map <Leader>tig :IndentGuidesToggle<CR>
 
+let g:indentLine_faster = 1
+let g:indentLine_setConceal = 0
+
 " https://vi.stackexchange.com/questions/12520/markdown-in-neovim-which-plugin-sets-conceallevel-2/12521#12521
 autocmd FileType markdown let g:indentLine_enabled=0
 autocmd FileType json let g:indentLine_enabled=0
+let g:indentLine_fileTypeExclude = ['json', 'markdown']
 let g:tex_conceal = ""
 let g:indentLine_char = '┆,' " ¦, ┆, │, ⎸, or ▏
 
@@ -145,119 +139,14 @@ let g:tcomment#filetype#guess = 0
 
 " call tcomment#type#Define('c', '// %s')
 
-" *** ncm2 *********************************************************************
+" *** coc.nvim *****************************************************************
 
-set completeopt=noinsert,menuone,noselect " note that must keep noinsert in completeopt, the others is optional
-autocmd BufEnter * call ncm2#enable_for_buffer() " enable ncm2 for all buffer
+autocmd FileType cpp,c setl formatexpr=CocAction('formatSelected')
 
-let g:ncm2#complete_length = 2
+command! -nargs=0 Format :call CocAction('format')
 
-" *** LanguageClient ***********************************************************
-
-set hidden
-set signcolumn=yes
-
-" https://github.com/autozimu/LanguageClient-neovim/blob/next/doc/LanguageClient.txt
-
-let g:LanguageClient_loggingFile = '/tmp/LanguageClient.log'
-let g:LanguageClient_loggingLevel = 'INFO'
-let g:LanguageClient_serverStderr = '/tmp/LanguageServer.log'
-let g:LanguageClient_autoStart = 1
-let g:LanguageClient_serverCommands = {}
-
-" weghalen als sql server is toegevoegd
-let g:loaded_sql_completion = 0 " Vermijden fout: 'SQLComplete: The dbext plugin must be loaded for dynamic SQL completion'
-let g:omni_sql_no_default_maps = 1
-
-if executable('clangd')
-    let g:LanguageClient_serverCommands.c = ['clangd']
-    let g:LanguageClient_serverCommands.cpp = ['clangd']
-    autocmd FileType c,cpp,objc nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-" else
-"     echo "LSP: clangd not installed!\n"
-endif
-
-if executable('html-languageserver')
-    let g:LanguageClient_serverCommands.html = ['html-languageserver', '--stdio'] " npm install -g vscode-html-languageserver-bin
-
-    set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
-    autocmd FileType html nnoremap <buffer><Leader>f gggqG<CR>
-
-    " Add this to .vim/settings.json
-    "
-    " {
-    " "html": {
-    " 	"format": {
-    " 		"enable": true
-    " 	}
-    " }
-" else
-"     echo "LSP: html-languageserver not installed!\n"
-endif
-
-if executable('css-languageserver')
-    let g:LanguageClient_serverCommands.css = ['css-languageserver', '--stdio'] " npm install -g vscode-css-languageserver-bin
-
-    set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
-    autocmd FileType css nnoremap <buffer><Leader>f gggqG<CR>
-
-    " Add this to .vim/settings.json
-    "
-    " {
-    " "css": {
-    " 	"format": {
-    " 		"enable": true
-    " 	}
-    " }
-" else
-"     echo "LSP: css-languageserver not installed!\n"
-endif
-
-if executable('json-languageserver')
-    let g:LanguageClient_serverCommands.json = ['json-languageserver', '--stdio'] " npm install -g vscode-json-languageserver-bin
-
-    set formatexpr=LanguageClient#textDocument_rangeFormatting_sync()
-    autocmd FileType json nnoremap <buffer><Leader>f gggqG<CR>
-
-    " Add this to .vim/settings.json
-    "
-    " {
-    " "json": {
-    " 	"format": {
-    " 		"enable": true
-    " 	}
-    " }
-" else
-"     echo "LSP: json-languageserver not installed!\n"
-endif
-
-if executable('javascript-typescript-stdio')
-    let g:LanguageClient_serverCommands.javascript = ['javascript-typescript-stdio'] " npm install -g javascript-typescript-langserver
-    " autocmd FileType javascript nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR> " Nog niet geimplementeerd
-" else
-"     echo "LSP: javascript-typescript-stdio not installed!\n"
-endif
-
-if executable('pyls')
-    let g:LanguageClient_serverCommands.python = ['pyls'] " pip install 'python-language-server[all]'
-    autocmd FileType python nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-" else
-"     echo "LSP: pyls not installed!\n"
-endif
-
-if executable('bash-language-server')
-    let g:LanguageClient_serverCommands.sh = ['bash-language-server'] " npm -g install bash-language-server
-    autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-" else
-"     echo "LSP: bash-language-server not installed!\n"
-endif
-
-if executable('docker-langserver')
-    let g:LanguageClient_serverCommands.docker = ['docker-langserver', '--stdio'] " npm -g install dockerfile-language-server-nodejs
-    autocmd FileType sh nnoremap <buffer><Leader>f :call LanguageClient_textDocument_formatting()<CR>
-" else
-"     echo "LSP: docker-langserver not installed!\n"
-endif
+let g:airline_section_error = '%{airline#util#wrap(airline#extensions#coc#get_error(),0)}'
+let g:airline_section_warning = '%{airline#util#wrap(airline#extensions#coc#get_warning(),0)}'
 
 " *** vim-trailing-whitespace **************************************************
 
@@ -272,12 +161,6 @@ highlight ChangesSignTextDel ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
 " *** vim-closetag *************************************************************
 
 let g:closetag_filenames = '*.xml,*.htm,*.html,*.xhtml,*.phtml,*.php'
-
-" *** fzf **********************************************************************
-
-nnoremap <leader>p :History<CR>
-nnoremap <leader>b :Buffers<CR>
-nnoremap <leader>t :Files<CR>
 
 " ******************************************************************************
 " *** Custom functions *********************************************************
