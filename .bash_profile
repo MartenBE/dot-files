@@ -29,3 +29,25 @@ LC_TIME=nl_BE.UTF-8         # LC_TIME Defines formatting of dates and times.
 LC_PAPER=nl_BE.UTF-8        # LC_PAPER Defines default paper size.
 # LC_ALL 	Overrides all other settings. Don't set, bad practice!
 # KDE: Delete ~/.config/plasma-locale-settings.sh
+
+ctmux() {
+    if [ -z "$HOSTS" ]; then
+       echo -n "Please provide of list of hosts separated by spaces [ENTER]: "
+       read HOSTS
+    fi
+
+    local hosts=( $HOSTS )
+
+
+    tmux new-window "ssh ${hosts[0]}"
+    unset hosts[0];
+    for i in "${hosts[@]}"; do
+        tmux split-window -h  "ssh $i"
+        tmux select-layout tiled > /dev/null
+    done
+    tmux select-pane -t 0
+    tmux set-window-option synchronize-panes on > /dev/null
+
+    HOSTS=${HOSTS:=$*}
+}
+
