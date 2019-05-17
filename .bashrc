@@ -1,15 +1,43 @@
 # .bashrc
 
-# Source global definitions
+# Source global definitions ####################################################
+
 if [ -f /etc/bashrc ]
 then
     . /etc/bashrc
 fi
 
-# Uncomment the following line if you don't like systemctl's auto-paging feature:
-# export SYSTEMD_PAGER=
+# Set default C/C++ compiler ###################################################
 
-# User specific aliases and functions
+export CC=/usr/bin/clang
+export CXX=/usr/bin/clang++
+
+# Enable history in multiple terminals #########################################
+
+export HISTTIMEFORMAT='%F %T ' # Adds timestamps to history
+export HISTCONTROL=ignoredups:erasedups # Avoid duplicates
+shopt -s histappend # When the shell exits, append to the history file instead of overwriting it
+export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r" # After each command, append to the history file and reread it
+
+# Boot tmux each time ##########################################################
+
+# if command -v tmux &> /dev/null && [ -n "$PS1" ] && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]] && [ -z "$TMUX" ]
+# then
+#   exec tmux
+# fi
+
+# References
+#
+#     Using bash's command to check for existence of a command
+#       - http://man7.org/linux/man-pages/man1/bash.1.html#SHELL_BUILTIN_COMMANDS
+#     Why to use command instead of which to check for the existence of commands
+#       - https://unix.stackexchange.com/a/85250
+#     Using $PS1 to check for interactive shell
+#       - https://www.gnu.org/software/bash/manual/html_node/Is-this-Shell-Interactive_003f.html
+#     Expected state of $TERM environment variable "for all programs running inside tmux"
+#       - http://man7.org/linux/man-pages/man1/tmux.1.html#WINDOWS_AND_PANES
+
+# User specific aliases and functions ##########################################
 
 if [ -f `which powerline-daemon` ]
 then
@@ -32,7 +60,8 @@ then
 fi
 
 alias ls='ls --color=auto'
-alias ll='ls -la'
+alias ll='ls -lhpqa'
+alias dd='dd status=progress '
 alias showdisks="ls -l /dev/disk/by-id"
 alias bitcoin="bitcoin-chart-cli --hours 14 --currency EUR"
 alias monero="bitcoin-chart-cli --coin XMR --hours 14 --currency EUR"

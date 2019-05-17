@@ -94,6 +94,8 @@ map <Leader>f gg=G " Format buffer
 nmap <Leader><Tab> :bn<CR>
 nmap <Leader>tws :set list!<CR> " Toggle view whitespace
 
+cmap w!! w !sudo tee > /dev/null % " Allow saving of files as sudo when I forgot to start vim using sudo.
+
 " *** varia ********************************************************************
 
 " *** hexmode ******************************************************************
@@ -147,6 +149,10 @@ command! -nargs=0 Format :call CocAction('format')
 
 let g:airline_section_error = '%{airline#util#wrap(airline#extensions#coc#get_error(),0)}'
 let g:airline_section_warning = '%{airline#util#wrap(airline#extensions#coc#get_warning(),0)}'
+
+nmap <silent> <leader>dd <Plug>(coc-definition)
+nmap <silent> <leader>dr <Plug>(coc-references)
+nmap <silent> <leader>dj <Plug>(coc-implementation)
 
 " *** vim-trailing-whitespace **************************************************
 
