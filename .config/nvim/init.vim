@@ -63,7 +63,6 @@ endif
 call plug#begin('~/.config/nvim/plugged')
 Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
-Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' } " filetree
 Plug 'Yggdroot/indentLine'
 Plug 'tomtom/tcomment_vim'
 Plug 'djoshea/vim-autoread' " auto-update changed files
@@ -110,13 +109,15 @@ let g:airline_symbols_ascii = 1
 let g:airline_detect_modified = 1
 let g:airline_powerline_fonts = 1
 
-" *** nerdtree *****************************************************************
+" *** netrw ********************************************************************
 
-let NERDTreeShowHidden=1 " Show hidden files
-" autocmd vimenter * NERDTree " Show tree on boot
-autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif " Close vim if tree is the last open window
-"
-map <Leader>tn :NERDTreeToggle<CR>
+let g:netrw_banner = 0
+let g:netrw_liststyle = 3
+let g:netrw_browse_split = 4
+let g:netrw_winsize = 25
+let g:netrw_altv = 1
+
+map <Leader>tn :Vexplore<CR>
 
 " *** indentLine ***************************************************************
 
