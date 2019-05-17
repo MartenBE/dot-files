@@ -2,9 +2,12 @@
 [user]
     name = MartenBE
     email = martijn.saelens@protonmail.com
+    signingkey = 9407ED0C99F39F80
 [alias]
     tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(green)(%cr)%Creset %C(bold blue)<%an>%Creset' --graph
 [color]
-	ui = always
+    ui = always
 [core]
-	pager = less -R
+    pager = less -R
+[commit]
+	gpgsign = false
