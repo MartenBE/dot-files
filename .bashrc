@@ -12,13 +12,6 @@ fi
 export CC=/usr/bin/clang
 export CXX=/usr/bin/clang++
 
-# Enable history in multiple terminals #########################################
-
-export HISTTIMEFORMAT='%F %T ' # Adds timestamps to history
-export HISTCONTROL=ignoredups:erasedups # Avoid duplicates
-shopt -s histappend # When the shell exits, append to the history file instead of overwriting it
-export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r" # After each command, append to the history file and reread it
-
 # Boot tmux each time ##########################################################
 
 # if command -v tmux &> /dev/null && [ -n "$PS1" ] && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]] && [ -z "$TMUX" ]
