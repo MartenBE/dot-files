@@ -68,11 +68,8 @@ Plug 'tomtom/tcomment_vim'
 Plug 'djoshea/vim-autoread' " auto-update changed files
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'chrisbra/csv.vim'
-" Plug 'chrisbra/changesPlugin'
 Plug 'alvan/vim-closetag'
 Plug 'fidian/hexmode'
-Plug 'neoclide/coc.nvim', {'tag': '*', 'do': { -> coc#util#install()}}
-Plug 'sakhnik/nvim-gdb', { 'do': './install.sh' }
 call plug#end()
 
 colorscheme martijn-vim-colorscheme
@@ -141,19 +138,6 @@ map <Leader>cb :TCommentBlock<CR>
 let g:tcomment#filetype#guess = 0
 
 " call tcomment#type#Define('c', '// %s')
-
-" *** coc.nvim *****************************************************************
-
-autocmd FileType cpp,c setl formatexpr=CocAction('formatSelected')
-
-command! -nargs=0 Format :call CocAction('format')
-
-let g:airline_section_error = '%{airline#util#wrap(airline#extensions#coc#get_error(),0)}'
-let g:airline_section_warning = '%{airline#util#wrap(airline#extensions#coc#get_warning(),0)}'
-
-nmap <silent> <leader>dd <Plug>(coc-definition)
-nmap <silent> <leader>dr <Plug>(coc-references)
-nmap <silent> <leader>dj <Plug>(coc-implementation)
 
 " *** vim-trailing-whitespace **************************************************
 
