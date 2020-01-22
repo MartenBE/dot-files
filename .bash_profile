@@ -30,6 +30,8 @@ LC_PAPER=nl_BE.UTF-8        # LC_PAPER Defines default paper size.
 # LC_ALL 	Overrides all other settings. Don't set, bad practice!
 # KDE: Delete ~/.config/plasma-locale-settings.sh
 
+################################################################################
+
 ctmux() {
     if [[ -z $@ ]]
     then
@@ -38,9 +40,7 @@ ctmux() {
     fi
 
     TMUX_SESSION=mssh
-
-    tmux new -s $TMUX_SESSION -d
-
+    tmux new-session -s $TMUX_SESSION -d
     tmux send-keys -t $TMUX_SESSION "ssh $1" C-m
 
     for h in ${@:2}
@@ -51,9 +51,19 @@ ctmux() {
     done
 
     tmux set-window-option synchronize-panes on
-
     tmux attach -t $TMUX_SESSION
 }
 
 export -f ctmux
 
+diag() {
+    TMUX_SESSION=diag
+    tmux new-session -s $TMUX_SESSION -d
+    tmux send-keys -t $TMUX_SESSION "htop" C-m
+    tmux split-window -v -t $TMUX_SESSION "watch -n 1 sensors"
+    tmux split-window -h -t $TMUX_SESSION "watch -n 1 df -h"
+    tmux select-pane -t 0
+    tmux attach -t $TMUX_SESSION
+}
+
+export -f diag
