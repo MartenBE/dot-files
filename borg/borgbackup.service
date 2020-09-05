@@ -1,0 +1,11 @@
+[Unit]
+Description=Borg backup
+Requires=zfs-mount.service zfs.target network.target
+After=zfs-mount.service zfs.target network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/martijn/borg/borgbackup.sh
+EnvironmentFile=/home/martijn/borg/.borgbackup.conf
+User=martijn
+Group=martijn
