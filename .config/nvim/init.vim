@@ -1,9 +1,7 @@
 ﻿
 " set $XDG_CONFIG_HOME to ~/.config
 let $NVIM_TUI_ENABLE_TRUE_COLOR=1
-if $COLORTERM ==? "truecolor"
-    set termguicolors
-endif
+set termguicolors
 
 " ******************************************************************************
 
@@ -120,15 +118,16 @@ map <Leader>tn :Vexplore<CR>
 
 map <Leader>tig :IndentGuidesToggle<CR>
 
+let g:indentLine_enabled = 1
 let g:indentLine_faster = 1
-let g:indentLine_setConceal = 0
+" let g:indentLine_setConceal = 0
+let g:indentLine_char = '┆' " ¦, ┆, │, ⎸, or ▏
 
 " https://vi.stackexchange.com/questions/12520/markdown-in-neovim-which-plugin-sets-conceallevel-2/12521#12521
 autocmd FileType markdown let g:indentLine_enabled=0
 autocmd FileType json let g:indentLine_enabled=0
 let g:indentLine_fileTypeExclude = ['json', 'markdown']
 let g:tex_conceal = ""
-let g:indentLine_char = '┆,' " ¦, ┆, │, ⎸, or ▏
 
 " *** tcomment *****************************************************************
 
