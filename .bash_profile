@@ -67,3 +67,16 @@ diag() {
 }
 
 export -f diag
+
+chmodf() {
+    find $2 -type f -exec chmod $1 {} \;
+}
+
+export -f chmodf
+
+chmodd() {
+    find $2 -type d -exec chmod $1 {} \;
+}
+
+export -f chmodd
+
