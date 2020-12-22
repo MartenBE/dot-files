@@ -80,3 +80,22 @@ chmodd() {
 
 export -f chmodd
 
+backup() {
+    # Don't forget the trailing slash (/) for rsync!
+    mkdir -p $2
+    rsync -avn --progress $1 $2
+
+    echo "Is this OK? (y/N): "
+
+    read
+
+    if [ "$REPLY" != "y" ]
+    then
+        return
+    fi
+
+    rsync -av --progress $1 $2
+}
+
+export -f backup
+
