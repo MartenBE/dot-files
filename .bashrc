@@ -54,6 +54,7 @@ fi
 
 alias ls='ls --color=auto'
 alias ll='ls -lhpqa'
+alias less='less -R'
 alias dd='dd status=progress '
 alias showdisks="ls -l /dev/disk/by-id"
 alias bitcoin="bitcoin-chart-cli --hours 14 --currency EUR"
