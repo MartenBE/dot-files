@@ -1,0 +1,25 @@
+set linenumbers
+set tabsize 4
+set tabstospaces
+set mouse
+set autoindent
+set emptyline
+
+set titlecolor black,white
+set statuscolor white,black
+set keycolor white,black
+set functioncolor white,black
+set numbercolor white,black
+
+unbind ^C main
+
+bind F1 help main
+bind ^S writeout main
+bind ^X cut main
+bind ^C copy main
+bind ^P paste main
+bind ^F whereis main
+bind ^H replace main
+bind ^Z undo main
+bind ^Y redo main
+bind ^Q exit main
