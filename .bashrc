@@ -39,6 +39,7 @@ alias less='less -R'
 alias dd='dd status=progress '
 alias showdisks="ls -l /dev/disk/by-id"
 alias pubip="curl ipinfo.io/ip"
+alias update='sudo dnf update --refresh; flatpak update'
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
