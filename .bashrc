@@ -40,6 +40,8 @@ alias dd='dd status=progress '
 alias showdisks="ls -l /dev/disk/by-id"
 alias pubip="curl ipinfo.io/ip"
 alias updatedockercompose="sudo docker-compose pull && sudo docker-compose up --detach --build --remove-orphans && sudo docker-compose ps --all"
+alias update='sudo dnf update --refresh; flatpak update'
+alias serverupdate='sudo dnf update --refresh --exclude=kernel*'
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
