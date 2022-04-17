@@ -3,8 +3,6 @@
 let $NVIM_TUI_ENABLE_TRUE_COLOR=1
 set termguicolors
 
-" ******************************************************************************
-
 set ruler " show current row and column
 set cursorline " highlight cursorline
 set number " show line numbers
@@ -24,7 +22,7 @@ set breakindent " https://bluz71.github.io/2017/05/15/vim-tips-tricks.html
 
 set splitbelow " Open new split panes to right and bottom, which feels more natural than Vim’s default
 set splitright
-set fillchars=vert:\ 
+set fillchars=vert:\
 
 set noswapfile " Don't use swapfile
 set nobackup " Don't create backup files
@@ -48,113 +46,10 @@ set signcolumn=yes
 
 let &colorcolumn="80,120" " Highlights the last column
 
-" ******************************************************************************
-
-" Install Vim Plug if not installed
-if executable("curl")
-    if empty(glob('~/.config/nvim/autoload/plug.vim'))
-        silent !curl -fLo ~/.config/nvim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-        autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
-    endif
-endif
-
-call plug#begin('~/.config/nvim/plugged')
-Plug 'vim-airline/vim-airline'
-Plug 'vim-airline/vim-airline-themes'
-Plug 'Yggdroot/indentLine'
-Plug 'tomtom/tcomment_vim'
-Plug 'djoshea/vim-autoread' " auto-update changed files
-Plug 'bronson/vim-trailing-whitespace'
-Plug 'chrisbra/csv.vim'
-Plug 'alvan/vim-closetag'
-Plug 'fidian/hexmode'
-call plug#end()
-
 colorscheme martijn-vim-colorscheme
 syntax on
 
-" *** keymap *******************************************************************
-" http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
-
-let mapleader = "\<SPACE>"
-
-nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
-nmap <silent> <leader>rv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
-nnoremap <silent> <leader>/ /search_disabled<CR> " enable/disable search highlight
-
-nmap <Leader>s :split<CR>
-nmap <Leader>v :vsplit<CR>
-map <Leader>f gg=G " Format buffer
-nmap <Leader><Tab> :bn<CR>
-nmap <Leader>tws :set list!<CR> " Toggle view whitespace
-
-cmap w!! w !sudo tee > /dev/null % " Allow saving of files as sudo when I forgot to start vim using sudo.
-
-" *** varia ********************************************************************
-
-" *** hexmode ******************************************************************
-
-nmap <Leader>hm :Hexmode<CR>
-
-" *** vim-airline **************************************************************
-
-let g:airline#extensions#tabline#enabled = 1
-let g:airline_theme = 'jellybeans'
-let g:airline_symbols_ascii = 1
-let g:airline_detect_modified = 1
-let g:airline_powerline_fonts = 1
-
-" *** netrw ********************************************************************
-
-let g:netrw_banner = 0
-let g:netrw_liststyle = 3
-let g:netrw_browse_split = 4
-let g:netrw_winsize = 25
-let g:netrw_altv = 1
-
-map <Leader>tn :Vexplore<CR>
-
-" *** indentLine ***************************************************************
-
-map <Leader>tig :IndentGuidesToggle<CR>
-
-let g:indentLine_enabled = 1
-let g:indentLine_faster = 1
-" let g:indentLine_setConceal = 0
-let g:indentLine_char = '┆' " ¦, ┆, │, ⎸, or ▏
-
-" https://vi.stackexchange.com/questions/12520/markdown-in-neovim-which-plugin-sets-conceallevel-2/12521#12521
-autocmd FileType markdown let g:indentLine_enabled=0
-autocmd FileType json let g:indentLine_enabled=0
-let g:indentLine_fileTypeExclude = ['json', 'markdown']
-let g:tex_conceal = ""
-
-" *** tcomment *****************************************************************
-
-map <Leader>c :TComment<CR>
-map <Leader>cb :TCommentBlock<CR>
-
-let g:tcomment#filetype#guess = 0
-
-" call tcomment#type#Define('c', '// %s')
-
-" *** vim-trailing-whitespace **************************************************
-
-map <Leader>dw :FixWhitespace<CR>
-
-" *** changesPlugin ************************************************************
-
-highlight ChangesSignTextAdd ctermfg=2 guifg=#228b22 gui=bold cterm=bold
-highlight ChangesSignTextCh  ctermfg=4 guifg=#569cd6 gui=bold cterm=bold
-highlight ChangesSignTextDel ctermfg=1 guifg=#ff4646 gui=bold cterm=bold
-
-" *** vim-closetag *************************************************************
-
-let g:closetag_filenames = '*.xml,*.htm,*.html,*.xhtml,*.phtml,*.php'
-
-" ******************************************************************************
-" *** Custom functions *********************************************************
-" ******************************************************************************
+" *** custom functions *********************************************************
 
 function! DrawHRule(end_column)
     let l:fillstr = input("Enter character for horizontal rule: ")
@@ -166,10 +61,6 @@ function! DrawHRule(end_column)
     let l:appended_line = l:current_line . l:hr
     call setline('.', l:appended_line)
 endfunction
-
-map <Leader>dr :call DrawHRule(&colorcolumn)<CR>
-
-" https://github.com/vim-scripts/occur.vim/blob/master/plugin/occur.vim
 
 function! Occur()
     let l:pattern = input("Pattern: ")
@@ -195,7 +86,93 @@ function! Occur()
     rightbelow copen
 endfunction
 
+" ******************************************************************************
+
+" Install Vim Plug if not installed
+if executable("curl")
+    if empty(glob('~/.config/nvim/autoload/plug.vim'))
+        silent !curl -fLo ~/.config/nvim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+        autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+    endif
+endif
+
+call plug#begin('~/.config/nvim/plugged')
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+Plug 'lukas-reineke/indent-blankline.nvim'
+Plug 'tomtom/tcomment_vim' " TODO: https://github.com/numToStr/Comment.nvim
+Plug 'alvan/vim-closetag' " TODO: https://github.com/windwp/nvim-ts-autotag
+call plug#end()
+
+
+
+" *** varia ********************************************************************
+
+" Delete trailing whitespace on save
+autocmd BufWritePre * :%s/\s\+$//e
+
+" Trigger `autorea:` when files changes on disk
+set autoread
+autocmd FocusGained,BufEnter,CursorHold,CursorHoldI * if mode() != 'c' | checktime | endif
+" Notification after file change
+autocmd FileChangedShellPost * echohl WarningMsg | echo "File changed on disk. Buffer reloaded." | echohl None
+
+" *** keymap *******************************************************************
+" http://vim.wikia.com/wiki/Mapping_keys_in_Vim_-_Tutorial_(Part_1)
+
+let mapleader = "\<SPACE>"
+
+nmap <silent> <leader>ev :edit $MYVIMRC<CR> " Quickly edit the vimrc file
+nmap <silent> <leader>rv :source $MYVIMRC<CR> " Quickly reload the vimrc file>
+nnoremap <silent> <leader>/ /search_disabled<CR> " enable/disable search highlight
+nmap <Leader>s :split<CR>
+nmap <Leader>v :vsplit<CR>
+map <Leader>f gg=G " Format buffer
+nmap <Leader><Tab> :bn<CR>
+nmap <Leader>tws :set list!<CR> " Toggle view whitespace
+cmap w!! w !sudo tee > /dev/null % " Allow saving of files as sudo when I forgot to start vim using sudo.
+
+" Custom functions
+map <Leader>dr :call DrawHRule(&colorcolumn)<CR>
 map <Leader>o :call Occur()<CR>
+
+" *** vim-airline **************************************************************
+
+let g:airline#extensions#tabline#enabled = 1
+let g:airline_theme = 'jellybeans'
+let g:airline_symbols_ascii = 1
+let g:airline_detect_modified = 1
+let g:airline_powerline_fonts = 1
+
+" *** netrw ********************************************************************
+
+let g:netrw_banner = 0
+let g:netrw_liststyle = 3
+let g:netrw_browse_split = 4
+let g:netrw_winsize = 25
+let g:netrw_altv = 1
+
+map <Leader>tn :Vexplore<CR>
+
+" *** indent-blankline ***************************************************************
+
+map <Leader>tig :IndentGuidesToggle<CR>
+
+let g:indentLine_enabled = 1
+let g:indentLine_char = '┆' " ¦, ┆, │, ⎸, or ▏
+
+" *** tcomment *****************************************************************
+
+map <Leader>c :TComment<CR>
+map <Leader>cb :TCommentBlock<CR>
+
+let g:tcomment#filetype#guess = 0
+
+" call tcomment#type#Define('c', '// %s')
+
+" *** vim-closetag *************************************************************
+
+let g:closetag_filenames = '*.xml,*.htm,*.html,*.xhtml,*.phtml,*.php'
 
 " ******************************************************************************
 " *** Useful info **************************************************************
