@@ -34,11 +34,12 @@ fi
 # User specific aliases and functions ##########################################
 
 alias ls='ls --color=auto'
-alias ll='ls -lhpqa'
+alias ll='ls -lhpqav'
 alias less='less -R'
 alias dd='dd status=progress '
 alias showdisks="ls -l /dev/disk/by-id"
 alias pubip="curl ipinfo.io/ip"
+alias updatedockercompose="sudo docker-compose pull && sudo docker-compose up --detach --build --remove-orphans && sudo docker-compose ps --all"
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
