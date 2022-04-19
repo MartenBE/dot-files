@@ -48,3 +48,5 @@ highlight NonText               guifg=#9b9b9b gui=none
 highlight PMenu                 guifg=#9b9b9b guibg=#000000 gui=none
 highlight PMenuSel              guifg=#000000 guibg=#a9a9a9 gui=none
 
+" Custom
+highlight IndentGuide           guifg=#404040 gui=none

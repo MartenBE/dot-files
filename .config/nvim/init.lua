@@ -10,6 +10,32 @@
 -- $ flatpak run io.neovim.nvim
 
 --------------------------------------------------------------------------------
+-- Keymaps ---------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+vim.g.mapleader = " "
+
+-- n: works in normal mode.
+-- i: works in insert mode.
+-- v: works in visual and select modes.
+-- x: works in visual mode.
+-- s: works in select mode.
+-- c: works in command-line mode.
+-- o: works in operator pending mode.
+-- silent: prevents displaying the sequence of keys executed
+
+vim.api.nvim_set_keymap("n", "<leader>ev", ":edit $MYVIMRC<CR>", {}) -- Quickly edit the vim config file
+vim.api.nvim_set_keymap("n", "<leader>rv", ":source $MYVIMRC<CR>", {}) -- Quickly reload the vim config file
+vim.api.nvim_set_keymap("n", "<Leader>s", ":split<CR>", {}) -- Split horizontally
+vim.api.nvim_set_keymap("n", "<Leader>v", ":vsplit<CR>", {}) -- Split vertically
+vim.api.nvim_set_keymap("n", "<Leader><Tab>", ":bn<CR>", {}) -- Switch to next buffer
+vim.api.nvim_set_keymap("n", "<Leader>tws", ":set list!<CR>", {}) -- Toggle view whitespace
+vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<CR>", {noremap = true, silent = true}) -- Removes search highlight for current search
+vim.api.nvim_set_keymap("n", "<Leader>f", "gg=G", {}) -- Format buffer
+vim.api.nvim_set_keymap("n", "<Leader>cw", "g<C-g>", {}) -- Count words in buffer
+vim.api.nvim_set_keymap("n", "<Leader>dr", ":lua draw_horizontal_rule()<CR>", {})
+
+--------------------------------------------------------------------------------
 -- Options ---------------------------------------------------------------------
 --------------------------------------------------------------------------------
 
@@ -53,6 +79,77 @@ vim.opt.splitright = true -- Open new split panes to right
 vim.opt.clipboard:append("unnamedplus") -- To ALWAYS use the clipboard for ALL operations
 
 --------------------------------------------------------------------------------
+-- Plugins ---------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+local packer_path = vim.fn.stdpath("config") .. "/site"
+
+-- $ git clone --depth 1 https://github.com/wbthomason/packer.nvim ~/.config/nvim/site/pack/packer/start/packer.nvim
+-- Auto install
+local install_path = packer_path .. "/pack/packer/start/packer.nvim"
+if vim.fn.empty(vim.fn.glob(install_path)) > 0 then
+  packer_bootstrap = vim.fn.system({"git", "clone", "--depth", "1", "https://github.com/wbthomason/packer.nvim", install_path})
+end
+
+vim.opt.packpath:append(packer_path)
+
+require("packer").startup(
+    {
+        function(use)
+            use {"lukas-reineke/indent-blankline.nvim"}
+            use {"numToStr/Comment.nvim"}
+            use {
+                "kyazdani42/nvim-tree.lua",
+                requires = {
+                  "kyazdani42/nvim-web-devicons",
+                },
+            }
+        end,
+        config = {
+            package_root = packer_path .. "/pack",
+        },
+    }
+)
+
+require("indent_blankline").setup(
+    {
+        char_highlight_list = {
+            "IndentGuide",
+        },
+    }
+)
+
+require("Comment").setup(
+    {
+        toggler = {
+            line = "<Leader>c",
+            block = "<Leader>bc",
+        },
+    }
+)
+
+--------------------------------------------------------------------------------
+-- Auto commands ---------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+-- autocmd adds to the list of autocommands regardless of whether they are already present.  When your .vimrc file is sourced twice, the autocommands will appear twice.  To avoid this, define your autocommands in a group, so that you can easily clear them.
+
+local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true })
+vim.api.nvim_create_autocmd(
+    "BufWritePre",
+    {
+        command = ":%s/\\s\\+$//e",
+        group = DeleteTrailingWhitespace
+    }
+)
+
+-- TODO necessary?
+-- augroup autoRead
+--     autocmd!
+--     autocmd CursorHold * silent! checktime
+-- augroup END
+
+--------------------------------------------------------------------------------
 -- Custom functions ------------------------------------------------------------
 --------------------------------------------------------------------------------
 
@@ -94,57 +191,4 @@ function draw_horizontal_rule(char, endcolumn)
     amount_char = (endcolumn - string.len(line))
     vim.api.nvim_set_current_line(line .. string.rep(char, amount_char))
 end
-
---------------------------------------------------------------------------------
--- Plugins ---------------------------------------------------------------------
---------------------------------------------------------------------------------
-
--- TODO
-
---------------------------------------------------------------------------------
--- Auto commands ---------------------------------------------------------------
---------------------------------------------------------------------------------
-
--- autocmd adds to the list of autocommands regardless of whether they are already present.  When your .vimrc file is sourced twice, the autocommands will appear twice.  To avoid this, define your autocommands in a group, so that you can easily clear them.
-
-local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true })
-vim.api.nvim_create_autocmd(
-    "BufWritePre",
-    {
-        command = ":%s/\\s\\+$//e",
-        group = DeleteTrailingWhitespace
-    }
-)
-
--- TODO necessary?
--- augroup autoRead
---     autocmd!
---     autocmd CursorHold * silent! checktime
--- augroup END
-
---------------------------------------------------------------------------------
--- Keymaps ---------------------------------------------------------------------
---------------------------------------------------------------------------------
-
-vim.g.mapleader = " "
-
--- n: works in normal mode.
--- i: works in insert mode.
--- v: works in visual and select modes.
--- x: works in visual mode.
--- s: works in select mode.
--- c: works in command-line mode.
--- o: works in operator pending mode.
--- silent: prevents displaying the sequence of keys executed
-
-vim.api.nvim_set_keymap('n', '<leader>ev', ':edit $MYVIMRC<CR>', {}) -- Quickly edit the vim config file
-vim.api.nvim_set_keymap('n', '<leader>rv', ':source $MYVIMRC<CR>', {}) -- Quickly reload the vim config file
-vim.api.nvim_set_keymap('n', '<Leader>s', ':split<CR>', {}) -- Split horizontally
-vim.api.nvim_set_keymap('n', '<Leader>v', ':vsplit<CR>', {}) -- Split vertically
-vim.api.nvim_set_keymap('n', '<Leader><Tab>', ':bn<CR>', {}) -- Switch to next buffer
-vim.api.nvim_set_keymap('n', '<Leader>tws', ':set list!<CR>', {}) -- Toggle view whitespace
-vim.api.nvim_set_keymap('n', '<leader>/', '/search_disabled<CR>', {noremap = true, silent = true}) -- Removes search highlight for current search
-vim.api.nvim_set_keymap('n', '<Leader>f', 'gg=G', {}) -- Format buffer
-vim.api.nvim_set_keymap('n', '<Leader>cw', 'g<C-g>', {}) -- Count words in buffer
-vim.api.nvim_set_keymap('n', '<Leader>dr', ':lua draw_horizontal_rule()<CR>', {})
 
