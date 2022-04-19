@@ -13,3 +13,5 @@
     pager = less -R
 [commit]
     gpgsign = false
+[pull]
+	rebase = false
