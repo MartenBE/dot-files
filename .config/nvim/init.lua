@@ -54,9 +54,10 @@ vim.opt.swapfile = false -- Don"t use swapfiles
 
 vim.opt.fileencoding = "utf8" -- File encoding to use
 
-vim.opt.tabstop = 4 -- Tell vim how many columns a tab counts for
-vim.opt.softtabstop = 4 -- control how many columns vim uses when you hit Tab in insert mode
-vim.opt.shiftwidth = 4 -- Control how many columns text is indented with the reindent operations
+local amount_spaces_indentation = 4
+vim.opt.tabstop = amount_spaces_indentation -- Tell vim how many columns a tab counts for
+vim.opt.softtabstop = amount_spaces_indentation -- control how many columns vim uses when you hit Tab in insert mode
+vim.opt.shiftwidth = amount_spaces_indentation -- Control how many columns text is indented with the reindent operations
 vim.opt.expandtab = true -- Hitting Tab in insert mode will produce the appropriate number of spaces
 
 vim.opt.list = false -- Do not show whitespace characters by default
@@ -104,6 +105,13 @@ require("packer").startup(
                   "kyazdani42/nvim-web-devicons",
                 },
             }
+            use {
+                "nvim-lualine/lualine.nvim",
+                requires = {
+                    "kyazdani42/nvim-web-devicons",
+                }
+            }
+            use { "neovim/nvim-lspconfig" }
         end,
         config = {
             package_root = packer_path .. "/pack",
@@ -128,6 +136,10 @@ require("Comment").setup(
     }
 )
 
+require("lualine").setup()
+
+-- require("lspconfig").setup()
+
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
 --------------------------------------------------------------------------------
@@ -139,15 +151,22 @@ vim.api.nvim_create_autocmd(
     "BufWritePre",
     {
         command = ":%s/\\s\\+$//e",
-        group = DeleteTrailingWhitespace
+        group = DeleteTrailingWhitespace,
     }
 )
 
--- TODO necessary?
--- augroup autoRead
---     autocmd!
---     autocmd CursorHold * silent! checktime
--- augroup END
+local OverrideFileplugin = vim.api.nvim_create_augroup("OverrideFileplugin", { clear = true })
+vim.api.nvim_create_autocmd(
+    "FileType",
+    {
+        pattern = "yaml",
+        callback = function()
+            vim.opt_local.softtabstop = amount_spaces_indentation
+            vim.opt_local.shiftwidth = amount_spaces_indentation
+        end,
+        group = OverrideFileplugin,
+    }
+)
 
 --------------------------------------------------------------------------------
 -- Custom functions ------------------------------------------------------------

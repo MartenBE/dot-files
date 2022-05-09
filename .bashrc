@@ -35,6 +35,7 @@ fi
 
 alias ls='ls --color=auto'
 alias ll='ls -lhpqav'
+alias tree='tree -a'
 alias less='less -R'
 alias dd='dd status=progress '
 alias showdisks="ls -l /dev/disk/by-id"
