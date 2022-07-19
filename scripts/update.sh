@@ -2,14 +2,14 @@
 #!/usr/bin/env bash
 
 echo "== DNF ========================================================================"
-sudo dnf upgrade --refresh
+sudo dnf upgrade --refresh -y
 echo
 
 echo "== Flatpak ===================================================================="
 if command -v flatpak &> /dev/null
 then
-    flatpak update
-    flatpak remove --unused
+    flatpak update -y
+    flatpak remove --unused -y
 else
     echo "Flatpak is not installed"
 fi
