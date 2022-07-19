@@ -33,15 +33,17 @@ fi
 
 # User specific aliases and functions ##########################################
 
+alias cat='bat'
 alias ls='ls --color=auto'
-alias ll='ls -lhpqav'
+alias ll='ls --all --human-readable -l --indicator-style=slash --hide-control-chars -v'
 alias tree='tree -a'
-alias less='less -R'
-alias dd='dd status=progress '
-alias showdisks="ls -l /dev/disk/by-id"
-alias pubip="curl icanhazip.com"
+alias less='less --RAW-CONTROL-CHARS'
+alias dd='dd status=progress'
+alias df='df --print-type --human-readable –exclude-type tmpfs -–exclude-type devtmpfs --local'
+alias showdisks='ls -l /dev/disk/by-id'
+alias pubip='curl icanhazip.com'
 alias update='~/scripts/update.sh'
-alias updatedockercompose="~/scripts/update-docker-compose.sh"
+alias updatedockercompose='~/scripts/update-docker-compose.sh'
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
