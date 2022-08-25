@@ -42,8 +42,8 @@ alias dd='dd status=progress'
 alias df='df --print-type --human-readable –exclude-type tmpfs -–exclude-type devtmpfs --local'
 alias showdisks='ls -l /dev/disk/by-id'
 alias pubip='curl icanhazip.com'
-alias update='~/scripts/update.sh'
-alias updatedockercompose='~/scripts/update-docker-compose.sh'
+alias update='source ~/scripts/update.sh'
+alias updatedockercompose='source ~/scripts/update-docker-compose.sh'
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
