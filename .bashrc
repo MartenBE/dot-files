@@ -33,17 +33,18 @@ fi
 
 # User specific aliases and functions ##########################################
 
-alias cat='bat'
+alias cat='bat --theme "Visual Studio Dark+"'
 alias ls='ls --color=auto'
 alias ll='ls --all --human-readable -l --indicator-style=slash --hide-control-chars -v'
 alias tree='tree -a'
 alias less='less --RAW-CONTROL-CHARS'
 alias dd='dd status=progress'
-alias df='df --print-type --human-readable –exclude-type tmpfs -–exclude-type devtmpfs --local'
+alias df='df --print-type --human-readable --exclude-type tmpfs --exclude-type devtmpfs --local'
 alias showdisks='ls -l /dev/disk/by-id'
 alias pubip='curl icanhazip.com'
 alias update='~/scripts/update.sh'
 alias updatedockercompose='~/scripts/update-docker-compose.sh'
+# Check port free: ncat -z 127.0.0.1 8012 && echo "In use" || echo "Free"
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
