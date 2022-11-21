@@ -34,13 +34,18 @@ vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<CR>", {noremap = tru
 vim.api.nvim_set_keymap("n", "<Leader>f", "gg=G", {}) -- Format buffer
 vim.api.nvim_set_keymap("n", "<Leader>cw", "g<C-g>", {}) -- Count words in buffer
 vim.api.nvim_set_keymap("n", "<Leader>dr", ":lua draw_horizontal_rule()<CR>", {})
+vim.api.nvim_set_keymap("n", "<Tab>", ">>", {}) -- Indent
+vim.api.nvim_set_keymap("n", "<S-Tab>", "<<", {}) -- Unindent
+vim.api.nvim_set_keymap("i", "<S-Tab>", "<C-d>", {}) -- Unindent
+vim.api.nvim_set_keymap("v", "<Tab>", ">gv", {}) -- Indent
+vim.api.nvim_set_keymap("v", "<S-Tab>", "<gv", {}) -- Unindent
 
 --------------------------------------------------------------------------------
 -- Options ---------------------------------------------------------------------
 --------------------------------------------------------------------------------
 
 vim.opt.number = true -- Enable line numbers
-vim.opt.cursorline = true -- highlight cursorline
+vim.opt.cursorline = true -- Highlight cursorline
 vim.opt.colorcolumn = "80,120" -- Show col for max line length
 vim.opt.signcolumn = "auto:9" -- Show the sign column
 vim.cmd("colorscheme martijn-vim-colorscheme") -- Set colorscheme
@@ -49,17 +54,13 @@ vim.opt.termguicolors = true -- If term supports ui color then enable
 vim.opt.wrap = false -- Don't wrap lines
 vim.opt.breakindent = true -- Every wrapped line will continue visually indented (same amount of space as the beginning of that line)
 vim.opt.showbreak="↪" -- Symbol to show on the next line when text is wrapped
-
 vim.opt.swapfile = false -- Don"t use swapfiles
-
 vim.opt.fileencoding = "utf8" -- File encoding to use
-
 local amount_spaces_indentation = 4
 vim.opt.tabstop = amount_spaces_indentation -- Tell vim how many columns a tab counts for
 vim.opt.softtabstop = amount_spaces_indentation -- control how many columns vim uses when you hit Tab in insert mode
 vim.opt.shiftwidth = amount_spaces_indentation -- Control how many columns text is indented with the reindent operations
 vim.opt.expandtab = true -- Hitting Tab in insert mode will produce the appropriate number of spaces
-
 vim.opt.list = false -- Do not show whitespace characters by default
 vim.opt.listchars = { -- Symbols to show instead of whitespace characters
     tab = "» ",
@@ -70,14 +71,12 @@ vim.opt.listchars = { -- Symbols to show instead of whitespace characters
     extends = "⟩",
     precedes = "⟨"
 }
-
 vim.opt.ignorecase = true -- Ignore case by default
 vim.opt.smartcase = true -- Make search case sensitive only if it contains uppercase letters
-
 vim.opt.splitbelow = true -- Open new split panes to bottom
 vim.opt.splitright = true -- Open new split panes to right
-
 vim.opt.clipboard:append("unnamedplus") -- To ALWAYS use the clipboard for ALL operations
+vim.opt.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 
 --------------------------------------------------------------------------------
 -- Plugins ---------------------------------------------------------------------
@@ -129,8 +128,13 @@ require("indent_blankline").setup(
 
 require("Comment").setup(
     {
+        ignore = "^$",
+        opleader = {
+           line = "<leader>c",
+           block = "<leader>b",
+        },
         toggler = {
-            line = "<Leader>c",
+            line = "<Leader>cc",
             block = "<Leader>bc",
         },
     }
@@ -144,7 +148,7 @@ require("lualine").setup()
 -- Auto commands ---------------------------------------------------------------
 --------------------------------------------------------------------------------
 
--- autocmd adds to the list of autocommands regardless of whether they are already present.  When your .vimrc file is sourced twice, the autocommands will appear twice.  To avoid this, define your autocommands in a group, so that you can easily clear them.
+-- Autocmd adds to the list of autocommands regardless of whether they are already present.  When your .vimrc file is sourced twice, the autocommands will appear twice.  To avoid this, define your autocommands in a group, so that you can easily clear them.
 
 local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true })
 vim.api.nvim_create_autocmd(
