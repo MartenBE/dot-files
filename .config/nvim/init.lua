@@ -96,6 +96,7 @@ vim.opt.packpath:append(packer_path)
 require("packer").startup(
     {
         function(use)
+            use { "wbthomason/packer.nvim" } -- Otherwise, packer can't find itself in the list of plugins to install and tries to delete itself.
             use {"lukas-reineke/indent-blankline.nvim"}
             use {"numToStr/Comment.nvim"}
             use {
