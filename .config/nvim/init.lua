@@ -39,6 +39,8 @@ vim.api.nvim_set_keymap("n", "<S-Tab>", "<<", {}) -- Unindent
 vim.api.nvim_set_keymap("i", "<S-Tab>", "<C-d>", {}) -- Unindent
 vim.api.nvim_set_keymap("v", "<Tab>", ">gv", {}) -- Indent
 vim.api.nvim_set_keymap("v", "<S-Tab>", "<gv", {}) -- Unindent
+vim.api.nvim_set_keymap("n", "<Leader>q", "q", {noremap = true}) -- Remap recording
+vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original recording map
 
 --------------------------------------------------------------------------------
 -- Options ---------------------------------------------------------------------
@@ -77,6 +79,8 @@ vim.opt.splitbelow = true -- Open new split panes to bottom
 vim.opt.splitright = true -- Open new split panes to right
 vim.opt.clipboard:append("unnamedplus") -- To ALWAYS use the clipboard for ALL operations
 vim.opt.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
+vim.opt.wildignorecase = true -- Ignore case when autocompleting vim commands
+vim.opt.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
 
 --------------------------------------------------------------------------------
 -- Plugins ---------------------------------------------------------------------
