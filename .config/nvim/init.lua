@@ -41,6 +41,8 @@ vim.api.nvim_set_keymap("v", "<Tab>", ">gv", {}) -- Indent
 vim.api.nvim_set_keymap("v", "<S-Tab>", "<gv", {}) -- Unindent
 vim.api.nvim_set_keymap("n", "<Leader>q", "q", {noremap = true}) -- Remap recording
 vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original recording map
+vim.api.nvim_set_keymap("n", "<leader>e", ":NvimTreeToggle<CR>", {}) -- Toggle Nvim Tree plugin
+vim.api.nvim_set_keymap("n", "<leader>o", ":lua occur()<CR>", {})
 
 --------------------------------------------------------------------------------
 -- Options ---------------------------------------------------------------------
@@ -116,6 +118,7 @@ require("packer").startup(
                 }
             }
             use { "neovim/nvim-lspconfig" }
+            use { "lewis6991/gitsigns.nvim" }
         end,
         config = {
             package_root = packer_path .. "/pack",
@@ -145,7 +148,11 @@ require("Comment").setup(
     }
 )
 
+require("nvim-tree").setup()
+
 require("lualine").setup()
+
+require('gitsigns').setup()
 
 -- require("lspconfig").setup()
 
@@ -185,6 +192,7 @@ function draw_horizontal_rule(char, endcolumn)
     local row, column = unpack(vim.api.nvim_win_get_cursor(0))
     local line = vim.api.nvim_get_current_line()
 
+    -- Determine char to draw the line with
     if not char then
         if not line or string.len(line) == 0 then
             vim.api.nvim_notify("ERROR: No char", vim.log.levels.ERROR, {})
@@ -194,6 +202,7 @@ function draw_horizontal_rule(char, endcolumn)
         char = string.sub(line, -1)
     end
 
+    -- Determine the end to where tp draw the line
     if not endcolumn then
         local colorcolumn = vim.opt.colorcolumn:get()
         if not next(colorcolumn) then
@@ -218,5 +227,31 @@ function draw_horizontal_rule(char, endcolumn)
 
     amount_char = (endcolumn - string.len(line))
     vim.api.nvim_set_current_line(line .. string.rep(char, amount_char))
+end
+
+-- https://github.com/vim-scripts/occur.vim/blob/master/plugin/occur.vim
+function occur()
+    local original_errorformat = vim.opt.errorformat
+    vim.opt.errorformat = "%f:%l:%m"
+
+    vim.cmd([[
+        " Clear the results window
+        cexpr "================= occur result ================="
+        cclose
+
+        " Log the current cursor position
+        normal! H
+
+        " Do Occur
+        let expr = 'caddexpr expand("%") . ":" . line(".") . ":" . getline(".")'
+        exec 'silent keepjumps g/' . @/ . '/' . expr
+
+        " Open the results window (and restore cursor position)
+        keepjumps cfirst 1
+        exec "normal! \<C-o>"
+        copen
+    ]])
+
+   vim.opt.errorformat = original_errorformat
 end
 
