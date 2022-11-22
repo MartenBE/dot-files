@@ -229,29 +229,10 @@ function draw_horizontal_rule(char, endcolumn)
     vim.api.nvim_set_current_line(line .. string.rep(char, amount_char))
 end
 
--- https://github.com/vim-scripts/occur.vim/blob/master/plugin/occur.vim
 function occur()
-    local original_errorformat = vim.opt.errorformat
-    vim.opt.errorformat = "%f:%l:%m"
+    local regexp = vim.fn.input("List lines matching regexp: ")
 
-    vim.cmd([[
-        " Clear the results window
-        cexpr "================= occur result ================="
-        cclose
-
-        " Log the current cursor position
-        normal! H
-
-        " Do Occur
-        let expr = 'caddexpr expand("%") . ":" . line(".") . ":" . getline(".")'
-        exec 'silent keepjumps g/' . @/ . '/' . expr
-
-        " Open the results window (and restore cursor position)
-        keepjumps cfirst 1
-        exec "normal! \<C-o>"
-        copen
-    ]])
-
-   vim.opt.errorformat = original_errorformat
+    vim.cmd("vimgrep /" .. regexp .. "/j %")
+    vim.cmd("copen")
 end
 
