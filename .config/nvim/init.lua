@@ -119,6 +119,8 @@ require("packer").startup(
             }
             use { "neovim/nvim-lspconfig" }
             use { "lewis6991/gitsigns.nvim" }
+            use { "gpanders/editorconfig.nvim" }
+            use { "lukas-reineke/virt-column.nvim" }
         end,
         config = {
             package_root = packer_path .. "/pack",
@@ -131,6 +133,8 @@ require("indent_blankline").setup(
         char_highlight_list = {
             "IndentGuide",
         },
+        -- show_current_context = true,
+        -- show_current_context_start = true,
     }
 )
 
@@ -153,6 +157,12 @@ require("nvim-tree").setup()
 require("lualine").setup()
 
 require('gitsigns').setup()
+
+require("virt-column").setup(
+    {
+        char = "│",
+    }
+)
 
 -- require("lspconfig").setup()
 

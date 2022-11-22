@@ -50,3 +50,5 @@ highlight PMenuSel              guifg=#000000 guibg=#a9a9a9 gui=none
 
 " Custom
 highlight IndentGuide           guifg=#404040 gui=none
+highlight VirtColumn            guifg=#404040 gui=none
+
