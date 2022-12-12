@@ -8,7 +8,6 @@
     diffword = diff --color-words
 [color]
     ui = always
-	diff = false
 [core]
     pager = less -R
 [commit]
