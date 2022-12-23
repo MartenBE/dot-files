@@ -50,7 +50,7 @@ vim.api.nvim_set_keymap("n", "<leader>o", ":lua occur()<CR>", {})
 
 vim.opt.number = true -- Enable line numbers
 vim.opt.cursorline = true -- Highlight cursorline
-vim.opt.colorcolumn = "80,120" -- Show col for max line length
+vim.opt.colorcolumn = "81,121" -- Show col for max line length
 vim.opt.signcolumn = "auto:9" -- Show the sign column
 vim.cmd("colorscheme martijn-vim-colorscheme") -- Set colorscheme
 vim.opt.syntax = "on" -- Allow syntax highlighting
