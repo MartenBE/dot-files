@@ -31,6 +31,11 @@ else
     echo "ERROR: powerline-daemon not found"
 fi
 
+# FZF ##########################################################################
+
+export FZF_DEFAULT_COMMAND="fd --hidden --no-ignore --type f"
+export FZF_DEFAULT_OPTS="--preview 'bat --color=always {}'"
+
 # User specific aliases and functions ##########################################
 
 alias cat='bat --theme "Visual Studio Dark+"'
@@ -44,6 +49,7 @@ alias showdisks='ls -l /dev/disk/by-id'
 alias pubip='curl icanhazip.com'
 alias update='source ~/scripts/update.sh'
 alias updatedockercompose='source ~/scripts/update-docker-compose.sh'
+alias yt-dlp='yt-dlp --write-subs'
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
