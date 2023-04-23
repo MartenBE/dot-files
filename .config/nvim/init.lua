@@ -48,6 +48,7 @@ vim.api.nvim_set_keymap("n", "<leader>o", ":lua occur()<CR>", {})
 -- Options ---------------------------------------------------------------------
 --------------------------------------------------------------------------------
 
+vim.opt.mouse = nil -- Disable mouse
 vim.opt.number = true -- Enable line numbers
 vim.opt.cursorline = true -- Highlight cursorline
 vim.opt.colorcolumn = "81,121" -- Show col for max line length
