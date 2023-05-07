@@ -14,6 +14,7 @@
 --------------------------------------------------------------------------------
 
 vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
 -- n: works in normal mode.
 -- i: works in insert mode.
@@ -67,7 +68,7 @@ vim.opt.softtabstop = amount_spaces_indentation -- control how many columns vim 
 vim.opt.shiftwidth = amount_spaces_indentation -- Control how many columns text is indented with the reindent operations
 vim.opt.expandtab = true -- Hitting Tab in insert mode will produce the appropriate number of spaces
 vim.opt.list = false -- Do not show whitespace characters by default
-vim.opt.listchars = { -- Symbols to show instead of whitespace characters
+vim.opt.listchars = {
     tab = "» ",
     space = "•",
     trail = "•",
@@ -75,97 +76,85 @@ vim.opt.listchars = { -- Symbols to show instead of whitespace characters
     nbsp = "␣",
     extends = "⟩",
     precedes = "⟨"
-}
+} -- Symbols to show instead of whitespace characters
 vim.opt.ignorecase = true -- Ignore case by default
 vim.opt.smartcase = true -- Make search case sensitive only if it contains uppercase letters
 vim.opt.splitbelow = true -- Open new split panes to bottom
 vim.opt.splitright = true -- Open new split panes to right
-vim.opt.clipboard:append("unnamedplus") -- To ALWAYS use the clipboard for ALL operations
+vim.opt.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim
 vim.opt.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 vim.opt.wildignorecase = true -- Ignore case when autocompleting vim commands
 vim.opt.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
+vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
 
 --------------------------------------------------------------------------------
 -- Plugins ---------------------------------------------------------------------
 --------------------------------------------------------------------------------
 
-local packer_path = vim.fn.stdpath("config") .. "/site"
-
--- $ git clone --depth 1 https://github.com/wbthomason/packer.nvim ~/.config/nvim/site/pack/packer/start/packer.nvim
--- Auto install
-local install_path = packer_path .. "/pack/packer/start/packer.nvim"
-if vim.fn.empty(vim.fn.glob(install_path)) > 0 then
-  packer_bootstrap = vim.fn.system({"git", "clone", "--depth", "1", "https://github.com/wbthomason/packer.nvim", install_path})
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not vim.loop.fs_stat(lazypath) then
+    vim.fn.system({
+        "git",
+        "clone",
+        "--filter=blob:none",
+        "https://github.com/folke/lazy.nvim.git",
+        "--branch=stable", -- latest stable release
+        lazypath,
+    })
 end
+vim.opt.rtp:prepend(lazypath)
 
-vim.opt.packpath:append(packer_path)
-
-require("packer").startup(
+require('lazy').setup({
     {
-        function(use)
-            use { "wbthomason/packer.nvim" } -- Otherwise, packer can't find itself in the list of plugins to install and tries to delete itself.
-            use {"lukas-reineke/indent-blankline.nvim"}
-            use {"numToStr/Comment.nvim"}
-            use {
-                "kyazdani42/nvim-tree.lua",
-                requires = {
-                  "kyazdani42/nvim-web-devicons",
-                },
-            }
-            use {
-                "nvim-lualine/lualine.nvim",
-                requires = {
-                    "kyazdani42/nvim-web-devicons",
-                }
-            }
-            use { "neovim/nvim-lspconfig" }
-            use { "lewis6991/gitsigns.nvim" }
-            use { "gpanders/editorconfig.nvim" }
-            use { "lukas-reineke/virt-column.nvim" }
-        end,
-        config = {
-            package_root = packer_path .. "/pack",
-        },
-    }
-)
-
-require("indent_blankline").setup(
+        "lukas-reineke/indent-blankline.nvim",
+        opts = {
+            char_highlight_list = {
+                "IndentGuide",
+            },
+            -- show_current_context = true,
+            -- show_current_context_start = true,
+        }
+    },
     {
-        char_highlight_list = {
-            "IndentGuide",
-        },
-        -- show_current_context = true,
-        -- show_current_context_start = true,
-    }
-)
-
-require("Comment").setup(
+        "numToStr/Comment.nvim",
+        opts = {
+            ignore = "^$",
+            opleader = {
+                line = "<leader>c",
+                block = "<leader>b",
+            },
+            toggler = {
+                line = "<Leader>cc",
+                block = "<Leader>bc",
+            },
+        }
+    },
     {
-        ignore = "^$",
-        opleader = {
-           line = "<leader>c",
-           block = "<leader>b",
+        "nvim-tree/nvim-tree.lua",
+        opts = {},
+        dependencies = {
+            "nvim-tree/nvim-web-devicons",
+            opts = {},
         },
-        toggler = {
-            line = "<Leader>cc",
-            block = "<Leader>bc",
-        },
-    }
-)
-
-require("nvim-tree").setup()
-
-require("lualine").setup()
-
-require('gitsigns').setup()
-
-require("virt-column").setup(
+    },
     {
-        char = "│",
-    }
-)
-
--- require("lspconfig").setup()
+        "nvim-lualine/lualine.nvim",
+        opts = {},
+        dependencies = {
+            "nvim-tree/nvim-web-devicons",
+            opts = {},
+        }
+    },
+    { "neovim/nvim-lspconfig" },
+    { "lewis6991/gitsigns.nvim" },
+    { "gpanders/editorconfig.nvim" },
+    {
+        "lukas-reineke/virt-column.nvim",
+        opts = {
+            char = "│",
+        }
+    },
+}, {})
 
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
@@ -175,24 +164,24 @@ require("virt-column").setup(
 
 local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true })
 vim.api.nvim_create_autocmd(
-    "BufWritePre",
-    {
-        command = ":%s/\\s\\+$//e",
-        group = DeleteTrailingWhitespace,
-    }
+"BufWritePre",
+{
+    command = ":%s/\\s\\+$//e",
+    group = DeleteTrailingWhitespace,
+}
 )
 
 local OverrideFileplugin = vim.api.nvim_create_augroup("OverrideFileplugin", { clear = true })
 vim.api.nvim_create_autocmd(
-    "FileType",
-    {
-        pattern = "yaml",
-        callback = function()
-            vim.opt_local.softtabstop = amount_spaces_indentation
-            vim.opt_local.shiftwidth = amount_spaces_indentation
-        end,
-        group = OverrideFileplugin,
-    }
+"FileType",
+{
+    pattern = "yaml",
+    callback = function()
+        vim.opt_local.softtabstop = amount_spaces_indentation
+        vim.opt_local.shiftwidth = amount_spaces_indentation
+    end,
+    group = OverrideFileplugin,
+}
 )
 
 --------------------------------------------------------------------------------
