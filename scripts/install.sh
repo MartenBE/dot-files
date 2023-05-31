@@ -10,10 +10,10 @@ sudo dnf install \
 
 sudo dnf install \
     bat \
-    btop \
     fd-find \
     filezilla \
     firefox \
+    git \
     hexedit \
     htop \
     java-latest-openjdk \
@@ -21,16 +21,31 @@ sudo dnf install \
     kamoso \
     keepassxc \
     libreoffice \
+    lm_sensors \
     meld \
     neovim \
-    nextcloud-client \
+    nextcloud \
     nextcloud-client-dolphin \
     powerline \
     shellcheck \
     steam \
+    tcpdump \
     thunderbird \
     tmux \
     vlc \
+    VirtualBox \
+    wireshark \
+
+# Retrieve config
+
+cd ~
+if [ ! -d .git ]
+then
+    git init
+    git remote add origin git@gitlab.com:MartenBE/dot-files.git
+    git fetch
+    git checkout -t origin/master
+fi
 
 # Hack font
 
@@ -41,12 +56,13 @@ sudo dnf install hack-fonts
 
 sudo dnf install flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-flatpak install flathub com.spotify.Client
-flatpak install flathub com.discordapp.Discord
-flatpak install flathub im.riot.Riot
-flatpak install flathub com.github.iwalton3.jellyfin-media-player
-flatpak install flathub rest.insomnia.Insomnia
-flatpak install flathub org.geogebra.GeoGebra
+flatpak install flathub \
+    com.spotify.Client \
+    com.discordapp.Discord \
+    im.riot.Riot \
+    com.github.iwalton3.jellyfin-media-player \
+    rest.insomnia.Insomnia \
+    org.geogebra.GeoGebra \
 
 # VS Code
 
@@ -58,3 +74,20 @@ sudo dnf install code
 
 sudo dnf config-manager --add-repo https://repo.vivaldi.com/archive/vivaldi-fedora.repo
 sudo dnf install vivaldi-stable
+sudo rm /etc/yum.repos.d/vivaldi.repo
+
+# Docker
+
+sudo dnf remove docker \
+    docker-client \
+    docker-client-latest \
+    docker-common \
+    docker-latest \
+    docker-latest-logrotate \
+    docker-logrotate \
+    docker-selinux \
+    docker-engine-selinux \
+    docker-engine
+sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
