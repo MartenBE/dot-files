@@ -50,6 +50,7 @@ alias pubip='curl icanhazip.com'
 alias update='source ~/scripts/update.sh'
 alias updatedockercompose='source ~/scripts/update-docker-compose.sh'
 alias yt-dlp='yt-dlp --write-subs'
+alias temps='watch -n 1 sensors'
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;

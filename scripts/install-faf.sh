@@ -7,7 +7,7 @@ set -e
 function manual_step {
     echo "[Waiting on manual step]"
     echo "${1}"
-    read -p "Press enter to continue if you have executed the manual step."
+    read -r -p "Press enter to continue if you have executed the manual step."
 }
 
 function error {
@@ -31,8 +31,8 @@ manual_step "Install the game in steam (https://store.steampowered.com/app/9420/
 
 echo
 
-manual_step "Set launch options (Right click game -> Properties -> General): \"PROTON_NO_ESYNC=1 PROTON_DUMP_DEBUG_COMMANDS=1 %command%\"."
-# PROTON_NO_ESYNC will solve black screen / slow video playback problems in the main menu and other places.
+manual_step "Set launch options (Right click game -> Properties -> General): \"PROTON_NO_ESYNC=1 PROTON_NO_FSYNC=1 PROTON_DUMP_DEBUG_COMMANDS=1 %command%\"."
+# PROTON_NO_ESYNC and PROTON_NO_FSYNC will solve black screen / slow video playback problems in the main menu and other places.
 # PROTON_DUMP_DEBUG_COMMANDS will generate a RUN script for your game that you will be able to use later.
 
 echo
@@ -48,7 +48,7 @@ fi
 echo
 
 FAF_FOLDER="${HOME}/faf"
-read -e -p "Where do you want to install FAF?: " -i "${FAF_FOLDER}" name
+read -r -e -p "Where do you want to install FAF?: " -i "${FAF_FOLDER}" FAF_FOLDER
 echo "FAF folder is \"${FAF_FOLDER}\"."
 
 if [ -d "${FAF_FOLDER}" ]
@@ -59,23 +59,22 @@ fi
 
 echo "Creating install folder."
 mkdir "${FAF_FOLDER}"
-chown --recursive ${USER}:$(id --group --name ${USER}) "${FAF_FOLDER}"
+chown --recursive "${USER}:$(id --group --name "${USER}")" "${FAF_FOLDER}"
 
 echo
 
 echo "Downloading FAF."
 
-LATEST_RELEASE=$(curl --head https://github.com/FAForever/downlords-faf-client/releases/latest)
-echo "Latest release found at ${LATEST_RELEASE} ."
-LOCATION=$(echo "${LATEST_RELEASE}" | sed --quiet --regexp-extended 's#location: https://github.com/FAForever/downlords-faf-client/releases/tag/(v([0-9]+).([0-9]+).([0-9]+))#https://github.com/FAForever/downlords-faf-client/releases/download/\1/faf_unix_\2_\3_\4.tar.gz#p')
-echo "Download for latest release found at ${LOCATION} ."
-curl --location ${LOCATION} --output /tmp/faf.tar.gz
-tar --extract --gzip --file /tmp/faf.tar.gz --directory "$FAF_FOLDER"  --strip-components 1
+LATEST_RELEASE_DATA=$(curl --silent --head 'https://github.com/FAForever/downlords-faf-client/releases/latest')
+LATEST_RELEASE_URL=$(echo "${LATEST_RELEASE_DATA}" | sed --quiet --regexp-extended 's#location: https://github.com/FAForever/downlords-faf-client/releases/tag/(v([0-9]+).([0-9]+).([0-9]+))\r?#https://github.com/FAForever/downlords-faf-client/releases/download/\1/faf_unix_\2_\3_\4.tar.gz#p')
+echo "Download for latest release found at \"${LATEST_RELEASE_URL}\" ."
+curl --location "${LATEST_RELEASE_URL}" --output /tmp/faf.tar.gz
+tar --extract --gzip --file /tmp/faf.tar.gz --directory "${FAF_FOLDER}"  --strip-components 1
 rm /tmp/faf.tar.gz
 
 echo
 
-manual_step "Install Java (minimum version is 17)."
+manual_step "Install Java (minimum version is 17, headless java is not sufficient)."
 
 INSTALL4J_JAVA_HOME="/usr/lib/jvm/jre"
 if [ ! -d "${INSTALL4J_JAVA_HOME}" ]

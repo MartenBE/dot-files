@@ -10,6 +10,7 @@ sudo dnf install \
 
 sudo dnf install \
     bat \
+    black \
     fd-find \
     filezilla \
     firefox \
@@ -63,6 +64,7 @@ flatpak install flathub \
     com.github.iwalton3.jellyfin-media-player \
     rest.insomnia.Insomnia \
     org.geogebra.GeoGebra \
+    com.github.johnfactotum.Foliate \
 
 # VS Code
 
