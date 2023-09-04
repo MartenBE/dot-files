@@ -25,16 +25,16 @@ vim.g.maplocalleader = " "
 -- o: works in operator pending mode.
 -- silent: prevents displaying the sequence of keys executed
 
-vim.api.nvim_set_keymap("n", "<leader>ev", ":edit $MYVIMRC<CR>", {}) -- Quickly edit the vim config file
-vim.api.nvim_set_keymap("n", "<leader>rv", ":source $MYVIMRC<CR>", {}) -- Quickly reload the vim config file
-vim.api.nvim_set_keymap("n", "<Leader>s", ":split<CR>", {}) -- Split horizontally
-vim.api.nvim_set_keymap("n", "<Leader>v", ":vsplit<CR>", {}) -- Split vertically
-vim.api.nvim_set_keymap("n", "<Leader><Tab>", ":bn<CR>", {}) -- Switch to next buffer
-vim.api.nvim_set_keymap("n", "<Leader>tws", ":set list!<CR>", {}) -- Toggle view whitespace
-vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<CR>", {noremap = true, silent = true}) -- Removes search highlight for current search
+vim.api.nvim_set_keymap("n", "<leader>ev", "<cmd>edit $MYVIMRC<cr>", {}) -- Quickly edit the vim config file
+vim.api.nvim_set_keymap("n", "<leader>rv", "<cmd>source $MYVIMRC<cr>", {}) -- Quickly reload the vim config file
+vim.api.nvim_set_keymap("n", "<Leader>s", "<cmd>split<cr>", {}) -- Split horizontally
+vim.api.nvim_set_keymap("n", "<Leader>v", "<cmd>vsplit<cr>", {}) -- Split vertically
+vim.api.nvim_set_keymap("n", "<Leader><Tab>", "<cmd>bn<cr>", {}) -- Switch to next buffer
+vim.api.nvim_set_keymap("n", "<Leader>tws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
+vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<cr>", {noremap = true, silent = true}) -- Removes search highlight for current search
 vim.api.nvim_set_keymap("n", "<Leader>f", "gg=G", {}) -- Format buffer
 vim.api.nvim_set_keymap("n", "<Leader>cw", "g<C-g>", {}) -- Count words in buffer
-vim.api.nvim_set_keymap("n", "<Leader>dr", ":lua draw_horizontal_rule()<CR>", {})
+vim.api.nvim_set_keymap("n", "<Leader>dr", "<cmd>lua draw_horizontal_rule()<cr>", {})
 vim.api.nvim_set_keymap("n", "<Tab>", ">>", {}) -- Indent
 vim.api.nvim_set_keymap("n", "<S-Tab>", "<<", {}) -- Unindent
 vim.api.nvim_set_keymap("i", "<S-Tab>", "<C-d>", {}) -- Unindent
@@ -42,8 +42,8 @@ vim.api.nvim_set_keymap("v", "<Tab>", ">gv", {}) -- Indent
 vim.api.nvim_set_keymap("v", "<S-Tab>", "<gv", {}) -- Unindent
 vim.api.nvim_set_keymap("n", "<Leader>q", "q", {noremap = true}) -- Remap recording
 vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original recording map
-vim.api.nvim_set_keymap("n", "<leader>e", ":NvimTreeToggle<CR>", {}) -- Toggle Nvim Tree plugin
-vim.api.nvim_set_keymap("n", "<leader>o", ":lua occur()<CR>", {})
+vim.api.nvim_set_keymap("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", {}) -- Toggle Nvim Tree plugin
+vim.api.nvim_set_keymap("n", "<leader>o", "<cmd>lua occur()<cr>", {})
 
 --------------------------------------------------------------------------------
 -- Options ---------------------------------------------------------------------
@@ -166,7 +166,7 @@ local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhit
 vim.api.nvim_create_autocmd(
 "BufWritePre",
 {
-    command = ":%s/\\s\\+$//e",
+    command = "<cmd>%s/\\s\\+$//e",
     group = DeleteTrailingWhitespace,
 }
 )
