@@ -65,6 +65,7 @@ flatpak install flathub \
     rest.insomnia.Insomnia \
     org.geogebra.GeoGebra \
     com.github.johnfactotum.Foliate \
+    com.jgraph.drawio.desktop \
 
 # VS Code
 
