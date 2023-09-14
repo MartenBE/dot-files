@@ -30,7 +30,7 @@ vim.api.nvim_set_keymap("n", "<leader>rv", "<cmd>source $MYVIMRC<cr>", {}) -- Qu
 vim.api.nvim_set_keymap("n", "<Leader>s", "<cmd>split<cr>", {}) -- Split horizontally
 vim.api.nvim_set_keymap("n", "<Leader>v", "<cmd>vsplit<cr>", {}) -- Split vertically
 vim.api.nvim_set_keymap("n", "<Leader><Tab>", "<cmd>bn<cr>", {}) -- Switch to next buffer
-vim.api.nvim_set_keymap("n", "<Leader>tws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
+vim.api.nvim_set_keymap("n", "<Leader>ws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
 vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<cr>", {noremap = true, silent = true}) -- Removes search highlight for current search
 vim.api.nvim_set_keymap("n", "<Leader>f", "gg=G", {}) -- Format buffer
 vim.api.nvim_set_keymap("n", "<Leader>cw", "g<C-g>", {}) -- Count words in buffer
@@ -54,7 +54,6 @@ vim.opt.number = true -- Enable line numbers
 vim.opt.cursorline = true -- Highlight cursorline
 vim.opt.colorcolumn = "81,121" -- Show col for max line length
 vim.opt.signcolumn = "auto:9" -- Show the sign column
-vim.cmd("colorscheme martijn-vim-colorscheme") -- Set colorscheme
 vim.opt.syntax = "on" -- Allow syntax highlighting
 vim.opt.termguicolors = true -- If term supports ui color then enable
 vim.opt.wrap = false -- Don't wrap lines
@@ -155,7 +154,7 @@ require('lazy').setup({
         }
     },
     {
-        'hrsh7th/nvim-cmp',
+        "hrsh7th/nvim-cmp",
         dependencies = {
             "hrsh7th/cmp-buffer",
             "hrsh7th/cmp-path",
@@ -165,8 +164,16 @@ require('lazy').setup({
             "saadparwaiz1/cmp_luasnip",
         },
     },
+    {
+        "nvim-treesitter/nvim-treesitter",
+        build = ":TSUpdate",
+        dependencies = {
+            -- "Mofiqul/vscode.nvim",
+            "tomasiser/vim-code-dark",
+            "windwp/nvim-ts-autotag",
+        },
+    },
 }, {})
-
 
 local cmp = require("cmp")
 cmp.setup({
@@ -177,33 +184,33 @@ cmp.setup({
         end,
     },
     mapping = cmp.mapping.preset.insert {
-        ['<C-n>'] = cmp.mapping.select_next_item(),
-        ['<C-p>'] = cmp.mapping.select_prev_item(),
-        ['<C-d>'] = cmp.mapping.scroll_docs(-4),
-        ['<C-f>'] = cmp.mapping.scroll_docs(4),
-        ['<C-Space>'] = cmp.mapping.complete {},
-        ['<CR>'] = cmp.mapping.confirm {
+        ["<C-n>"] = cmp.mapping.select_next_item(),
+        ["<C-p>"] = cmp.mapping.select_prev_item(),
+        ["<C-d>"] = cmp.mapping.scroll_docs(-4),
+        ["<C-f>"] = cmp.mapping.scroll_docs(4),
+        ["<C-Space>"] = cmp.mapping.complete {},
+        ["<CR>"] = cmp.mapping.confirm {
             behavior = cmp.ConfirmBehavior.Replace,
             select = true,
         },
-        ['<Tab>'] = cmp.mapping(function(fallback)
-            if cmp.visible() then
-                cmp.select_next_item()
-            elseif luasnip.expand_or_locally_jumpable() then
-                luasnip.expand_or_jump()
-            else
-                fallback()
-            end
-        end, { 'i', 's' }),
-        ['<S-Tab>'] = cmp.mapping(function(fallback)
-            if cmp.visible() then
-                cmp.select_prev_item()
-            elseif luasnip.locally_jumpable(-1) then
-                luasnip.jump(-1)
-            else
-                fallback()
-            end
-        end, { 'i', 's' }),
+        -- ["<Tab>"] = cmp.mapping(function(fallback)
+        --     if cmp.visible() then
+        --         cmp.select_next_item()
+        --     elseif luasnip.expand_or_locally_jumpable() then
+        --         luasnip.expand_or_jump()
+        --     else
+        --         fallback()
+        --     end
+        -- end, { "i", "s" }),
+        -- ["<S-Tab>"] = cmp.mapping(function(fallback)
+        --     if cmp.visible() then
+        --         cmp.select_prev_item()
+        --     elseif luasnip.locally_jumpable(-1) then
+        --         luasnip.jump(-1)
+        --     else
+        --         fallback()
+        --     end
+        -- end, { "i", "s" }),
     },
     sources = cmp.config.sources({
         { name = "nvim_lsp" },
@@ -213,6 +220,35 @@ cmp.setup({
     })
 })
 
+require("nvim-treesitter.configs").setup {
+    ensure_installed = "all",
+    auto_install = false,
+
+    highlight = {
+        enable = true
+    },
+    indent = {
+        enable = true
+    },
+    autotag = {
+        enable = true, -- https://github.com/windwp/nvim-ts-autotag
+    }
+}
+
+---------------------------------------------------------------------------------
+-- Colorscheme ------------------------------------------------------------------
+---------------------------------------------------------------------------------
+
+-- Must come after the plugins if the colorscheme is selected from a plugin
+-- vim.cmd("colorscheme martijn-vim-colorscheme")
+-- vim.cmd("colorscheme vscode")
+vim.cmd("let g:codedark_conservative=1")
+vim.cmd("let g:codedark_italics=1")
+vim.cmd("colorscheme codedark") -- https://github.com/tomasiser/vim-code-dark
+
+vim.cmd("highlight IndentGuide guifg=#404040 gui=none")
+vim.cmd("highlight VirtColumn guifg=#404040 gui=none")
+
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
 --------------------------------------------------------------------------------
@@ -221,24 +257,24 @@ cmp.setup({
 
 local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true })
 vim.api.nvim_create_autocmd(
-"BufWritePre",
-{
-    command = "<cmd>%s/\\s\\+$//e",
-    group = DeleteTrailingWhitespace,
-}
+    "BufWritePre",
+    {
+        command = ":%s/\\s\\+$//e", -- TODO: use <cmd> and <cr>
+        group = DeleteTrailingWhitespace,
+    }
 )
 
 local OverrideFileplugin = vim.api.nvim_create_augroup("OverrideFileplugin", { clear = true })
 vim.api.nvim_create_autocmd(
-"FileType",
-{
-    pattern = "yaml",
-    callback = function()
-        vim.opt_local.softtabstop = amount_spaces_indentation
-        vim.opt_local.shiftwidth = amount_spaces_indentation
-    end,
-    group = OverrideFileplugin,
-}
+    "FileType",
+    {
+        pattern = "yaml",
+        callback = function()
+            vim.opt_local.softtabstop = amount_spaces_indentation
+            vim.opt_local.shiftwidth = amount_spaces_indentation
+        end,
+        group = OverrideFileplugin,
+    }
 )
 
 --------------------------------------------------------------------------------
@@ -259,7 +295,7 @@ function draw_horizontal_rule(char, endcolumn)
         char = string.sub(line, -1)
     end
 
-    -- Determine the end to where tp draw the line
+    -- Determine the end to where to draw the line
     if not endcolumn then
         local colorcolumn = vim.opt.colorcolumn:get()
         if not next(colorcolumn) then
