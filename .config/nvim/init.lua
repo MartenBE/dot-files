@@ -85,6 +85,7 @@ vim.opt.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (
 vim.opt.wildignorecase = true -- Ignore case when autocompleting vim commands
 vim.opt.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
 vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
+local indent_char = "│"
 
 --------------------------------------------------------------------------------
 -- Plugins ---------------------------------------------------------------------
@@ -106,13 +107,15 @@ vim.opt.rtp:prepend(lazypath)
 require('lazy').setup({
     {
         "lukas-reineke/indent-blankline.nvim",
+        main = "ibl",
         opts = {
-            char_highlight_list = {
-                "IndentGuide",
+            indent = {
+                char = indent_char,
             },
-            -- show_current_context = true,
-            -- show_current_context_start = true,
-        }
+            scope = {
+                highlight = { "Keyword" },
+            },
+        },
     },
     {
         "numToStr/Comment.nvim",
@@ -150,7 +153,7 @@ require('lazy').setup({
     {
         "lukas-reineke/virt-column.nvim",
         opts = {
-            char = "│",
+            char = indent_char,
         }
     },
     {
@@ -245,9 +248,6 @@ require("nvim-treesitter.configs").setup {
 vim.cmd("let g:codedark_conservative=1")
 vim.cmd("let g:codedark_italics=1")
 vim.cmd("colorscheme codedark") -- https://github.com/tomasiser/vim-code-dark
-
-vim.cmd("highlight IndentGuide guifg=#404040 gui=none")
-vim.cmd("highlight VirtColumn guifg=#404040 gui=none")
 
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
