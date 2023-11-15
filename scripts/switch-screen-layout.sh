@@ -26,14 +26,14 @@ then
 elif [ "$1" == "no-tv" ]
 then
     kscreen-doctor \
-        output."${AOC_U3277WB}".disable \
         output."${IIYAMA_PL2875UH}".enable \
         output."${IIYAMA_PL2875UH}".primary \
         output."${IIYAMA_PL2875UH}".position.0,0 \
         output."${IIYAMA_PL2875UH}".scale.1.5 \
         output."${SAMSUNG_U28E590}".enable \
         output."${SAMSUNG_U28E590}".position.2560,0 \
-        output."${SAMSUNG_U28E590}".scale.1.5
+        output."${SAMSUNG_U28E590}".scale.1.5 \
+        output."${AOC_U3277WB}".disable
 
     AUDIO_ID=$(pw-dump | jq '.[] | select(.type == "PipeWire:Interface:Node" and .info.props."alsa.card_name" == "HDA Intel PCH" and .info.props."media.class" == "Audio/Sink") | .id')
 
