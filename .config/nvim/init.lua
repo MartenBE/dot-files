@@ -44,6 +44,7 @@ vim.api.nvim_set_keymap("n", "<Leader>q", "q", {noremap = true}) -- Remap record
 vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original recording map
 vim.api.nvim_set_keymap("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", {}) -- Toggle Nvim Tree plugin
 vim.api.nvim_set_keymap("n", "<leader>o", "<cmd>lua occur()<cr>", {})
+vim.api.nvim_set_keymap("n", "<leader>sv", "<cmd>ScrollViewToggle<cr>", {}) -- Toggle Nvim ScrollView plugin
 
 --------------------------------------------------------------------------------
 -- Options ---------------------------------------------------------------------
@@ -175,6 +176,9 @@ require('lazy').setup({
             "tomasiser/vim-code-dark",
             "windwp/nvim-ts-autotag",
         },
+    },
+    {
+        "dstein64/nvim-scrollview",
     },
 }, {})
 

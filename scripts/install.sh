@@ -24,6 +24,7 @@ sudo dnf install \
     libreoffice \
     lm_sensors \
     meld \
+    ncdu \
     neovim \
     nextcloud \
     nextcloud-client-dolphin \
