@@ -1,6 +1,6 @@
 # This is Git's per-user configuration file.
 [user]
-    name = MartenBE
+    name = Martijn Saelens
     email = martijn.saelens@protonmail.com
     signingkey = 9407ED0C99F39F80
 [alias]
