@@ -2,7 +2,7 @@
 # login shell.
 #
 # Use .bash_profile to run commands that should run only once, such as
-# customizing the $PATH environment variable. Generally, environment variables 
+# customizing the $PATH environment variable. Generally, environment variables
 # are put into .bash_profile. Since the interactive login shell is the first
 # shell, all the default settings required for the environment setup are put in
 # .bash_profile. Consequently,  they are set only once but inherited in all
@@ -20,6 +20,7 @@ export CC=/usr/bin/clang
 export CXX=/usr/bin/clang++
 export HISTFILESIZE=1000000000
 export HISTSIZE=1000000
+export HISTCONTROL=ignorespace
 
 export LANG=en_US.UTF-8            # LANG Defines all locale settings at once, while allowing further individual customization via the LC_* settings below.
 export LC_COLLATE=en_US.UTF-8      # LC_COLLATE Define alphabetical ordering of strings. This affects e.g. output of sorted directory listings.
@@ -32,3 +33,4 @@ export LC_TIME=nl_BE.UTF-8         # LC_TIME Defines formatting of dates and tim
 export LC_PAPER=nl_BE.UTF-8        # LC_PAPER Defines default paper size.
 # LC_ALL 	Overrides all other settings. Don't set, bad practice!
 # KDE: Delete ~/.config/plasma-locale-settings.sh
+

@@ -31,6 +31,7 @@ vim.api.nvim_set_keymap("n", "<Leader>s", "<cmd>split<cr>", {}) -- Split horizon
 vim.api.nvim_set_keymap("n", "<Leader>v", "<cmd>vsplit<cr>", {}) -- Split vertically
 vim.api.nvim_set_keymap("n", "<Leader><Tab>", "<cmd>bn<cr>", {}) -- Switch to next buffer
 vim.api.nvim_set_keymap("n", "<Leader>ws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
+vim.api.nvim_set_keymap("n", "<leader>ww", "<cmd>set wrap!<cr>", {}) -- Toggle word wrap
 vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<cr>", {noremap = true, silent = true}) -- Removes search highlight for current search
 vim.api.nvim_set_keymap("n", "<Leader>f", "gg=G", {}) -- Format buffer
 vim.api.nvim_set_keymap("n", "<Leader>cw", "g<C-g>", {}) -- Count words in buffer
