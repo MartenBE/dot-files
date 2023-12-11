@@ -1,7 +1,6 @@
 {
     "ext": {
         "shell": {
-            "colorscheme": "default",
             "theme": "default_leftonly"
         }
     }
