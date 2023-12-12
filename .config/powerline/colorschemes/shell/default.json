@@ -1,0 +1,7 @@
+{
+    "name": "Default",
+    "groups": {
+        "time": { "fg": "white", "bg": "darkblue", "attrs": [] },
+        "time:divider": { "fg": "white", "bg": "darkblue", "attrs": [] }
+    }
+}
