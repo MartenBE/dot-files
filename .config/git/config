@@ -1,19 +1,34 @@
-# This is Git's per-user configuration file.
+[alias]
+    tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(green)(%cr)%Creset %C(bold blue)<%an>%Creset' --graph
+    diffword = diff --color-words
+
+[color]
+    ui = always
+
+[core]
+    pager = delta
+
+[commit]
+    gpgsign = false
+
+[delta]
+    line-numbers = true
+    side-by-side = true
+
+[diff]
+    colorMoved = default
+
+[init]
+	defaultBranch = main
+
+[merge]
+    conflictstyle = diff3
+
+[pull]
+    rebase = false
+
 [user]
     name = Martijn Saelens
     email = martijn.saelens@protonmail.com
     signingkey = 9407ED0C99F39F80
-[alias]
-    tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(green)(%cr)%Creset %C(bold blue)<%an>%Creset' --graph
-    diffword = diff --color-words
-[color]
-    ui = always
-[core]
-    pager = less -R
-[commit]
-    gpgsign = false
-[pull]
-    rebase = false
 
-[init]
-	defaultBranch = main

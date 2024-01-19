@@ -7,7 +7,7 @@
                     "format": "%H:%M:%S",
                     "istime": true
                 },
-                "priority": 10
+                "priority": 30
             },
             {
                 "function": "powerline.segments.shell.mode",

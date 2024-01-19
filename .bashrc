@@ -41,6 +41,7 @@ export FZF_DEFAULT_OPTS="--preview 'bat --color=always {}'"
 alias cat='bat --theme "Visual Studio Dark+"'
 alias ls='ls --color=auto'
 alias ll='ls --all --human-readable -l --indicator-style=slash --hide-control-chars -v'
+alias lll='ll --time-style="+%a %_d %b %Y %_H:%M:%S"'
 alias tree='tree -a'
 alias less='less --RAW-CONTROL-CHARS'
 alias dd='dd status=progress'

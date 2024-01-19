@@ -11,10 +11,12 @@ sudo dnf install \
 sudo dnf install \
     bat \
     black \
+    duf \
     fd-find \
     filezilla \
     firefox \
     git \
+    git-delta \
     hexedit \
     htop \
     java-latest-openjdk \
