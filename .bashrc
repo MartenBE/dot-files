@@ -79,7 +79,7 @@ export EZA_COLORS
 
 alias cat='bat'
 alias ls='ls --color=auto'
-alias ll='eza --all --all --long --binary --group --header --links --classify --time-style "+%b %_d %b %Y %R" --group-directories-first'
+alias ll='eza --all --all --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first'
 # alias ll='ls --all --human-readable -l --indicator-style=slash --hide-control-chars -v'
 alias tree='tree -a'
 alias less='less --RAW-CONTROL-CHARS'
