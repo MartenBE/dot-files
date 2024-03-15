@@ -15,9 +15,12 @@
     ;;; color-words
     ; Default colors: https://github.com/dandavison/delta/blob/main/src/color.rs
 
-    color-red = "#ff0000"
-    color-green = "#00ff00"
     color-blue = "#0000ff"
+    color-darkblue = "#0000ff"
+    color-darkgreen = "#002800"
+    color-darkred = "#3f0001"
+    color-green = "#00ff00"
+    color-red = "#ff0000"
 
     ;;; Settings
     ; Options: https://dandavison.github.io/delta/full---help-output.html
@@ -31,9 +34,9 @@
     line-numbers-right-style = gray
     line-numbers-zero-style = gray
     map-styles = \
-        bold purple => magenta auto, \
-        bold cyan => cyan auto , \
-        bold blue => blue auto
+        bold purple => violet color-darkred, \
+        bold cyan => cyan color-darkgreen, \
+        bold blue => mediumpurple color-darkred
     navigate = true
     minus-emph-style = color-red bold auto
     minus-style = color-red auto
