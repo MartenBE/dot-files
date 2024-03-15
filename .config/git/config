@@ -1,34 +1,71 @@
+; https://jvns.ca/blog/2024/02/16/popular-git-config-options/
+; https://luppeng.wordpress.com/2020/10/10/when-to-use-each-of-the-git-diff-algorithms/
+
 [alias]
     tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(green)(%cr)%Creset %C(bold blue)<%an>%Creset' --graph
     diffword = diff --color-words
 
-[color]
-    ui = always
-
 [core]
-    pager = delta
+    pager = delta || less -FRX
 
 [commit]
     gpgsign = false
 
 [delta]
+    ;;; color-words
+    ; Default colors: https://github.com/dandavison/delta/blob/main/src/color.rs
+
+    color-red = "#ff0000"
+    color-green = "#00ff00"
+    color-blue = "#0000ff"
+
+    ;;; Settings
+    ; Options: https://dandavison.github.io/delta/full---help-output.html
+
+    hunk-header-decoration-style = darkblue box
+    ; keep-plus-minus-markers = true
     line-numbers = true
-    side-by-side = true
+    line-numbers-left-style = gray
+    line-numbers-minus-style = color-red
+    line-numbers-plus-style = color-green
+    line-numbers-right-style = gray
+    line-numbers-zero-style = gray
+    map-styles = \
+        bold purple => magenta auto, \
+        bold cyan => cyan auto , \
+        bold blue => blue auto
+    navigate = true
+    minus-emph-style = color-red bold auto
+    minus-style = color-red auto
+    plus-emph-style = color-green bold auto
+    plus-style = color-green auto
+    ; syntax-theme = "Visual Studio Dark+"
+    syntax-theme = none
+    ; zero-style = auto
+    ; hunk-header-style = omit-code-fragment
 
 [diff]
+    algorithm = histogram
     colorMoved = default
+
+[help]
+    autocorrect = prompt
 
 [init]
 	defaultBranch = main
+
+[interactive]
+    diffFilter = delta --color-only
 
 [merge]
     conflictstyle = diff3
 
 [pull]
+    ff =  only
     rebase = false
 
 [user]
-    name = Martijn Saelens
     email = martijn.saelens@protonmail.com
+    name = Martijn Saelens
     signingkey = 9407ED0C99F39F80
 

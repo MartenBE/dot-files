@@ -12,6 +12,7 @@ sudo dnf install \
     bat \
     black \
     duf \
+    eza \
     fd-find \
     filezilla \
     firefox \
