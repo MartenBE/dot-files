@@ -11,11 +11,15 @@ sudo dnf install \
 sudo dnf install \
     bat \
     black \
+    clang \
+    clang-tools-extra \
     duf \
     eza \
     fd-find \
     filezilla \
     firefox \
+    gcc \
+    g++ \
     git \
     git-delta \
     hexedit \
@@ -31,7 +35,10 @@ sudo dnf install \
     neovim \
     nextcloud \
     nextcloud-client-dolphin \
+    nodejs \
     powerline \
+    python3-neovim \
+    python3-pip \
     shellcheck \
     steam \
     tcpdump \
@@ -40,17 +47,6 @@ sudo dnf install \
     vlc \
     VirtualBox \
     wireshark \
-
-# Retrieve config
-
-cd ~
-if [ ! -d .git ]
-then
-    git init
-    git remote add origin git@gitlab.com:MartenBE/dot-files.git
-    git fetch
-    git checkout -t origin/master
-fi
 
 # Hack font
 
@@ -98,3 +94,6 @@ sudo dnf remove docker \
 sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
 sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo systemctl enable --now docker
+
+echo "All done ..."
+
