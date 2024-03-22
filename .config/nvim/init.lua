@@ -173,7 +173,7 @@ require('lazy').setup({
         "nvim-treesitter/nvim-treesitter",
         build = ":TSUpdate",
         dependencies = {
-            -- "Mofiqul/vscode.nvim",
+            "Mofiqul/vscode.nvim",
             "tomasiser/vim-code-dark",
             "windwp/nvim-ts-autotag",
         },
@@ -243,16 +243,12 @@ require("nvim-treesitter.configs").setup {
     }
 }
 
----------------------------------------------------------------------------------
--- Colorscheme ------------------------------------------------------------------
----------------------------------------------------------------------------------
-
--- Must come after the plugins if the colorscheme is selected from a plugin
--- vim.cmd("colorscheme martijn-vim-colorscheme")
--- vim.cmd("colorscheme vscode")
-vim.cmd("let g:codedark_conservative=1")
-vim.cmd("let g:codedark_italics=1")
-vim.cmd("colorscheme codedark") -- https://github.com/tomasiser/vim-code-dark
+-- local c = require('vscode.colors').get_colors()
+require('vscode').setup({
+    italic_comments = true,
+    underline_links = true,
+})
+require('vscode').load() --why?
 
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
