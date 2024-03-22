@@ -108,18 +108,6 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
     {
-        "lukas-reineke/indent-blankline.nvim",
-        main = "ibl",
-        opts = {
-            indent = {
-                char = indent_char,
-            },
-            scope = {
-                highlight = { "Keyword" },
-            },
-        },
-    },
-    {
         "numToStr/Comment.nvim",
         opts = {
             ignore = "^$",
@@ -181,6 +169,11 @@ require('lazy').setup({
     {
         "dstein64/nvim-scrollview",
     },
+    {
+        "lukas-reineke/indent-blankline.nvim",
+        main = "ibl"
+    },
+
 }, {})
 
 local cmp = require("cmp")
@@ -248,7 +241,21 @@ require('vscode').setup({
     italic_comments = true,
     underline_links = true,
 })
-require('vscode').load() --why?
+require('vscode').load() -- why?
+
+-- Must come **after** the vscode colorscheme!
+-- https://github.com/lukas-reineke/indent-blankline.nvim/issues/725
+-- https://github.com/Mofiqul/vscode.nvim/issues/152
+require("ibl").setup(
+{    indent = {
+
+        char = indent_char,
+        highlight = { "IndentBlanklineChar" }
+    },
+    scope = {
+        highlight = { "IndentBlanklineContextChar" }
+    }
+})
 
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
