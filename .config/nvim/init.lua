@@ -87,6 +87,9 @@ vim.opt.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (
 vim.opt.wildignorecase = true -- Ignore case when autocompleting vim commands
 vim.opt.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
 vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
+-- vim.opt.relativenumber = true -- Enable relative linenumbers
+-- vim.opt.statuscolumn = "%s %l %r " -- Display signs, linenumbers and relative linenumbers in the gutter
+
 local indent_char = "│"
 
 --------------------------------------------------------------------------------
@@ -123,18 +126,14 @@ require('lazy').setup({
     },
     {
         "nvim-tree/nvim-tree.lua",
-        opts = {},
         dependencies = {
             "nvim-tree/nvim-web-devicons",
-            opts = {},
         },
     },
     {
         "nvim-lualine/lualine.nvim",
-        opts = {},
         dependencies = {
             "nvim-tree/nvim-web-devicons",
-            opts = {},
         }
     },
     { "neovim/nvim-lspconfig" },
@@ -242,6 +241,8 @@ require('vscode').setup({
     underline_links = true,
 })
 require('vscode').load() -- why?
+
+require('lualine').setup()
 
 -- Must come **after** the vscode colorscheme!
 -- https://github.com/lukas-reineke/indent-blankline.nvim/issues/725
