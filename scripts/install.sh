@@ -39,6 +39,7 @@ sudo dnf install \
     powerline \
     python3-neovim \
     python3-pip \
+    ripgrep \
     shellcheck \
     steam \
     tcpdump \
