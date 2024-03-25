@@ -22,6 +22,7 @@ sudo dnf install \
     g++ \
     git \
     git-delta \
+    gromit-mpx \
     hexedit \
     htop \
     java-latest-openjdk \
@@ -35,6 +36,7 @@ sudo dnf install \
     neovim \
     nextcloud \
     nextcloud-client-dolphin \
+    nmap \
     nodejs \
     powerline \
     python3-neovim \
@@ -47,7 +49,9 @@ sudo dnf install \
     tmux \
     vlc \
     VirtualBox \
+    wine \
     wireshark \
+    yt-dlp \
 
 # Hack font
 

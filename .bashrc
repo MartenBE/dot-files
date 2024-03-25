@@ -31,6 +31,13 @@ else
     echo "ERROR: powerline-daemon not found"
 fi
 
+# Gromit-MPX ####################################################################
+
+# https://github.com/bk138/gromit-mpx/issues/95
+# https://bugzilla.redhat.com/show_bug.cgi?id=1963702
+
+unset GDK_CORE_DEVICE_EVENTS
+
 # FZF ##########################################################################
 
 export FZF_DEFAULT_COMMAND="fd --hidden --no-ignore --type f"
