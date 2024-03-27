@@ -39,6 +39,7 @@ sudo dnf -y install \
     nmap \
     nodejs \
     powerline \
+    picocom \
     python3-neovim \
     python3-pip \
     ripgrep \
