@@ -52,11 +52,13 @@ sudo dnf -y install \
     VirtualBox \
     wine \
     wireshark \
+    yamllint \
     yt-dlp \
 
 # Node packages
 
 sudo npm install --global prettier
+sudo npm install --global markdownlint-cli2
 
 # Hack font
 
