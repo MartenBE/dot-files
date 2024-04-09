@@ -46,6 +46,7 @@ sudo dnf -y install \
     shellcheck \
     steam \
     tcpdump \
+    tldr \
     thunderbird \
     tmux \
     vlc \
