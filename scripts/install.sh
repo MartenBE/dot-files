@@ -46,6 +46,7 @@ sudo dnf -y install \
     python3-pip \
     ripgrep \
     shellcheck \
+    speedtest-cli \
     steam \
     tcpdump \
     tldr \
