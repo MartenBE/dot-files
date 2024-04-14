@@ -13,6 +13,7 @@ sudo dnf -y install \
     black \
     clang \
     clang-tools-extra \
+    cmatrix \
     duf \
     eza \
     fd-find \
@@ -27,6 +28,7 @@ sudo dnf -y install \
     htop \
     java-latest-openjdk \
     java-latest-openjdk-devel \
+    jq \
     kamoso \
     keepassxc \
     libreoffice \
