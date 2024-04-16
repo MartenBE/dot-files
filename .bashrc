@@ -82,6 +82,10 @@ export EZA_COLORS
 # - https://github.com/eza-community/eza/pull/575
 #
 
+# Python #######################################################################
+
+export PYTHONSTARTUP=$HOME/.config/python/startup.py
+
 # User specific aliases and functions ##########################################
 
 alias cat='bat'
