@@ -13,6 +13,7 @@ $hostname\
 [🭬](fg:#1f618d bg:#353839)\
 $git_branch\
 $git_status\
+$git_metrics\
 $directory\
 $status\
 $character
@@ -40,17 +41,26 @@ format = "[@$ssh_symbol$hostname]($style)"
 style = "fg:white bg:#1f618d"
 
 [git_branch]
-format = "[$symbol$branch(:$remote_branch) ]($style)"
+format = "[ $symbol$branch(:$remote_branch) ]($style)"
 style = "fg:white bg:#353839"
 
 [git_status]
+ahead = "↑"
+behind = "↓"
 deleted = "-"
-format = "([\\($all_status$ahead_behind\\) ]($style))[🭬](fg:#353839 bg:#808080)"
+diverged = "↕"
+format = "([\\($all_status$ahead_behind\\) ]($style))"
 modified = "~"
-style = "fg:red bg:#353839 bold"
+style = "fg:#e67e22 bg:#353839"
+
+[git_metrics]
+disabled = false
+format = "([+$added ]($added_style))([-$deleted ]($deleted_style))[🭬](fg:#353839 bg:#808080)"
+added_style = "fg:green bg:#353839"
+deleted_style = "fg:red bg:#353839"
 
 [directory]
-format = "[$path ]($style)[$read_only]($read_only_style)"
+format = "[ $path ]($style)[$read_only]($read_only_style)"
 # read_only = "(read-only)"
 # truncation_symbol = "… "
 read_only_style = "fg:red bg:#808080 bold"
