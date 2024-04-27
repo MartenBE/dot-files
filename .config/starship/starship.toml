@@ -14,6 +14,7 @@ $hostname\
 $git_branch\
 $git_status\
 $git_metrics\
+[🭬](fg:#353839 bg:#424949)\
 $directory\
 $status\
 $character
@@ -37,8 +38,9 @@ style_user = "fg:white bg:#1f618d"
 
 [hostname]
 disabled = false
-format = "[@$ssh_symbol$hostname]($style)"
-style = "fg:white bg:#1f618d"
+format = "[\\($ssh_symbol$hostname\\) ]($style)"
+ssh_symbol = "🤝"
+style = "fg:#e67e22 bg:#1f618d bold"
 
 [git_branch]
 format = "[ $symbol$branch(:$remote_branch) ]($style)"
@@ -55,23 +57,24 @@ style = "fg:#e67e22 bg:#353839"
 
 [git_metrics]
 disabled = false
-format = "([+$added ]($added_style))([-$deleted ]($deleted_style))[🭬](fg:#353839 bg:#808080)"
+format = "([+$added ]($added_style))([-$deleted ]($deleted_style))"
 added_style = "fg:green bg:#353839"
 deleted_style = "fg:red bg:#353839"
 
 [directory]
-format = "[ $path ]($style)[$read_only]($read_only_style)"
-# read_only = "(read-only)"
-# truncation_symbol = "… "
-read_only_style = "fg:red bg:#808080 bold"
-style = "fg:white bg:#808080"
+format = "[ $path ]($style)([\\($read_only\\) ]($read_only_style))"
+read_only = "⛔readonly"
+read_only_style = "fg:#e67e22 bg:#424949 bold"
+style = "fg:white bg:#424949"
+truncation_symbol = "… "
+
 
 [status]
 disabled = false
-format = "[🭬](fg:#808080 bg:#8b0000)[\\($symbol$status\\)]($style)"
+format = "[🭬](fg:#424949 bg:#8b0000)[ \\($symbol$status\\) ]($style)"
 style = "fg:white bg:#8b0000 bold"
 
 [character]
 error_symbol = "[🭬](fg:#8b0000)"
-success_symbol = "[🭬](fg:#808080)"
+success_symbol = "[🭬](fg:#424949)"
 
