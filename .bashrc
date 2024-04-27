@@ -5,27 +5,12 @@ then
     . /etc/bashrc
 fi
 
-# Powerline ####################################################################
+# Starship #####################################################################
 
-# https://powerline.readthedocs.io/en/latest/usage/shell-prompts.html#bash-prompt
-if command -v powerline-daemon &> /dev/null
-then
-    powerline-daemon -q
-    POWERLINE_BASH_CONTINUATION=1
-    POWERLINE_BASH_SELECT=1
-    POWERLINE_BASH_LOCATION=/usr/share/powerline/bash/powerline.sh
+export STARSHIP_CONFIG=~/.config/starship/starship.toml
+eval "$(starship init bash)"
 
-    if [ -f "$POWERLINE_BASH_LOCATION" ]
-    then
-        . "$POWERLINE_BASH_LOCATION"
-    else
-        echo "ERROR: Could not find $POWERLINE_BASH_LOCATION"
-    fi
-else
-    echo "ERROR: powerline-daemon not found"
-fi
-
-# Gromit-MPX ####################################################################
+# Gromit-MPX ###################################################################
 
 # https://github.com/bk138/gromit-mpx/issues/95
 # https://bugzilla.redhat.com/show_bug.cgi?id=1963702

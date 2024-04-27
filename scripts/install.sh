@@ -43,7 +43,6 @@ sudo dnf --assumeyes install \
     nextcloud-client-dolphin \
     nmap \
     nodejs \
-    powerline \
     picocom \
     python3-neovim \
     python3-pip \
@@ -123,6 +122,11 @@ then
     sudo dnf --assumeyes install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
     sudo systemctl enable --now docker
 fi
+
+# Starship
+
+sudo dnf copr --assumeyes enable atim/starship
+sudo dnf --assumeyes install starship
 
 echo "All done ..."
 

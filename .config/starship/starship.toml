@@ -1,0 +1,67 @@
+
+#
+# https://github.com/starship/starship
+# https://starship.rs/config
+#
+
+#################################################################################
+
+format = """
+$time\
+$username\
+$hostname\
+[🭬](fg:#1f618d bg:#353839)\
+$git_branch\
+$git_status\
+$directory\
+$status\
+$character
+"""
+
+add_newline = true
+
+#################################################################################
+
+# Order here is same as format above, makes it easier to reason
+
+[time]
+disabled = false
+format = "[ $time ]($style)"
+style = "fg:white bg:#1f618d"
+
+[username]
+format = "[$user ]($style)"
+show_always = true
+style_user = "fg:white bg:#1f618d"
+
+[hostname]
+disabled = false
+format = "[@$ssh_symbol$hostname]($style)"
+style = "fg:white bg:#1f618d"
+
+[git_branch]
+format = "[$symbol$branch(:$remote_branch) ]($style)"
+style = "fg:white bg:#353839"
+
+[git_status]
+deleted = "-"
+format = "([\\($all_status$ahead_behind\\) ]($style))[🭬](fg:#353839 bg:#808080)"
+modified = "~"
+style = "fg:red bg:#353839 bold"
+
+[directory]
+format = "[$path ]($style)[$read_only]($read_only_style)"
+# read_only = "(read-only)"
+# truncation_symbol = "… "
+read_only_style = "fg:red bg:#808080 bold"
+style = "fg:white bg:#808080"
+
+[status]
+disabled = false
+format = "[🭬](fg:#808080 bg:#8b0000)[\\($symbol$status\\)]($style)"
+style = "fg:white bg:#8b0000 bold"
+
+[character]
+error_symbol = "[🭬](fg:#8b0000)"
+success_symbol = "[🭬](fg:#808080)"
+
