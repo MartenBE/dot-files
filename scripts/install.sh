@@ -4,13 +4,13 @@ set -e
 
 # RPM Fusion
 
-sudo dnf -y install \
+sudo dnf --assumeyes install \
     https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
     https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
 # DNF packages
 
-sudo dnf -y install \
+sudo dnf --assumeyes install \
     bat \
     black \
     clang \
@@ -21,6 +21,7 @@ sudo dnf -y install \
     fd-find \
     filezilla \
     firefox \
+    fzf \
     gcc \
     g++ \
     git \
@@ -68,12 +69,12 @@ sudo npm install --global markdownlint-cli2
 
 # Hack font
 
-sudo dnf -y copr enable zawertun/hack-fonts
-sudo dnf -y install hack-fonts
+sudo dnf --assumeyes copr enable zawertun/hack-fonts
+sudo dnf --assumeyes install hack-fonts
 
 # Flatpaks
 
-sudo dnf -y install flatpak
+sudo dnf --assumeyes install flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install flathub \
     com.spotify.Client \
@@ -88,33 +89,40 @@ flatpak install flathub \
 # VS Code
 
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
-if ! [ -f "/etc/yum.repos.d/vscode.repo" ]; then
+if [ ! -f "/etc/yum.repos.d/vscode.repo" ]
+then
     sudo sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo'
+    sudo dnf --assumeyes install code
 fi
-sudo dnf -y install code
 
 # Vivaldi
 
-sudo dnf -y config-manager --add-repo https://repo.vivaldi.com/archive/vivaldi-fedora.repo
-sudo dnf -y install vivaldi-stable
-sudo rm /etc/yum.repos.d/vivaldi.repo
+if [ ! -f "/etc/yum.repos.d/vivaldi-fedora.repo" ]
+then
+    sudo dnf --assumeyes config-manager --add-repo https://repo.vivaldi.com/archive/vivaldi-fedora.repo
+    sudo dnf --assumeyes install vivaldi-stable
+    sudo rm /etc/yum.repos.d/vivaldi.repo
+fi
 
 # Docker
 
-sudo dnf -y remove \
-    docker \
-    docker-client \
-    docker-client-latest \
-    docker-common \
-    docker-latest \
-    docker-latest-logrotate \
-    docker-logrotate \
-    docker-selinux \
-    docker-engine-selinux \
-    docker-engine
-sudo dnf -y config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
-sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-sudo systemctl enable --now docker
+if [ ! -f "/etc/yum.repos.d/docker-ce.repo" ]
+then
+    sudo dnf --assumeyes remove \
+        docker \
+        docker-client \
+        docker-client-latest \
+        docker-common \
+        docker-latest \
+        docker-latest-logrotate \
+        docker-logrotate \
+        docker-selinux \
+        docker-engine-selinux \
+        docker-engine
+    sudo dnf --assumeyes config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+    sudo dnf --assumeyes install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    sudo systemctl enable --now docker
+fi
 
 echo "All done ..."
 

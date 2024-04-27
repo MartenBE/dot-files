@@ -1,9 +1,3 @@
-# .bashrc is executed for an interactive non-login shell.
-#
-# Put the commands that should run every time you launch a new shell in this
-# file. Aliases and functions are put into .bashrc to ensure that these are
-# loaded every time a shell is launched from within the existing environment.
-
 # Source global definitions ####################################################
 
 if [ -f /etc/bashrc ]
@@ -40,8 +34,12 @@ unset GDK_CORE_DEVICE_EVENTS
 
 # FZF ##########################################################################
 
-export FZF_DEFAULT_COMMAND="fd --hidden --no-ignore --type f"
-export FZF_DEFAULT_OPTS="--preview 'bat --color=always {}'"
+# TODO: replace by `eval "$(fzf --bash)"` once the version of fzf is above 0.48
+source /usr/share/fzf/shell/key-bindings.bash
+
+export FZF_DEFAULT_OPTS="--no-height --reverse"
+export FZF_DEFAULT_COMMAND="fd --hidden --no-ignore --follow --exclude '.git'"
+export FZF_CTRL_R_OPTS="--no-sort"
 
 # EZA ###########################################################################
 
