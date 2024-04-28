@@ -4,20 +4,23 @@
 # https://starship.rs/config
 #
 
+# Necessary for Windows terminal:
+# \ue0b0 right arrow 
+
 #################################################################################
 
 format = """
 $time\
 $username\
 $hostname\
-[🭬](fg:#1f618d bg:#353839)\
+[\ue0b0](fg:#1f618d bg:#353839)\
 $git_branch\
 $git_status\
 $git_metrics\
-[🭬](fg:#353839 bg:#4d5656)\
+[\ue0b0](fg:#353839 bg:#4d5656)\
 $directory\
 $status\
-$character
+$character\
 """
 
 add_newline = true
@@ -38,7 +41,7 @@ style_user = "fg:white bg:#1f618d"
 
 [hostname]
 disabled = false
-format = "[\\($ssh_symbol$hostname\\) ]($style)"
+format = "[\\($ssh_symbol $hostname\\) ]($style)"
 ssh_symbol = "🤝" # 🔐
 style = "fg:#e67e22 bg:#1f618d"
 
@@ -63,7 +66,7 @@ deleted_style = "fg:red bg:#353839"
 
 [directory]
 format = "[ $path ]($style)([\\($read_only\\) ]($read_only_style))"
-read_only = "⛔readonly"
+read_only = "⛔ readonly"
 read_only_style = "fg:#e67e22 bg:#4d5656"
 style = "fg:white bg:#4d5656"
 truncation_symbol = "… "
@@ -71,7 +74,7 @@ truncation_symbol = "… "
 
 [status]
 disabled = false
-format = "[🭬](fg:#4d5656 bg:#8b0000)[ \\($symbol$status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
+format = "[\ue0b0](fg:#4d5656 bg:#8b0000)[ \\($symbol $status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
 map_symbol = true
 not_executable_symbol = "🚫"
 not_found_symbol = "🔍" # ❓
@@ -81,6 +84,6 @@ symbol = "❌"
 style = "fg:white bg:#8b0000"
 
 [character]
-error_symbol = "[🭬](fg:#8b0000)"
-success_symbol = "[🭬](fg:#4d5656)"
+error_symbol = "[\ue0b0](fg:#8b0000)"
+success_symbol = "[\ue0b0](fg:#4d5656)"
 
