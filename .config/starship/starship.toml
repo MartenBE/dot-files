@@ -14,7 +14,7 @@ $hostname\
 $git_branch\
 $git_status\
 $git_metrics\
-[🭬](fg:#353839 bg:#424949)\
+[🭬](fg:#353839 bg:#4d5656)\
 $directory\
 $status\
 $character
@@ -40,7 +40,7 @@ style_user = "fg:white bg:#1f618d"
 disabled = false
 format = "[\\($ssh_symbol$hostname\\) ]($style)"
 ssh_symbol = "🤝" # 🔐
-style = "fg:#e67e22 bg:#1f618d bold"
+style = "fg:#e67e22 bg:#1f618d"
 
 [git_branch]
 format = "[ $symbol$branch(:$remote_branch) ]($style)"
@@ -64,23 +64,23 @@ deleted_style = "fg:red bg:#353839"
 [directory]
 format = "[ $path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = "⛔readonly"
-read_only_style = "fg:#e67e22 bg:#424949 bold"
-style = "fg:white bg:#424949"
+read_only_style = "fg:#e67e22 bg:#4d5656"
+style = "fg:white bg:#4d5656"
 truncation_symbol = "… "
 
 
 [status]
 disabled = false
-format = "[🭬](fg:#424949 bg:#8b0000)[ \\($symbol$status( SIG:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
+format = "[🭬](fg:#4d5656 bg:#8b0000)[ \\($symbol$status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
 map_symbol = true
 not_executable_symbol = "🚫"
 not_found_symbol = "🔍" # ❓
 sigint_symbol = "💀" # 💢
 signal_symbol = "⚡"
 symbol = "❌"
-style = "fg:white bg:#8b0000 bold"
+style = "fg:white bg:#8b0000"
 
 [character]
 error_symbol = "[🭬](fg:#8b0000)"
-success_symbol = "[🭬](fg:#424949)"
+success_symbol = "[🭬](fg:#4d5656)"
 
