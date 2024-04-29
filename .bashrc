@@ -34,7 +34,7 @@ export FZF_DEFAULT_OPTS="--no-height --reverse"
 # - cd **<Tab> # directories
 
 FZF_FD_OPTS="--hidden --follow --exclude '.git'"
-export FZF_DEFAULT_COMMAND="fd ${FZF_FD_OPTS}"
+# export FZF_DEFAULT_COMMAND= `| fzf` can also work on a list of strings that aren't files
 export FZF_CTRL_T_COMMAND="fd ${FZF_FD_OPTS}"
 export FZF_ALT_C_COMMAND="fd --type d ${FZF_FD_OPTS}"
 
