@@ -3,10 +3,9 @@
 ## Installation
 
 ```console
-$ git init
-$ git remote add origin git@gitlab.com:MartenBE/dot-files.git
-$ git fetch
-$ git checkout -t origin/main
+cd ~
+git clone git@gitlab.com:MartenBE/dot-files.git .dotfiles
+stow --dir "${HOME}/.dotfiles" --target "${HOME}" --verbose .
 ```
 
 ## Difference between `.bashrc` and `.bash_profile`

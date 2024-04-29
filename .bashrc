@@ -23,7 +23,7 @@ unset GDK_CORE_DEVICE_EVENTS
 source /usr/share/fzf/shell/key-bindings.bash
 
 export FZF_DEFAULT_OPTS="--no-height --reverse"
-export FZF_DEFAULT_COMMAND="fd --hidden --no-ignore --follow --exclude '.git'"
+export FZF_DEFAULT_COMMAND="fd --hidden --follow --exclude '.git'"
 export FZF_CTRL_R_OPTS="--no-sort"
 
 # EZA ###########################################################################
