@@ -23,7 +23,29 @@ unset GDK_CORE_DEVICE_EVENTS
 source /usr/share/fzf/shell/key-bindings.bash
 
 export FZF_DEFAULT_OPTS="--no-height --reverse"
-export FZF_DEFAULT_COMMAND="fd --hidden --follow --exclude '.git'"
+
+# https://github.com/junegunn/fzf/issues/1839
+#
+# 5x definition of command:
+# - Using it as a command
+# - Ctrl+T
+# - Alt+C
+# - cat **<Tab> # files and directories
+# - cd **<Tab> # directories
+
+FZF_FD_OPTS="--hidden --follow --exclude '.git'"
+export FZF_DEFAULT_COMMAND="fd ${FZF_FD_OPTS}"
+export FZF_CTRL_T_COMMAND="fd ${FZF_FD_OPTS}"
+export FZF_ALT_C_COMMAND="fd --type d ${FZF_FD_OPTS}"
+
+_fzf_compgen_path() {
+    fd ${FZF_FD_OPTS} . "${1}"
+}
+
+_fzf_compgen_dir() {
+    fd --type d ${FZF_FD_OPTS} . "${1}"
+}
+
 export FZF_CTRL_R_OPTS="--no-sort"
 
 # EZA ###########################################################################
@@ -83,7 +105,7 @@ alias dd='dd status=progress'
 alias df='df --print-type --human-readable --exclude-type tmpfs --exclude-type devtmpfs --local'
 alias showdisks='ls -l /dev/disk/by-id'
 alias pubip='curl icanhazip.com'
-alias update='source ~/scripts/update.sh'
+alias update='source ~/.dotfiles/scripts/update.sh'
 alias updatedockercompose='source ~/scripts/update-docker-compose.sh'
 alias yt-dlp='yt-dlp --write-subs'
 alias temps='watch -n 1 sensors'
