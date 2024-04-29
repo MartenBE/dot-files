@@ -50,6 +50,7 @@ sudo dnf --assumeyes install \
     shellcheck \
     speedtest-cli \
     steam \
+    stow \
     tcpdump \
     tldr \
     thunderbird \
