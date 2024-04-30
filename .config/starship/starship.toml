@@ -13,11 +13,12 @@ format = """
 $time\
 $username\
 $hostname\
-[\ue0b0](fg:#1f618d bg:#353839)\
+[\ue0b0 ](fg:#1f618d bg:#353839)\
 $git_branch\
 $git_status\
 $git_metrics\
-[\ue0b0](fg:#353839 bg:#4d5656)\
+$python\
+[\ue0b0 ](fg:#353839 bg:#4d5656)\
 $directory\
 $status\
 $character\
@@ -42,11 +43,11 @@ style_user = "fg:white bg:#1f618d"
 [hostname]
 disabled = false
 format = "[\\($ssh_symbol $hostname\\) ]($style)"
-ssh_symbol = "🤝" # 🔐
+ssh_symbol = "🔐"
 style = "fg:#e67e22 bg:#1f618d"
 
 [git_branch]
-format = "[ $symbol$branch(:$remote_branch) ]($style)"
+format = "[$symbol$branch(:$remote_branch) ]($style)"
 style = "fg:white bg:#353839"
 
 [git_status]
@@ -64,14 +65,18 @@ format = "([+$added ]($added_style))([-$deleted ]($deleted_style))"
 added_style = "fg:green bg:#353839"
 deleted_style = "fg:red bg:#353839"
 
+[python]
+format = "[${symbol} ${version} \\($virtualenv\\) ]($style)"
+style = "fg:white bg:#353839"
+symbol = "🐍"
+
 [directory]
-format = "[ $path ]($style)([\\($read_only\\) ]($read_only_style))"
+format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = "⛔ readonly"
 read_only_style = "fg:#e67e22 bg:#4d5656"
 style = "fg:white bg:#4d5656"
 truncation_symbol = "… "
 truncate_to_repo = false
-
 
 [status]
 disabled = false

@@ -129,5 +129,9 @@ fi
 sudo dnf copr --assumeyes enable atim/starship
 sudo dnf --assumeyes install starship
 
+# HashiCorp (vagrant, terraform, ...)
+
+sudo sudo dnf --assumeyes config-manager --add-repo https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
+
 echo "All done ..."
 
