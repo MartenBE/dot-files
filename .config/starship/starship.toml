@@ -67,7 +67,9 @@ added_style = "fg:green bg:#353839"
 deleted_style = "fg:red bg:#353839"
 
 [python]
-format = "[${symbol} ${version} \\($virtualenv\\) ]($style)"
+detect_extensions = []
+detect_files = []
+format = "[${symbol} py:$virtualenv:$version ]($style)"
 style = "fg:white bg:#353839"
 symbol = "🐍"
 
