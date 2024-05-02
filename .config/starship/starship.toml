@@ -90,6 +90,6 @@ symbol = "❌"
 style = "fg:white bg:#8b0000"
 
 [character]
-error_symbol = "[\ue0b0](fg:#8b0000)\n[\ue0b0](fg:#8b0000)"
-success_symbol = "[\ue0b0](fg:#4d5656)\n[\ue0b0](fg:#1f618d)"
+error_symbol = "[\ue0b0](fg:#8b0000)\n[ ➜ ](fg:white bg:#8b0000)[\ue0b0](fg:#8b0000)"
+success_symbol = "[\ue0b0](fg:#4d5656)\n[ ➜ ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d)"
 
