@@ -25,6 +25,7 @@ $character\
 """
 
 add_newline = true
+continuation_prompt = "[ … ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d) "
 
 #################################################################################
 
