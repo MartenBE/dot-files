@@ -21,6 +21,7 @@ export CXX=/usr/bin/clang++
 export HISTFILESIZE=1000000000
 export HISTSIZE=1000000
 export HISTCONTROL=ignorespace
+export HISTTIMEFORMAT="%F %T "
 
 export LANG=en_US.UTF-8            # LANG Defines all locale settings at once, while allowing further individual customization via the LC_* settings below.
 export LC_COLLATE=en_US.UTF-8      # LC_COLLATE Define alphabetical ordering of strings. This affects e.g. output of sorted directory listings.

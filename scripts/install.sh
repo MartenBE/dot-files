@@ -27,7 +27,7 @@ sudo dnf --assumeyes install \
     git \
     git-delta \
     gromit-mpx \
-    hexedit \
+    hexyl \
     htop \
     java-latest-openjdk \
     java-latest-openjdk-devel \
