@@ -44,6 +44,7 @@ sudo dnf --assumeyes install \
     nmap \
     nodejs \
     picocom \
+    pre-commit \
     python3-neovim \
     python3-pip \
     ripgrep \
