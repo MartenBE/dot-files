@@ -18,6 +18,7 @@ sudo dnf --assumeyes install \
     cmatrix \
     duf \
     eza \
+    fastfetch \
     fd-find \
     filezilla \
     firefox \
