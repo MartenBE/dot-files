@@ -6,6 +6,7 @@
 cd ~
 git clone git@gitlab.com:MartenBE/dot-files.git .dotfiles
 cd .dotfiles
+rm ../.bash{_profile,rc}
 stow --dir "${HOME}/.dotfiles" --target "${HOME}" --verbose .
 ```
 
