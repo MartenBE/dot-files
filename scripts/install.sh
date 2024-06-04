@@ -64,6 +64,9 @@ sudo dnf --assumeyes install \
     yamllint \
     yt-dlp \
 
+sudo dnf group --assumeyes install \
+    Multimedia
+
 # Node packages
 
 sudo npm install --global prettier

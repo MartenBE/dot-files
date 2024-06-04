@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 
 echo "=== DNF =================================================================="
-sudo dnf upgrade --refresh -y
+dnf_excludes="--exclude=kernel* --exclude=zfs*"
+echo "Excludes: ${dnf_excludes}"
+sudo dnf upgrade --refresh ${dnf_excludes} --assumeyes
 echo
 
 echo "=== Flatpak =============================================================="
 if command -v flatpak &> /dev/null
 then
-    flatpak update -y
-    flatpak remove --unused -y
+    flatpak update --assumeyes
+    flatpak remove --unused --assumeyes
 else
     echo "Flatpak is not installed"
 fi

@@ -17,6 +17,10 @@ eval "$(starship init bash)"
 
 unset GDK_CORE_DEVICE_EVENTS
 
+# Zoxide #######################################################################
+
+eval "$(zoxide init bash)"
+
 # FZF ##########################################################################
 
 # TODO: replace by `eval "$(fzf --bash)"` once the version of fzf is above 0.48
@@ -127,7 +131,9 @@ export -f chmodd
 backup() {
     # Don't forget the trailing slash (/) for rsync!
     mkdir -p $2
-    rsync -avn --progress $1 $2
+    rsync_parameters="--archive --verbose --human-readable --progress --info=progress2"
+    echo "Rsync parameters: ${rsync_parameters}"
+    rsync ${rsync_parameters} --dry-run $1 $2
 
     echo "Is this OK? (y/N): "
 
@@ -138,7 +144,7 @@ backup() {
         return
     fi
 
-    rsync -av --progress $1 $2
+    rsync ${rsync_parameters} $1 $2
 }
 
 export -f backup
