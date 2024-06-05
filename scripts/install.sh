@@ -54,7 +54,7 @@ sudo dnf --assumeyes install \
     steam \
     stow \
     tcpdump \
-    tldr \
+    tealdeer \
     thunderbird \
     tmux \
     vlc \
