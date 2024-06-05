@@ -40,7 +40,6 @@ sudo dnf --assumeyes install \
     meld \
     ncdu \
     neovim \
-    nextcloud \
     nextcloud-client-dolphin \
     nmap \
     nodejs \
