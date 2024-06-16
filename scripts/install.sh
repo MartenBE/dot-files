@@ -22,6 +22,7 @@ sudo dnf --assumeyes install \
     fd-find \
     filezilla \
     firefox \
+    foliate \
     fzf \
     gcc \
     g++ \
@@ -87,7 +88,6 @@ flatpak install flathub \
     com.github.iwalton3.jellyfin-media-player \
     rest.insomnia.Insomnia \
     org.geogebra.GeoGebra \
-    com.github.johnfactotum.Foliate \
     com.jgraph.drawio.desktop \
 
 # VS Code
