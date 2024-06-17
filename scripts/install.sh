@@ -62,6 +62,7 @@ sudo dnf --assumeyes install \
     wine \
     wireshark \
     yamllint \
+    yacreader \
     yt-dlp \
 
 sudo dnf group --assumeyes install \
@@ -70,6 +71,7 @@ sudo dnf group --assumeyes install \
 # Node packages
 
 sudo npm install --global prettier
+sudo npm install --global prettier-plugin-java
 sudo npm install --global markdownlint-cli2
 
 # Hack font
