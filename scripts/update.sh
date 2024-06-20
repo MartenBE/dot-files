@@ -16,26 +16,22 @@ else
 fi
 echo
 
-# echo "=== Pip =================================================================="
-# if command -v pip3 &> /dev/null
-# then
-#     if ! command -v pipupgrade &> /dev/null
-#     then
-#         sudo pip3 install pipupgrade
-#     fi
-#
-#     sudo pipupgrade
-# else
-#     echo "Pip is not installed"
-# fi
-# echo
-
 echo "=== Neovim ==============================================================="
 if command -v nvim &> /dev/null
 then
     nvim --headless "+Lazy! sync" +qa
+    echo
 else
     echo "Neovim is not installed"
+fi
+echo
+
+echo "=== Tldr ================================================================="
+if command -v tldr &> /dev/null
+then
+    tldr --update
+else
+    echo "Tldr is not installed"
 fi
 echo
 

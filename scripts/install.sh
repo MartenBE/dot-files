@@ -64,6 +64,7 @@ sudo dnf --assumeyes install \
     yamllint \
     yacreader \
     yt-dlp \
+    zint-qt \
 
 sudo dnf group --assumeyes install \
     Multimedia
