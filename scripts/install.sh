@@ -7,6 +7,7 @@ set -e
 sudo dnf --assumeyes install \
     https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
     https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf --assumeyes config-manager --enable fedora-cisco-openh264
 
 # DNF packages
 
@@ -38,6 +39,7 @@ sudo dnf --assumeyes install \
     keepassxc \
     libreoffice \
     lm_sensors \
+    mangohud \
     meld \
     ncdu \
     neovim \
@@ -68,6 +70,7 @@ sudo dnf --assumeyes install \
 
 sudo dnf group --assumeyes install \
     Multimedia
+
 
 # Node packages
 
