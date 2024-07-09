@@ -33,7 +33,7 @@ vim.api.nvim_set_keymap("n", "<Leader><Tab>", "<cmd>bn<cr>", {}) -- Switch to ne
 vim.api.nvim_set_keymap("n", "<Leader>ws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
 vim.api.nvim_set_keymap("n", "<leader>ww", "<cmd>set wrap!<cr>", {}) -- Toggle word wrap
 vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<cr>", {noremap = true, silent = true}) -- Removes search highlight for current search
-vim.api.nvim_set_keymap("n", "<Leader>f", "gg=G", {}) -- Format buffer
+vim.api.nvim_set_keymap("n", "<Leader>in", "gg=G", {}) -- Simply indent the buffer
 vim.api.nvim_set_keymap("n", "<Leader>cw", "g<C-g>", {}) -- Count words in buffer
 vim.api.nvim_set_keymap("n", "<Leader>dr", "<cmd>lua draw_horizontal_rule()<cr>", {})
 vim.api.nvim_set_keymap("n", "<Tab>", ">>", {}) -- Indent
@@ -172,7 +172,36 @@ require('lazy').setup({
         "lukas-reineke/indent-blankline.nvim",
         main = "ibl"
     },
-
+    { "github/copilot.vim" },
+    {
+        "stevearc/conform.nvim",
+        keys = {
+            {
+                "<leader>f",
+                function()
+                    require("conform").format({
+                        async = true,
+                        lsp_format = "fallback"
+                    })
+                end,
+                mode = "",
+                desc = "Format buffer",
+            },
+        },
+        opts = {
+            formatters_by_ft = {
+                lua = { 'stylua' },
+                javascript = { "prettier" },
+                typescript = { "prettier" },
+                css = { "prettier" },
+                html = { "prettier" },
+                json = { "prettier" },
+                yaml = { "prettier" },
+                markdown = { "prettier" },
+                python = { "isort", "black" },
+            },
+        },
+    }
 }, {})
 
 local cmp = require("cmp")
@@ -248,15 +277,15 @@ require('lualine').setup()
 -- https://github.com/lukas-reineke/indent-blankline.nvim/issues/725
 -- https://github.com/Mofiqul/vscode.nvim/issues/152
 require("ibl").setup(
-{    indent = {
+    {    indent = {
 
         char = indent_char,
         highlight = { "IndentBlanklineChar" }
     },
-    scope = {
-        highlight = { "IndentBlanklineContextChar" }
-    }
-})
+        scope = {
+            highlight = { "IndentBlanklineContextChar" }
+        }
+    })
 
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
