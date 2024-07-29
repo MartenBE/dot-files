@@ -51,6 +51,7 @@ sudo dnf --assumeyes install \
     python3-neovim \
     python3-pip \
     ripgrep \
+    rsibreak \
     shellcheck \
     speedtest-cli \
     steam \
@@ -95,6 +96,7 @@ flatpak install flathub \
     rest.insomnia.Insomnia \
     org.geogebra.GeoGebra \
     com.jgraph.drawio.desktop \
+    io.missioncenter.MissionCenter \
 
 # VS Code
 
