@@ -66,6 +66,7 @@ sudo dnf --assumeyes install \
     wireshark \
     yamllint \
     yacreader \
+    yakuake \
     yt-dlp \
     zint-qt \
 
@@ -89,14 +90,12 @@ sudo dnf --assumeyes install hack-fonts
 sudo dnf --assumeyes install flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install flathub \
-    com.spotify.Client \
     com.discordapp.Discord \
-    im.riot.Riot \
     com.github.iwalton3.jellyfin-media-player \
-    rest.insomnia.Insomnia \
-    org.geogebra.GeoGebra \
-    com.jgraph.drawio.desktop \
+    com.spotify.Client \
+    im.riot.Riot \
     io.missioncenter.MissionCenter \
+    rest.insomnia.Insomnia \
 
 # VS Code
 
