@@ -69,6 +69,7 @@ sudo dnf --assumeyes install \
     yakuake \
     yt-dlp \
     zint-qt \
+    zoxide \
 
 sudo dnf group --assumeyes install \
     Multimedia
