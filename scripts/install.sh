@@ -74,12 +74,17 @@ sudo dnf --assumeyes install \
 sudo dnf group --assumeyes install \
     Multimedia
 
+sudo dnf swap --assumeyes -- ffmpeg-free ffmpeg --allowerasing
 
 # Node packages
 
 sudo npm install --global prettier
 sudo npm install --global prettier-plugin-java
 sudo npm install --global markdownlint-cli2
+
+# Pip packages
+
+sudo pip install ski-lint
 
 # Hack font
 
