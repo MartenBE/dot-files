@@ -29,6 +29,7 @@ sudo dnf --assumeyes install \
     g++ \
     git \
     git-delta \
+    git-lfs \
     gromit-mpx \
     hexyl \
     htop \
@@ -60,6 +61,7 @@ sudo dnf --assumeyes install \
     tealdeer \
     thunderbird \
     tmux \
+    uv \
     vlc \
     VirtualBox \
     wine \
@@ -84,7 +86,7 @@ sudo npm install --global markdownlint-cli2
 
 # Pip packages
 
-sudo pip install ski-lint
+uv tool install ski-lint
 
 # Hack font
 

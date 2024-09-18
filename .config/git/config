@@ -68,7 +68,12 @@
     rebase = false
 
 [user]
-    email = martijn.saelens@protonmail.com
-    name = Martijn Saelens
+	email = martijn.saelens@protonmail.com
+	name = Martijn Saelens
     signingkey = 9407ED0C99F39F80
 
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
