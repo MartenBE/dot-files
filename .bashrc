@@ -115,6 +115,7 @@ alias yt-dlp='yt-dlp --write-subs'
 alias temps='watch -n 1 sensors'
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias hexyl='hexyl --no-squeezing --character-table ascii'
+alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
 
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
