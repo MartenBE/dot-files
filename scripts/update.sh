@@ -26,6 +26,16 @@ else
 fi
 echo
 
+echo "=== Node.js =============================================================="
+if command -v npm &> /dev/null
+then
+    sudo npm upgrade --global
+    echo
+else
+    echo "Npm is not installed"
+fi
+echo
+
 echo "=== Neovim ==============================================================="
 if command -v nvim &> /dev/null
 then
