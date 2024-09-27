@@ -16,10 +16,21 @@ else
 fi
 echo
 
+echo "=== Python ==============================================================="
+if command -v uv &> /dev/null
+then
+    uv tool upgrade --all
+    echo
+else
+    echo "Uv is not installed"
+fi
+echo
+
 echo "=== Neovim ==============================================================="
 if command -v nvim &> /dev/null
 then
-    nvim --headless "+Lazy! sync" +qa
+    nvim --headless "+Lazy! sync" +qa 1>/dev/null
+    echo "Updated plugins"
     echo
 else
     echo "Neovim is not installed"
