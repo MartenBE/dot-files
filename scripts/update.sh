@@ -39,7 +39,7 @@ echo
 echo "=== Neovim ==============================================================="
 if command -v nvim &> /dev/null
 then
-    nvim --headless "+Lazy! sync" +qa 1>/dev/null
+    nvim --headless "+Lazy! sync" +qa &>/dev/null
     echo "Updated plugins"
     echo
 else
