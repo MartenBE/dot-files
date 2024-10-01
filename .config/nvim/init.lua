@@ -190,7 +190,6 @@ require('lazy').setup({
         },
         opts = {
             formatters_by_ft = {
-                lua = { 'stylua' },
                 javascript = { "prettier" },
                 typescript = { "prettier" },
                 css = { "prettier" },
@@ -199,6 +198,24 @@ require('lazy').setup({
                 yaml = { "prettier" },
                 markdown = { "prettier" },
                 python = { "isort", "black" },
+                ["_"] = { "trim_whitespace", "trim_newlines", "indent_buffer" },
+            },
+            formatters = {
+                -- Custom formatter to auto indent buffer.
+                -- https://github.com/stevearc/conform.nvim/issues/255
+                indent_buffer = {
+                    format = function(_, ctx, _, callback)
+                        -- save cursor position in ` mark -> indent -> restore cursor position
+                        if ctx.range == nil then
+                            -- no range, use whole buffer
+                            vim.cmd.normal({ 'm`gg=G``', bang = true })
+                        else
+                            -- use range
+                            vim.cmd.normal({ 'm`=``', bang = true })
+                        end
+                        callback()
+                    end,
+                },
             },
         },
     }
@@ -366,4 +383,3 @@ function occur()
     vim.cmd("vimgrep /" .. regexp .. "/j %")
     vim.cmd("copen")
 end
-
