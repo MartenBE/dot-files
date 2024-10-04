@@ -73,11 +73,6 @@ sudo dnf --assumeyes install \
     zint-qt \
     zoxide \
 
-sudo dnf group --assumeyes install \
-    Multimedia
-
-sudo dnf swap --assumeyes -- ffmpeg-free ffmpeg --allowerasing
-
 # Node packages
 
 sudo npm install --global prettier
