@@ -63,7 +63,6 @@ sudo dnf --assumeyes install \
     tmux \
     uv \
     vlc \
-    VirtualBox \
     wine \
     wireshark \
     yamllint \
