@@ -89,6 +89,7 @@ vim.opt.wildmode = "longest:full,full" -- Find longest common subsequence for vi
 vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
 -- vim.opt.relativenumber = true -- Enable relative linenumbers
 -- vim.opt.statuscolumn = "%s %l %r " -- Display signs, linenumbers and relative linenumbers in the gutter
+vim.opt.autoread = true -- Automatically reload files when changed outside of vim
 
 local indent_char = "│"
 
@@ -331,6 +332,21 @@ vim.api.nvim_create_autocmd(
         group = OverrideFileplugin,
     }
 )
+
+-- Triger `autoread` when files changes on disk
+-- https://unix.stackexchange.com/questions/149209/refresh-changed-content-of-file-opened-in-vim/383044#383044
+-- https://vi.stackexchange.com/questions/13692/prevent-focusgained-autocmd-running-in-command-line-editing-mode
+vim.api.nvim_create_autocmd({'FocusGained', 'BufEnter', 'CursorHold', 'CursorHoldI'}, {
+  pattern = '*',
+  command = "if mode() !~ '\v(c|r.?|!|t)' && getcmdwintype() == '' | checktime | endif",
+})
+
+-- Notification after file change
+-- https://vi.stackexchange.com/questions/13091/autocmd-event-for-autoread
+vim.api.nvim_create_autocmd({'FileChangedShellPost'}, {
+  pattern = '*',
+  command = "echohl WarningMsg | echo 'File changed on disk at ' .. strftime('%Y-%m-%d %H:%M:%S') .. '. Buffer reloaded.' | echohl None",
+})
 
 --------------------------------------------------------------------------------
 -- Custom functions ------------------------------------------------------------
