@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
 echo "=== DNF =================================================================="
-dnf_excludes="--exclude=kernel* --exclude=zfs*"
-echo "Excludes: ${dnf_excludes}"
-sudo dnf upgrade --refresh ${dnf_excludes} --assumeyes
+dnf_excludes=(--exclude=kernel* --exclude=zfs*)
+echo "Excludes: ${dnf_excludes[*]}"
+sudo dnf upgrade --refresh "${dnf_excludes[@]}" --assumeyes
 echo
 
 echo "=== Flatpak =============================================================="
@@ -29,7 +29,19 @@ echo
 echo "=== Node.js =============================================================="
 if command -v npm &> /dev/null
 then
-    sudo npm upgrade --global
+    outdated_packages=$(npm outdated --global --parseable --depth=0 | cut -d: -f4)
+
+    if [ -z "$outdated_packages" ]
+    then
+        echo "Nothing to upgrade"
+    else
+        for package in $outdated_packages
+        do
+            sudo npm install --global "$package"
+            echo
+            echo "$package has been updated."
+        done
+    fi
     echo
 else
     echo "Npm is not installed"
@@ -57,4 +69,3 @@ fi
 echo
 
 echo "Done ..."
-

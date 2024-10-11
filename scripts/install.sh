@@ -59,10 +59,16 @@ sudo dnf --assumeyes install \
     stow \
     tcpdump \
     tealdeer \
-    thunderbird \
     tmux \
     uv \
+<<<<<<< HEAD
     vlc \
+||||||| parent of b2d516f (Adjusted update scripts and moved VLC to flatpak for codecs)
+    vlc \
+    VirtualBox \
+=======
+    VirtualBox \
+>>>>>>> b2d516f (Adjusted update scripts and moved VLC to flatpak for codecs)
     wine \
     wireshark \
     yamllint \
@@ -97,6 +103,7 @@ flatpak install flathub \
     com.spotify.Client \
     im.riot.Riot \
     io.missioncenter.MissionCenter \
+    flathub org.videolan.VLC \
     rest.insomnia.Insomnia \
 
 # VS Code
