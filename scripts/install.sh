@@ -7,7 +7,6 @@ set -e
 sudo dnf --assumeyes install \
     https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
     https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-sudo dnf --assumeyes config-manager --enable fedora-cisco-openh264
 
 # DNF packages
 
@@ -61,14 +60,7 @@ sudo dnf --assumeyes install \
     tealdeer \
     tmux \
     uv \
-<<<<<<< HEAD
-    vlc \
-||||||| parent of b2d516f (Adjusted update scripts and moved VLC to flatpak for codecs)
-    vlc \
     VirtualBox \
-=======
-    VirtualBox \
->>>>>>> b2d516f (Adjusted update scripts and moved VLC to flatpak for codecs)
     wine \
     wireshark \
     yamllint \
@@ -101,9 +93,10 @@ flatpak install flathub \
     com.discordapp.Discord \
     com.github.iwalton3.jellyfin-media-player \
     com.spotify.Client \
+    org.videolan.VLC \
     im.riot.Riot \
     io.missioncenter.MissionCenter \
-    flathub org.videolan.VLC \
+    org.videolan.VLC \
     rest.insomnia.Insomnia \
 
 # VS Code
@@ -119,9 +112,8 @@ fi
 
 if [ ! -f "/etc/yum.repos.d/vivaldi-fedora.repo" ]
 then
-    sudo dnf --assumeyes config-manager --add-repo https://repo.vivaldi.com/archive/vivaldi-fedora.repo
+    sudo dnf --assumeyes config-manager addrepo --from-repofile=https://repo.vivaldi.com/archive/vivaldi-fedora.repo
     sudo dnf --assumeyes install vivaldi-stable
-    sudo rm /etc/yum.repos.d/vivaldi.repo
 fi
 
 # Docker
@@ -139,7 +131,7 @@ then
         docker-selinux \
         docker-engine-selinux \
         docker-engine
-    sudo dnf --assumeyes config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+    sudo dnf --assumeyes config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo
     sudo dnf --assumeyes install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
     sudo systemctl enable --now docker
 fi
@@ -151,7 +143,7 @@ sudo dnf --assumeyes install starship
 
 # HashiCorp (vagrant, terraform, ...)
 
-sudo sudo dnf --assumeyes config-manager --add-repo https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
+sudo sudo dnf --assumeyes config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
 
 echo "All done ..."
 
