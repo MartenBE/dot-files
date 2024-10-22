@@ -1,5 +1,13 @@
 #!/usr/bin/env bash
 
+set -e
+
+echo "=== Dot files repo ======================================================="
+cd "${HOME}/.dotfiles" || exit 1
+git pull
+stow --dir "${HOME}/.dotfiles" --target "${HOME}" --verbose .
+echo
+
 echo "=== DNF =================================================================="
 dnf_excludes=(--exclude=kernel* --exclude=zfs*)
 echo "Excludes: ${dnf_excludes[*]}"

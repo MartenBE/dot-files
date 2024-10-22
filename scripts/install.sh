@@ -5,8 +5,8 @@ set -e
 # RPM Fusion
 
 sudo dnf --assumeyes install \
-    https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
-    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+    "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" \
+    "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
 
 # DNF packages
 
@@ -37,7 +37,6 @@ sudo dnf --assumeyes install \
     jq \
     kamoso \
     keepassxc \
-    libreoffice \
     lm_sensors \
     mangohud \
     meld \
@@ -51,7 +50,6 @@ sudo dnf --assumeyes install \
     python3-neovim \
     python3-pip \
     ripgrep \
-    rsibreak \
     shellcheck \
     speedtest-cli \
     steam \
@@ -79,6 +77,8 @@ sudo npm install --global markdownlint-cli2
 # Pip packages
 
 uv tool install ski-lint
+uv tool install subliminal
+uv tool install ffsubsync
 
 # Hack font
 
@@ -144,6 +144,14 @@ sudo dnf --assumeyes install starship
 # HashiCorp (vagrant, terraform, ...)
 
 sudo sudo dnf --assumeyes config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
+
+# OnlyOffice
+
+if [ ! -f "/etc/yum.repos.d/onlyoffice.repo" ]
+then
+    sudo dnf --assumeyes install https://download.onlyoffice.com/install/desktop/editors/linux/onlyoffice-desktopeditors.x86_64.rpm
+    sudo dnf --assumeyes install onlyoffice-desktopeditors
+fi
 
 echo "All done ..."
 
