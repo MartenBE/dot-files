@@ -117,17 +117,27 @@ alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias hexyl='hexyl --no-squeezing --character-table ascii'
 alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
 
+mkcd() {
+    mkdir -p "$1" && cd "$1"
+}
+
+up() {
+    local count=${1:-1}
+    local path=""
+    for ((i=0; i<count; i++)); do
+        path="../$path"
+    done
+    cd "$path"
+}
+alias ..='up'
+
 chmodf() {
     find $2 -type f -exec chmod $1 {} \;
 }
 
-export -f chmodf
-
 chmodd() {
     find $2 -type d -exec chmod $1 {} \;
 }
-
-export -f chmodd
 
 backup() {
     # Don't forget the trailing slash (/) for rsync!
@@ -147,5 +157,3 @@ backup() {
 
     rsync ${rsync_parameters} $1 $2
 }
-
-export -f backup
