@@ -110,7 +110,7 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup({
+require("lazy").setup({
     {
         "numToStr/Comment.nvim",
         opts = {
@@ -209,16 +209,20 @@ require('lazy').setup({
                         -- save cursor position in ` mark -> indent -> restore cursor position
                         if ctx.range == nil then
                             -- no range, use whole buffer
-                            vim.cmd.normal({ 'm`gg=G``', bang = true })
+                            vim.cmd.normal({ "m`gg=G``", bang = true })
                         else
                             -- use range
-                            vim.cmd.normal({ 'm`=``', bang = true })
+                            vim.cmd.normal({ "m`=``", bang = true })
                         end
                         callback()
                     end,
                 },
             },
         },
+    },
+    {
+        "ibhagwan/fzf-lua",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
     }
 }, {})
 
@@ -282,28 +286,31 @@ require("nvim-treesitter.configs").setup {
     }
 }
 
--- local c = require('vscode.colors').get_colors()
-require('vscode').setup({
+-- local c = require("vscode.colors").get_colors()
+require("vscode").setup({
     italic_comments = true,
     underline_links = true,
 })
-require('vscode').load() -- why?
+require("vscode").load() -- why?
 
-require('lualine').setup()
+require("lualine").setup()
 
 -- Must come **after** the vscode colorscheme!
 -- https://github.com/lukas-reineke/indent-blankline.nvim/issues/725
 -- https://github.com/Mofiqul/vscode.nvim/issues/152
-require("ibl").setup(
-    {    indent = {
-
+require("ibl").setup({
+    indent = {
         char = indent_char,
         highlight = { "IndentBlanklineChar" }
     },
-        scope = {
-            highlight = { "IndentBlanklineContextChar" }
-        }
-    })
+    scope = {
+        highlight = { "IndentBlanklineContextChar" }
+    }
+})
+
+require("fzf-lua").setup({
+    "fzf-vim"
+})
 
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
@@ -336,16 +343,16 @@ vim.api.nvim_create_autocmd(
 -- Triger `autoread` when files changes on disk
 -- https://unix.stackexchange.com/questions/149209/refresh-changed-content-of-file-opened-in-vim/383044#383044
 -- https://vi.stackexchange.com/questions/13692/prevent-focusgained-autocmd-running-in-command-line-editing-mode
-vim.api.nvim_create_autocmd({'FocusGained', 'BufEnter', 'CursorHold', 'CursorHoldI'}, {
-  pattern = '*',
-  command = "if mode() !~ '\v(c|r.?|!|t)' && getcmdwintype() == '' | checktime | endif",
+vim.api.nvim_create_autocmd({"FocusGained", "BufEnter", "CursorHold", "CursorHoldI"}, {
+    pattern = "*",
+    command = "if mode() !~ '\v(c|r.?|!|t)' && getcmdwintype() == '' | checktime | endif",
 })
 
 -- Notification after file change
 -- https://vi.stackexchange.com/questions/13091/autocmd-event-for-autoread
-vim.api.nvim_create_autocmd({'FileChangedShellPost'}, {
-  pattern = '*',
-  command = "echohl WarningMsg | echo 'File changed on disk at ' .. strftime('%Y-%m-%d %H:%M:%S') .. '. Buffer reloaded.' | echohl None",
+vim.api.nvim_create_autocmd({"FileChangedShellPost"}, {
+    pattern = "*",
+    command = "echohl WarningMsg | echo 'File changed on disk at ' .. strftime('%Y-%m-%d %H:%M:%S') .. '. Buffer reloaded.' | echohl None",
 })
 
 --------------------------------------------------------------------------------
@@ -396,6 +403,19 @@ end
 function occur()
     local regexp = vim.fn.input("List lines matching regexp: ")
 
-    vim.cmd("vimgrep /" .. regexp .. "/j %")
+    -- Clear the quickfix list before populating it
+    vim.fn.setqflist({}, "r")
+
+    -- Search the buffer and populate the quickfix list manually
+    local line_num = 1
+    local bufnr = vim.api.nvim_get_current_buf()
+    for _, line in ipairs(vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)) do
+        if line:match(regexp) then
+            vim.fn.setqflist({{ bufnr = bufnr, lnum = line_num, text = line }}, "a")
+        end
+        line_num = line_num + 1
+    end
+
+    -- Open the quickfix list
     vim.cmd("copen")
 end

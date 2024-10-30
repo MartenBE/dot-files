@@ -91,6 +91,10 @@ export EZA_COLORS
 # - https://github.com/eza-community/eza/pull/575
 #
 
+# TheFuck ######################################################################
+
+eval "$(thefuck --alias ff)"
+
 # Python #######################################################################
 
 export PYTHONSTARTUP=$HOME/.config/python/startup.py

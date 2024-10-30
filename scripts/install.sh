@@ -32,12 +32,14 @@ sudo dnf --assumeyes install \
     gromit-mpx \
     hexyl \
     htop \
+    httpie \
     java-latest-openjdk \
     java-latest-openjdk-devel \
     jq \
     kamoso \
     keepassxc \
     lm_sensors \
+    lnav \
     mangohud \
     meld \
     ncdu \
@@ -56,6 +58,7 @@ sudo dnf --assumeyes install \
     stow \
     tcpdump \
     tealdeer \
+    thefuck \
     tmux \
     uv \
     VirtualBox \
