@@ -34,4 +34,3 @@ export LC_TIME=nl_BE.UTF-8         # LC_TIME Defines formatting of dates and tim
 export LC_PAPER=nl_BE.UTF-8        # LC_PAPER Defines default paper size.
 # LC_ALL 	Overrides all other settings. Don't set, bad practice!
 # KDE: Delete ~/.config/plasma-locale-settings.sh
-

@@ -23,8 +23,7 @@ eval "$(zoxide init bash)"
 
 # FZF ##########################################################################
 
-# TODO: replace by `eval "$(fzf --bash)"` once the version of fzf is above 0.48
-source /usr/share/fzf/shell/key-bindings.bash
+eval "$(fzf --bash)"
 
 export FZF_DEFAULT_OPTS="--no-height --reverse"
 
@@ -101,6 +100,11 @@ export PYTHONSTARTUP=$HOME/.config/python/startup.py
 
 # User specific aliases and functions ##########################################
 
+# Don't use source unless necessary. When you use source, the script is executed
+# in the current shell environment instead of in a new subshell. This means any 
+# commands in script.sh will directly affect the current shell, including 
+# options like set -e. This could terminate the terminal if an error occurs.
+
 alias cat='bat'
 alias ls='ls --color=auto'
 alias eza='eza --all --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status'
@@ -113,8 +117,7 @@ alias dd='dd status=progress'
 alias df='df --print-type --human-readable --exclude-type tmpfs --exclude-type devtmpfs --local'
 alias showdisks='ls -l /dev/disk/by-id'
 alias pubip='curl icanhazip.com'
-alias update='source ~/.dotfiles/scripts/update.sh'
-alias updatedockercompose='source ~/.dotfiles/scripts/update-docker-compose.sh'
+alias update='~/.dotfiles/scripts/update.sh'
 alias yt-dlp='yt-dlp --write-subs'
 alias temps='watch -n 1 sensors'
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
