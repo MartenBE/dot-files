@@ -38,6 +38,7 @@ sudo dnf --assumeyes install \
     jq \
     kamoso \
     keepassxc \
+    kitty \
     lm_sensors \
     lnav \
     mangohud \
