@@ -293,7 +293,16 @@ require("vscode").setup({
 })
 require("vscode").load() -- why?
 
-require("lualine").setup()
+require('lualine').setup {
+  sections = {
+    lualine_a = {
+      {
+        'buffers',
+      }
+    }
+  }
+}
+
 
 -- Must come **after** the vscode colorscheme!
 -- https://github.com/lukas-reineke/indent-blankline.nvim/issues/725

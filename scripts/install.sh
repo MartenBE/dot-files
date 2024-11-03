@@ -38,7 +38,6 @@ sudo dnf --assumeyes install \
     jq \
     kamoso \
     keepassxc \
-    kitty \
     lm_sensors \
     lnav \
     mangohud \
@@ -156,6 +155,11 @@ then
     sudo dnf --assumeyes install https://download.onlyoffice.com/install/desktop/editors/linux/onlyoffice-desktopeditors.x86_64.rpm
     sudo dnf --assumeyes install onlyoffice-desktopeditors
 fi
+
+# WezTerm
+
+sudo dnf copr --assumeyes enable wezfurlong/wezterm-nightly
+sudo dnf --assumeyes install wezterm
 
 echo "All done ..."
 
