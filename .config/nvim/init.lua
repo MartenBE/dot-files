@@ -1,5 +1,8 @@
 
 -- Make sure to set $XDG_CONFIG_HOME to ~/.config
+--
+-- https://neovim.io/doc/user/lua-guide.html#lua-guide
+--
 -- Good defaults: 
 --     - https://github.com/nvim-lua/kickstart.nvim
 --     - https://github.com/NvChad/NvChad
