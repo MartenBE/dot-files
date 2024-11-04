@@ -12,9 +12,13 @@ require("lazy").setup({
     require("plugins/nvim-autopairs"),
     require("plugins/nvim-cmp"),
     require("plugins/nvim-lspconfig"),
+    require("plugins/nvim-lint"),
     require("plugins/nvim-scrollview"),
+    require("plugins/nvim-surround"),
     require("plugins/nvim-treesitter"),
     require("plugins/nvim-ts-autotag"),
+    require("plugins/todo-comments"),
     require("plugins/virt-column"),
     require("plugins/vscode"),
+    require("plugins/which-key"),
 }, {})

@@ -1,7 +1,7 @@
 return {
     "akinsho/bufferline.nvim",
     version = "*",
-    dependencies = "nvim-tree/nvim-web-devicons",       
+    dependencies = "nvim-tree/nvim-web-devicons",
     opts = { -- Based on https://github.com/Mofiqul/vscode.nvim?tab=readme-ov-file#-usage
         options = {
             always_show_bufferline = false,
