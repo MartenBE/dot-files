@@ -1,5 +1,4 @@
 require("lazy").setup({
-    require("plugins/vscode"), -- This must be first
     require("plugins/bufferline"),
     require("plugins/comment"),
     require("plugins/conform"),
@@ -17,10 +16,5 @@ require("lazy").setup({
     require("plugins/nvim-treesitter"),
     require("plugins/nvim-ts-autotag"),
     require("plugins/virt-column"),
+    require("plugins/vscode"),
 }, {})
-
-require("vscode").setup({
-    italic_comments = true,
-    underline_links = true,
-})
-require("vscode").load() -- why?

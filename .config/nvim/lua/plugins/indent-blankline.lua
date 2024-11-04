@@ -4,16 +4,15 @@
 
 return {
     "lukas-reineke/indent-blankline.nvim",
+    dependencies = "Mofiqul/vscode.nvim",
     main = "ibl",
-    config = function()
-        require("ibl").setup({
-            indent = {
-                char = "│",
-                highlight = { "IndentBlanklineChar" }
-            },
-            scope = {
-                highlight = { "IndentBlanklineContextChar" }
-            },
-        })
-    end,
+    opts = {
+        indent = {
+            char = "│",
+            highlight = { "IndentBlanklineChar" }
+        },
+        scope = {
+            highlight = { "IndentBlanklineContextChar" }
+        },
+    },
 }

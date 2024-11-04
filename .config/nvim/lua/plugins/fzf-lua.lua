@@ -1,9 +1,5 @@
 return {
     "ibhagwan/fzf-lua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    config = function()
-        require("fzf-lua").setup({
-            "fzf-vim"
-        })
-    end,
+    opts = { "fzf-vim" },
 }
