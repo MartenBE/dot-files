@@ -6,7 +6,6 @@ return {
             yaml = { "yamllint" },
             markdown = { "markdownlint-cli2" },
             sh = { "shellcheck" },
-            ["_"] = { "trim_whitespace", "trim_newlines" },
         }
 
         local lint_augroup = vim.api.nvim_create_augroup('lint', { clear = true })
@@ -17,7 +16,7 @@ return {
                 callback = function()
                     lint.try_lint()
                 end,
-            },
+            }
         )
     end,
 }
