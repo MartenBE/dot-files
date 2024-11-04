@@ -4,11 +4,11 @@ return {
         ignore = "^$",
         opleader = {
             line = "<leader>c",
-            block = "<leader>b",
+            -- block = "<leader>b",
         },
-        toggler = {
-            line = "<Leader>cc",
-            block = "<Leader>bc",
-        },
+        -- toggler = {
+        --     line = "<Leader>cc",
+        --     block = "<Leader>bc",
+        -- },
     },
 }
