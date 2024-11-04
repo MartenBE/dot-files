@@ -58,3 +58,15 @@ function occur()
     -- Open the quickfix list
     vim.cmd("copen")
 end
+
+function ToggleVscodeTheme()
+    if vim.opt.background:get() == "dark" then
+        require("vscode").load("light")
+        vim.opt.background = "light"
+        vim.notify("Switched to light theme", vim.log.levels.INFO)
+    else
+        require("vscode").load("dark")
+        vim.opt.background = "dark"
+        vim.notify("Switched to light theme", vim.log.levels.INFO)
+    end
+end

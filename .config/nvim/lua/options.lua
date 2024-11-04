@@ -1,3 +1,4 @@
+vim.opt.background = "dark" -- Set dark theme
 vim.opt.mouse = nil -- Disable mouse
 vim.opt.number = true -- Enable line numbers
 vim.opt.cursorline = true -- Highlight cursorline

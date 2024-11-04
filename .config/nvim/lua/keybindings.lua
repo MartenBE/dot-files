@@ -34,3 +34,5 @@ vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original 
 vim.api.nvim_set_keymap("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", {}) -- Toggle Nvim Tree plugin
 vim.api.nvim_set_keymap("n", "<leader>o", "<cmd>lua occur()<cr>", {})
 vim.api.nvim_set_keymap("n", "<leader>sv", "<cmd>ScrollViewToggle<cr>", {}) -- Toggle Nvim ScrollView plugin
+vim.api.nvim_set_keymap('n', '<leader>tt', "<cmd>lua ToggleVscodeTheme()<CR>", { noremap = true, silent = true })
+

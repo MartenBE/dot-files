@@ -3,7 +3,7 @@
 --
 -- https://neovim.io/doc/user/lua-guide.html#lua-guide
 --
--- Good defaults: 
+-- Good defaults:
 --     - https://github.com/nvim-lua/kickstart.nvim
 --     - https://github.com/NvChad/NvChad
 --     - https://github.com/LazyVim/LazyVim
@@ -12,9 +12,6 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 require("options")
-require("keybindings")
-require("functions")
-require("autocommands")
 
 -- Download if necessary and execute lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -33,3 +30,6 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("plugins")
+require("keybindings")
+require("functions")
+require("autocommands")
