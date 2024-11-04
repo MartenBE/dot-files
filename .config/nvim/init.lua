@@ -29,7 +29,7 @@ end
 -- Add lazy to the `runtimepath`, this allows us to `require` it.
 vim.opt.rtp:prepend(lazypath)
 
-require("plugins")
+require("lazy-plugins")
 require("keybindings")
 require("functions")
 require("autocommands")

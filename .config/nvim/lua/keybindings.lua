@@ -8,14 +8,13 @@
 -- silent: prevents displaying the sequence of keys executed
 
 -- TIP: Disable arrow keys in normal mode
--- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!"<CR>')
--- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!"<CR>')
--- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!"<CR>')
--- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!"<CR>')
+-- vim.keymap.set("n", "<left>", "<cmd>echo "Use h to move!"<CR>")
+-- vim.keymap.set("n", "<right>", "<cmd>echo "Use l to move!"<CR>")
+-- vim.keymap.set("n", "<up>", "<cmd>echo "Use k to move!"<CR>")
+-- vim.keymap.set("n", "<down>", "<cmd>echo "Use j to move!"<CR>")
 
-vim.api.nvim_set_keymap("n", "<leader>ev", "<cmd>edit $MYVIMRC<cr>", {}) -- Quickly edit the vim config file
-vim.api.nvim_set_keymap("n", "<leader>rv", "<cmd>source $MYVIMRC<cr>", {}) -- Quickly reload the vim config file
-vim.api.nvim_set_keymap("n", "<Leader>s", "<cmd>split<cr>", {}) -- Split horizontally
+vim.api.nvim_set_keymap("n", "<leader>ev", "<cmd>edit $MYVIMRC<cr><cmd>cd %:p:h<cr><cmd>Ex<cr>", {}) -- Quickly edit the vim config file
+vim.api.nvim_set_keymap("n", "<Leader>h", "<cmd>split<cr>", {}) -- Split horizontally
 vim.api.nvim_set_keymap("n", "<Leader>v", "<cmd>vsplit<cr>", {}) -- Split vertically
 vim.api.nvim_set_keymap("n", "<Leader><Tab>", "<cmd>bn<cr>", {}) -- Switch to next buffer
 vim.api.nvim_set_keymap("n", "<Leader>ws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
@@ -31,8 +30,7 @@ vim.api.nvim_set_keymap("v", "<Tab>", ">gv", {}) -- Indent
 vim.api.nvim_set_keymap("v", "<S-Tab>", "<gv", {}) -- Unindent
 vim.api.nvim_set_keymap("n", "<Leader>q", "q", {noremap = true}) -- Remap recording
 vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original recording map
-vim.api.nvim_set_keymap("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", {}) -- Toggle Nvim Tree plugin
 vim.api.nvim_set_keymap("n", "<leader>o", "<cmd>lua occur()<cr>", {})
-vim.api.nvim_set_keymap("n", "<leader>sv", "<cmd>ScrollViewToggle<cr>", {}) -- Toggle Nvim ScrollView plugin
-vim.api.nvim_set_keymap('n', '<leader>tt', "<cmd>lua ToggleVscodeTheme()<CR>", { noremap = true, silent = true })
-
+vim.api.nvim_set_keymap("n", "<leader>tt", "<cmd>lua ToggleVscodeTheme()<CR>", { noremap = true, silent = true }) -- Toggle light/dark theme
+vim.api.nvim_set_keymap("n", "\\", "<cmd>Neotree toggle<cr>", { noremap = true, silent = true }) -- Toggle Neotree plugin
+vim.api.nvim_set_keymap("i", "<leader>g", "copilot#Accept()", {expr=true, silent=true}) -- Accept copilot suggestion
