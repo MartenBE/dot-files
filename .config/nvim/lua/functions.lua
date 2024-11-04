@@ -67,6 +67,6 @@ function ToggleVscodeTheme()
     else
         require("vscode").load("dark")
         vim.opt.background = "dark"
-        vim.notify("Switched to light theme", vim.log.levels.INFO)
+        vim.notify("Switched to dark theme", vim.log.levels.INFO)
     end
 end
