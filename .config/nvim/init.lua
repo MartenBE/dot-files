@@ -1,5 +1,6 @@
 
 -- Make sure to set $XDG_CONFIG_HOME to ~/.config
+-- Good defaults: https://github.com/nvim-lua/kickstart.nvim
 
 --------------------------------------------------------------------------------
 -- Flatpak ---------------------------------------------------------------------
@@ -12,6 +13,12 @@
 --------------------------------------------------------------------------------
 -- Keymaps ---------------------------------------------------------------------
 --------------------------------------------------------------------------------
+
+-- TIP: Disable arrow keys in normal mode
+-- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!"<CR>')
+-- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!"<CR>')
+-- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!"<CR>')
+-- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!"<CR>')
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -82,7 +89,9 @@ vim.opt.ignorecase = true -- Ignore case by default
 vim.opt.smartcase = true -- Make search case sensitive only if it contains uppercase letters
 vim.opt.splitbelow = true -- Open new split panes to bottom
 vim.opt.splitright = true -- Open new split panes to right
-vim.opt.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim
+vim.schedule(function()
+    vim.opt.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim
+end) --  Schedule the setting after `UiEnter` because it can increase startup-time.
 vim.opt.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 vim.opt.wildignorecase = true -- Ignore case when autocompleting vim commands
 vim.opt.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
@@ -90,6 +99,7 @@ vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better compl
 -- vim.opt.relativenumber = true -- Enable relative linenumbers
 -- vim.opt.statuscolumn = "%s %l %r " -- Display signs, linenumbers and relative linenumbers in the gutter
 vim.opt.autoread = true -- Automatically reload files when changed outside of vim
+vim.opt.inccommand = 'split' -- Show live preview of substitution
 
 local indent_char = "│"
 
@@ -223,7 +233,65 @@ require("lazy").setup({
     {
         "ibhagwan/fzf-lua",
         dependencies = { "nvim-tree/nvim-web-devicons" },
-    }
+    },
+    { -- Useful plugin to show you pending keybinds.
+        'folke/which-key.nvim',
+        event = 'VimEnter', -- Sets the loading event to 'VimEnter'
+        opts = {
+            icons = {
+                -- set icon mappings to true if you have a Nerd Font
+                mappings = vim.g.have_nerd_font,
+                -- If you are using a Nerd Font: set icons.keys to an empty table which will use the
+                -- default whick-key.nvim defined Nerd Font icons, otherwise define a string table
+                keys = vim.g.have_nerd_font and {} or {
+                    Up = '<Up> ',
+                    Down = '<Down> ',
+                    Left = '<Left> ',
+                    Right = '<Right> ',
+                    C = '<C-…> ',
+                    M = '<M-…> ',
+                    D = '<D-…> ',
+                    S = '<S-…> ',
+                    CR = '<CR> ',
+                    Esc = '<Esc> ',
+                    ScrollWheelDown = '<ScrollWheelDown> ',
+                    ScrollWheelUp = '<ScrollWheelUp> ',
+                    NL = '<NL> ',
+                    BS = '<BS> ',
+                    Space = '<Space> ',
+                    Tab = '<Tab> ',
+                    F1 = '<F1>',
+                    F2 = '<F2>',
+                    F3 = '<F3>',
+                    F4 = '<F4>',
+                    F5 = '<F5>',
+                    F6 = '<F6>',
+                    F7 = '<F7>',
+                    F8 = '<F8>',
+                    F9 = '<F9>',
+                    F10 = '<F10>',
+                    F11 = '<F11>',
+                    F12 = '<F12>',
+                },
+            },
+
+            -- Document existing key chains
+            spec = {
+                { '<leader>c', group = '[C]ode', mode = { 'n', 'x' } },
+                { '<leader>d', group = '[D]ocument' },
+                { '<leader>r', group = '[R]ename' },
+                { '<leader>s', group = '[S]earch' },
+                { '<leader>w', group = '[W]orkspace' },
+                { '<leader>t', group = '[T]oggle' },
+                { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+            },
+        },
+    },
+    {
+        'akinsho/bufferline.nvim',
+        version = "*",
+        dependencies = 'nvim-tree/nvim-web-devicons',
+    },
 }, {})
 
 local cmp = require("cmp")
@@ -244,24 +312,6 @@ cmp.setup({
             behavior = cmp.ConfirmBehavior.Replace,
             select = true,
         },
-        -- ["<Tab>"] = cmp.mapping(function(fallback)
-        --     if cmp.visible() then
-        --         cmp.select_next_item()
-        --     elseif luasnip.expand_or_locally_jumpable() then
-        --         luasnip.expand_or_jump()
-        --     else
-        --         fallback()
-        --     end
-        -- end, { "i", "s" }),
-        -- ["<S-Tab>"] = cmp.mapping(function(fallback)
-        --     if cmp.visible() then
-        --         cmp.select_prev_item()
-        --     elseif luasnip.locally_jumpable(-1) then
-        --         luasnip.jump(-1)
-        --     else
-        --         fallback()
-        --     end
-        -- end, { "i", "s" }),
     },
     sources = cmp.config.sources({
         { name = "nvim_lsp" },
@@ -286,25 +336,62 @@ require("nvim-treesitter.configs").setup {
     }
 }
 
--- local c = require("vscode.colors").get_colors()
+-- Must come **before** the colorscheme!
+require("bufferline").setup({
+    options = {
+        diagnostics = "nvim_lsp",
+    }
+})
+
 require("vscode").setup({
     italic_comments = true,
     underline_links = true,
 })
 require("vscode").load() -- why?
 
-require('lualine').setup {
-  sections = {
-    lualine_a = {
-      {
-        'buffers',
-      }
-    }
-  }
-}
+require("lualine").setup({
+    options= {
+        theme = "vscode",
+    },
+    sections = {
+        lualine_a = {
+            {"mode"}
+        },
+        lualine_b = {
+            {"branch"},
+            {"diff"},
+            {"diagnostics"},
+        },
+        lualine_c = {
+            {
+                "filename",
+                newfile_status = true,
+                symbols = {
+                    modified = '●',
+                    readonly = '🔒',
+                    unnamed = '[No Name]',
+                    newfile = '[New]',
+                },
+            },
+        },
+        lualine_x = {
+            {
+                "encoding",
+                show_bomb = true,
+            },
+            {"fileformat"},
+            {"filetype"},
+        },
+        lualine_y = {
+            {"progress"},
+        },
+        lualine_z = {
+            {"location"},
+        },
+    },
+})
 
-
--- Must come **after** the vscode colorscheme!
+-- Must come **after** the colorscheme!
 -- https://github.com/lukas-reineke/indent-blankline.nvim/issues/725
 -- https://github.com/Mofiqul/vscode.nvim/issues/152
 require("ibl").setup({
@@ -321,11 +408,19 @@ require("fzf-lua").setup({
     "fzf-vim"
 })
 
+vim.g.copilot_no_tab_map = true
+vim.api.nvim_set_keymap("i", "<leader>g", "copilot#Accept()", {expr=true, silent=true})
+
+
+
 --------------------------------------------------------------------------------
 -- Auto commands ---------------------------------------------------------------
 --------------------------------------------------------------------------------
 
--- Autocmd adds to the list of autocommands regardless of whether they are already present.  When your .vimrc file is sourced twice, the autocommands will appear twice.  To avoid this, define your autocommands in a group, so that you can easily clear them.
+-- Autocmd adds to the list of autocommands regardless of whether they are
+-- already present. When your .vimrc file is sourced twice, the autocommands will
+-- appear twice. To avoid this, define your autocommands in a group, so that you
+-- can easily clear them.
 
 local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true })
 vim.api.nvim_create_autocmd(
@@ -333,19 +428,6 @@ vim.api.nvim_create_autocmd(
     {
         command = ":%s/\\s\\+$//e", -- TODO: use <cmd> and <cr>
         group = DeleteTrailingWhitespace,
-    }
-)
-
-local OverrideFileplugin = vim.api.nvim_create_augroup("OverrideFileplugin", { clear = true })
-vim.api.nvim_create_autocmd(
-    "FileType",
-    {
-        pattern = "yaml",
-        callback = function()
-            vim.opt_local.softtabstop = amount_spaces_indentation
-            vim.opt_local.shiftwidth = amount_spaces_indentation
-        end,
-        group = OverrideFileplugin,
     }
 )
 
@@ -363,6 +445,16 @@ vim.api.nvim_create_autocmd({"FileChangedShellPost"}, {
     pattern = "*",
     command = "echohl WarningMsg | echo 'File changed on disk at ' .. strftime('%Y-%m-%d %H:%M:%S') .. '. Buffer reloaded.' | echohl None",
 })
+
+-- Highlight when yanking (copying) text
+vim.api.nvim_create_autocmd('TextYankPost', {
+    desc = 'Highlight when yanking (copying) text',
+    group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+    callback = function()
+        vim.highlight.on_yank()
+    end,
+})
+
 
 --------------------------------------------------------------------------------
 -- Custom functions ------------------------------------------------------------

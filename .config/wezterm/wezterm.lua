@@ -1,17 +1,25 @@
--- Pull in the wezterm API
-local wezterm = require 'wezterm'
-
--- This will hold the configuration.
+local wezterm = require "wezterm"
 local config = wezterm.config_builder()
 
-config.color_scheme = 'Vs Code Dark+ (Gogh)'
+config.color_scheme = "Vs Code Dark+ (Gogh)"
+
 config.font_size = 12.0
 
-local act = wezterm.action
+config.font = wezterm.font("JetBrains Mono")
+
+-- config.font = wezterm.font("Cascadia Code", { weight = "DemiLight" })
+-- config.line_height = 1.2
+
+config.leader = { key="a", mods="CTRL" }
 config.keys = {
-    { key = 'UpArrow', mods = 'CTRL', action = act.ScrollToPrompt(-1) },
-    { key = 'DownArrow', mods = 'CTRL', action = act.ScrollToPrompt(1) },
+    { key = "v", mods = "LEADER", action = wezterm.action.SplitVertical },
+    { key = "h", mods = "LEADER", action = wezterm.action.SplitHorizontal },
+    { key = "LeftArrow", mods ="LEADER", action = wezterm.action.ActivatePaneDirection "Left" },
+    { key = "RightArrow", mods ="LEADER", action = wezterm.action.ActivatePaneDirection "Right" },
+    { key = "UpArrow", mods ="LEADER", action = wezterm.action.ActivatePaneDirection "Up" },
+    { key = "DownArrow", mods ="LEADER", action = wezterm.action.ActivatePaneDirection "Down" },
+    { key = "UpArrow", mods = "CTRL", action = wezterm.action.ScrollToPrompt(-1) },
+    { key = "DownArrow", mods = "CTRL", action = wezterm.action.ScrollToPrompt(1) },
 }
 
--- and finally, return the configuration to wezterm
 return config

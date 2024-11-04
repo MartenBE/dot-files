@@ -13,6 +13,7 @@ sudo dnf --assumeyes install \
 sudo dnf --assumeyes install \
     bat \
     black \
+    cascadia-code-fonts \
     clang \
     clang-tools-extra \
     cmatrix \
@@ -35,6 +36,7 @@ sudo dnf --assumeyes install \
     httpie \
     java-latest-openjdk \
     java-latest-openjdk-devel \
+    jetbrains-mono-fonts \
     jq \
     kamoso \
     keepassxc \
