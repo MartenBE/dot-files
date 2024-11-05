@@ -13,9 +13,14 @@
 -- vim.keymap.set("n", "<up>", "<cmd>echo "Use k to move!"<CR>")
 -- vim.keymap.set("n", "<down>", "<cmd>echo "Use j to move!"<CR>")
 
+-- Don't set insert mode keybindings with leader as this will introduce delays when typing, especially if the leader key is space.
+-- If this happens, check the offending keymap with `:verbose imap <leader>`
+-- https://www.reddit.com/r/neovim/comments/y12zjk/when_setting_space_as_leader_then_there_is_a/
+
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 vim.api.nvim_set_keymap("n", "<leader>ev", "<cmd>edit $MYVIMRC<cr><cmd>cd %:p:h<cr><cmd>e .<cr>", {}) -- Quickly edit the vim config file
-vim.api.nvim_set_keymap("n", "<leader>h", "<cmd>split<cr>", {}) -- Split horizontally
-vim.api.nvim_set_keymap("n", "<leader>v", "<cmd>vsplit<cr>", {}) -- Split vertically
 vim.api.nvim_set_keymap("n", "<leader><Tab>", "<cmd>bn<cr>", {}) -- Switch to next buffer
 vim.api.nvim_set_keymap("n", "<leader>ws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
 vim.api.nvim_set_keymap("n", "<leader>ww", "<cmd>set wrap!<cr>", {}) -- Toggle word wrap
@@ -33,4 +38,4 @@ vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original 
 vim.api.nvim_set_keymap("n", "<leader>o", "<cmd>lua occur()<cr>", {})
 vim.api.nvim_set_keymap("n", "<leader>tt", "<cmd>lua ToggleVscodeTheme()<CR>", { noremap = true, silent = true }) -- Toggle light/dark theme
 vim.api.nvim_set_keymap("n", "\\", "<cmd>Neotree toggle<cr>", { noremap = true, silent = true }) -- Toggle Neotree plugin
-vim.api.nvim_set_keymap("i", "<leader>g", "copilot#Accept()", {expr=true, silent=true}) -- Accept copilot suggestion
+vim.api.nvim_set_keymap("n", "<leader>g", "copilot#Accept()", {expr=true, silent=true}) -- Accept copilot suggestion

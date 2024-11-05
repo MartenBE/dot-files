@@ -13,7 +13,7 @@ config.font = wezterm.font("JetBrains Mono")
 config.leader = { key="a", mods="CTRL" }
 config.keys = {
     { key = "v", mods = "LEADER", action = wezterm.action.SplitVertical },
-    { key = "h", mods = "LEADER", action = wezterm.action.SplitHorizontal },
+    { key = "s", mods = "LEADER", action = wezterm.action.SplitHorizontal },
     { key = "LeftArrow", mods ="LEADER", action = wezterm.action.ActivatePaneDirection "Left" },
     { key = "RightArrow", mods ="LEADER", action = wezterm.action.ActivatePaneDirection "Right" },
     { key = "UpArrow", mods ="LEADER", action = wezterm.action.ActivatePaneDirection "Up" },

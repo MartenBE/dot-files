@@ -8,9 +8,6 @@
 --     - https://github.com/NvChad/NvChad
 --     - https://github.com/LazyVim/LazyVim
 
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
-
 require("options")
 
 -- Download if necessary and execute lazy.nvim
@@ -30,6 +27,6 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy-plugins")
-require("keybindings")
+require("keymaps")
 require("functions")
 require("autocommands")
