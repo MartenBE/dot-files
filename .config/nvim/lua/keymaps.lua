@@ -38,4 +38,4 @@ vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original 
 vim.api.nvim_set_keymap("n", "<leader>o", "<cmd>lua occur()<cr>", {})
 vim.api.nvim_set_keymap("n", "<leader>tt", "<cmd>lua ToggleVscodeTheme()<CR>", { noremap = true, silent = true }) -- Toggle light/dark theme
 vim.api.nvim_set_keymap("n", "\\", "<cmd>Neotree toggle<cr>", { noremap = true, silent = true }) -- Toggle Neotree plugin
-vim.api.nvim_set_keymap("n", "<leader>g", "copilot#Accept()", {expr=true, silent=true}) -- Accept copilot suggestion
+vim.api.nvim_set_keymap("i", "<C-space>", "copilot#Accept()", {expr=true, silent=true}) -- Accept copilot suggestion
