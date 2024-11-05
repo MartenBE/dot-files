@@ -1,7 +1,11 @@
 local wezterm = require "wezterm"
 local config = wezterm.config_builder()
 
-config.color_scheme = "Vs Code Dark+ (Gogh)"
+config.color_scheme = "SpaceGray Eighties"
+config.colors = {
+    -- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
+    foreground = "#dcdcdc",
+}
 
 config.font_size = 12.0
 
