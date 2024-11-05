@@ -12,6 +12,7 @@ require("lazy").setup({
     require("plugins/nvim-autopairs"),
     require("plugins/nvim-cmp"),
     require("plugins/nvim-dap"),
+    require("plugins/nvim-highlight-colors"),
     require("plugins/nvim-lspconfig"),
     require("plugins/nvim-lint"),
     require("plugins/nvim-surround"),

@@ -7,6 +7,7 @@ return {
         })
         require("vscode").load() -- why?
     end,
+    
     -- If colorscheme plugins are lazy loaded need to be higher prioritized (https://lazy.folke.io/spec/lazy_loading)
     lazy = false,
     priority=1000,
