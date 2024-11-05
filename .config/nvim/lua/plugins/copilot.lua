@@ -1,6 +1,10 @@
 return {
-    "github/copilot.vim",
-    init = function()
-        vim.g.copilot_no_tab_map = true
-    end,
+    "zbirenbaum/copilot.lua",
+    cmd = "Copilot",
+    event = "InsertEnter",
+    opts = {
+        suggestion = {
+            auto_trigger = true,
+        }
+    },
 }

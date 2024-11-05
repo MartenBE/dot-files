@@ -3,6 +3,7 @@ return {
     dependencies = {
         "nvim-tree/nvim-web-devicons",
         "Mofiqul/vscode.nvim",
+        "AndreM222/copilot-lualine",
     },
     opts = {
         options= {
@@ -10,38 +11,39 @@ return {
         },
         sections = {
             lualine_a = {
-                {"mode"}
+                { "mode" },
             },
             lualine_b = {
-                {"branch"},
-                {"diff"},
-                {"diagnostics"},
+                { "branch" },
+                { "diff" },
+                { "diagnostics" },
             },
             lualine_c = {
                 {
                     "filename",
                     newfile_status = true,
                     symbols = {
-                        modified = '●',
-                        readonly = '🔒',
-                        unnamed = '[No Name]',
-                        newfile = '[New]',
+                        modified = "●",
+                        readonly = "🔒",
+                        unnamed = "[No Name]",
+                        newfile = "[New]",
                     },
                 },
             },
             lualine_x = {
+                { "copilot" },
                 {
                     "encoding",
                     show_bomb = true,
                 },
-                {"fileformat"},
-                {"filetype"},
+                { "fileformat" },
+                { "filetype" },
             },
             lualine_y = {
-                {"progress"},
+                { "progress" },
             },
             lualine_z = {
-                {"location"},
+                { "location" },
             },
         },
     },
