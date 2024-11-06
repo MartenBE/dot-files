@@ -7,8 +7,8 @@ return {
             block = "<leader>b",
         },
         toggler = {
-            line = "<Leader>cc",
-            block = "<Leader>bc",
+            line = "<leader>cc",
+            block = "<leader>bc",
         },
     },
 }

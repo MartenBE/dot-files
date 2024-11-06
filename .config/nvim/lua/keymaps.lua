@@ -17,9 +17,6 @@
 -- If this happens, check the offending keymap with `:verbose imap <leader>`
 -- https://www.reddit.com/r/neovim/comments/y12zjk/when_setting_space_as_leader_then_there_is_a/
 
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
-
 vim.keymap.set("n", "<leader>/", "/search_disabled<cr>") -- Removes search highlight for current search
 vim.keymap.set("n", "<leader><Tab>", "<cmd>bn<cr>") -- Switch to next buffer
 vim.keymap.set("n", "<leader>cw", "g<C-g>") -- Count words in buffer

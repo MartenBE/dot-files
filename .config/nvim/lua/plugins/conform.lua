@@ -1,19 +1,21 @@
 return {
     "stevearc/conform.nvim",
+    event = { "BufWritePre" },
+    cmd = { "ConformInfo" },
     keys = {
         {
             "<leader>f",
             function()
-                require("conform").format({
-                    async = true,
-                    lsp_format = "fallback"
-                })
+                require("conform").format({ async = true })
             end,
             mode = "",
             desc = "Format buffer",
         },
     },
     opts = {
+        default_format_opts = {
+            lsp_format = "fallback",
+          },
         formatters_by_ft = {
             javascript = { "prettier" },
             typescript = { "prettier" },

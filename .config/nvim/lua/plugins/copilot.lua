@@ -5,6 +5,9 @@ return {
     opts = {
         suggestion = {
             auto_trigger = true,
-        }
+        },
+        filetypes = {
+            markdown = true,
+        },
     },
 }

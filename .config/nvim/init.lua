@@ -8,6 +8,10 @@
 --     - https://github.com/NvChad/NvChad
 --     - https://github.com/LazyVim/LazyVim
 
+-- These must be declared first so plugins know this (e.g. conform.nvim)
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 require("options")
 
 -- Download if necessary and execute lazy.nvim

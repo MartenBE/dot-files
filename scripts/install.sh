@@ -49,6 +49,7 @@ sudo dnf --assumeyes install \
     nextcloud-client-dolphin \
     nmap \
     nodejs \
+    openrgb \
     picocom \
     pre-commit \
     python3-neovim \
