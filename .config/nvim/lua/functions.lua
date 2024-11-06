@@ -59,7 +59,7 @@ function occur()
     vim.cmd("copen")
 end
 
-function ToggleVscodeTheme()
+function ToggleLightDarkTheme()
     if vim.opt.background:get() == "dark" then
         require("vscode").load("light")
         vim.opt.background = "light"

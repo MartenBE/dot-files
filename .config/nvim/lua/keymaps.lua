@@ -20,21 +20,28 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.api.nvim_set_keymap("n", "<leader>ev", "<cmd>edit $MYVIMRC<cr><cmd>cd %:p:h<cr><cmd>e .<cr>", {}) -- Quickly edit the vim config file
-vim.api.nvim_set_keymap("n", "<leader><Tab>", "<cmd>bn<cr>", {}) -- Switch to next buffer
-vim.api.nvim_set_keymap("n", "<leader>ws", "<cmd>set list!<cr>", {}) -- Toggle view whitespace
-vim.api.nvim_set_keymap("n", "<leader>ww", "<cmd>set wrap!<cr>", {}) -- Toggle word wrap
-vim.api.nvim_set_keymap("n", "<leader>/", "/search_disabled<cr>", {noremap = true, silent = true}) -- Removes search highlight for current search
-vim.api.nvim_set_keymap("n", "<leader>in", "gg=G", {}) -- Simply indent the buffer
-vim.api.nvim_set_keymap("n", "<leader>cw", "g<C-g>", {}) -- Count words in buffer
-vim.api.nvim_set_keymap("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>", {})
-vim.api.nvim_set_keymap("n", "<Tab>", ">>", {}) -- Indent
-vim.api.nvim_set_keymap("n", "<S-Tab>", "<<", {}) -- Unindent
-vim.api.nvim_set_keymap("i", "<S-Tab>", "<C-d>", {}) -- Unindent
-vim.api.nvim_set_keymap("v", "<Tab>", ">gv", {}) -- Indent
-vim.api.nvim_set_keymap("v", "<S-Tab>", "<gv", {}) -- Unindent
-vim.api.nvim_set_keymap("n", "<leader>q", "q", {noremap = true}) -- Remap recording
-vim.api.nvim_set_keymap("n", "q", "<Nop>", {noremap = true}) -- Remove original recording map
-vim.api.nvim_set_keymap("n", "<leader>o", "<cmd>lua occur()<cr>", {})
-vim.api.nvim_set_keymap("n", "<leader>tt", "<cmd>lua ToggleVscodeTheme()<CR>", { noremap = true, silent = true }) -- Toggle light/dark theme
-vim.api.nvim_set_keymap("n", "\\", "<cmd>Neotree toggle<cr>", { noremap = true, silent = true }) -- Toggle Neotree plugin
+vim.keymap.set("n", "<leader>/", "/search_disabled<cr>") -- Removes search highlight for current search
+vim.keymap.set("n", "<leader><Tab>", "<cmd>bn<cr>") -- Switch to next buffer
+vim.keymap.set("n", "<leader>cw", "g<C-g>") -- Count words in buffer
+vim.keymap.set("n", "<leader>ev", "<cmd>edit $MYVIMRC<cr><cmd>cd %:p:h<cr><cmd>e .<cr>") -- Quickly edit the vim config file
+vim.keymap.set("n", "<leader>in", "gg=G") -- Simply indent the buffer
+vim.keymap.set("n", "<leader>q", "q") -- Remap recording
+vim.keymap.set("n", "<leader>ws", "<cmd>set list!<cr>") -- Toggle view whitespace
+vim.keymap.set("n", "<leader>ww", "<cmd>set wrap!<cr>") -- Toggle word wrap
+vim.keymap.set("n", "q", "<Nop>") -- Remove original recording map
+
+-- Indentation
+---- Indent
+vim.keymap.set("i", "<S-Tab>", "<C-d>")
+vim.keymap.set("n", "<S-Tab>", "<<")
+vim.keymap.set("v", "<S-Tab>", "<gv")
+---- Unindent
+vim.keymap.set("n", "<Tab>", ">>")
+vim.keymap.set("v", "<Tab>", ">gv")
+
+-- Custom functions
+vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>")
+vim.keymap.set("n", "<leader>o", "<cmd>lua occur()<cr>")
+vim.keymap.set("n", "<leader>tt", "<cmd>lua ToggleLightDarkTheme()<cr>")
+
+-- Plugin keymaps are specified in the plugin configuration files with the `key` key.

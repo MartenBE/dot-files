@@ -6,5 +6,8 @@ return {
         },
     },
     dependencies = { "nvim-tree/nvim-web-devicons" },
+    keys = {
+        { "-", "<cmd>Oil<cr>", mode = "n" },
+    },
 }
 
