@@ -41,5 +41,3 @@ vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better compl
 -- vim.opt.statuscolumn = "%s %l %r " -- Display signs, linenumbers and relative linenumbers in the gutter
 vim.opt.autoread = true -- Automatically reload files when changed outside of vim
 vim.opt.inccommand = "split" -- Show live preview of substitution
-vim.opt.spelllang = "en_us"
-vim.opt.spell = true

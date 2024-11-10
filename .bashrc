@@ -90,10 +90,6 @@ export EZA_COLORS
 # - https://github.com/eza-community/eza/pull/575
 #
 
-# TheFuck ######################################################################
-
-eval "$(thefuck --alias ff)"
-
 # Python #######################################################################
 
 export PYTHONSTARTUP=$HOME/.config/python/startup.py
@@ -101,8 +97,8 @@ export PYTHONSTARTUP=$HOME/.config/python/startup.py
 # User specific aliases and functions ##########################################
 
 # Don't use source unless necessary. When you use source, the script is executed
-# in the current shell environment instead of in a new subshell. This means any 
-# commands in script.sh will directly affect the current shell, including 
+# in the current shell environment instead of in a new subshell. This means any
+# commands in script.sh will directly affect the current shell, including
 # options like set -e. This could terminate the terminal if an error occurs.
 
 alias cat='bat'

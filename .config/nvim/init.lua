@@ -1,4 +1,3 @@
-
 -- Make sure to set $XDG_CONFIG_HOME to ~/.config
 --
 -- https://neovim.io/doc/user/lua-guide.html#lua-guide
@@ -17,14 +16,14 @@ require("options")
 -- Download if necessary and execute lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
-    vim.fn.system({
-        "git",
-        "clone",
-        "--filter=blob:none",
-        "https://github.com/folke/lazy.nvim.git",
-        "--branch=stable", -- latest stable release
-        lazypath,
-    })
+	vim.fn.system({
+		"git",
+		"clone",
+		"--filter=blob:none",
+		"https://github.com/folke/lazy.nvim.git",
+		"--branch=stable", -- latest stable release
+		lazypath,
+	})
 end
 
 -- Add lazy to the `runtimepath`, this allows us to `require` it.
@@ -35,4 +34,3 @@ require("keymaps")
 require("functions")
 require("autocommands")
 require("colors")
-

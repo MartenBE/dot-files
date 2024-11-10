@@ -5,11 +5,11 @@
 
 local DeleteTrailingWhitespace = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true })
 vim.api.nvim_create_autocmd(
-    "BufWritePre",
-    {
-        command = ":%s/\\s\\+$//e", -- TODO: use <cmd> and <cr>
-        group = DeleteTrailingWhitespace,
-    }
+"BufWritePre",
+{
+    command = ":%s/\\s\\+$//e", -- TODO: use <cmd> and <cr>
+    group = DeleteTrailingWhitespace,
+}
 )
 
 -- Triger `autoread` when files changes on disk
@@ -34,4 +34,13 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     callback = function()
         vim.highlight.on_yank()
     end,
+})
+
+-- Enable spell checking for text, markdown, and tex files
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = {"text", "markdown", "tex"},
+    callback = function()
+        vim.opt_local.spell = true
+        vim.opt_local.spelllang = "en_us"
+    end
 })

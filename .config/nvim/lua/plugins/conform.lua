@@ -15,13 +15,14 @@ return {
     opts = {
         default_format_opts = {
             lsp_format = "fallback",
-          },
+        }, 
         formatters_by_ft = {
             javascript = { "prettier" },
             typescript = { "prettier" },
             css = { "prettier" },
             html = { "prettier" },
             json = { "prettier" },
+            lua = { "stylua" },
             yaml = { "prettier" },
             markdown = { "prettier" },
             python = { "isort", "black" },

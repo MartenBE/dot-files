@@ -31,9 +31,15 @@ return {
             },
             sources = cmp.config.sources({
                 { name = "nvim_lsp" },
-                { name = "path" },
                 { name = "luasnip" },
+                { name = "path" },
                 { name = "buffer" },
+                {
+                    name = "cmdline",
+                    option = {
+                        ignore_cmds = { "Man", "!" },
+                    }
+                },
             })
         })
 
