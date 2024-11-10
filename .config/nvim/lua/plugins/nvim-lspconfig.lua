@@ -24,10 +24,10 @@ return {
         -- LSP stands for Language Server Protocol. It's a protocol that helps editors
         -- and language tooling communicate in a standardized fashion.
         --
-        -- In general, you have a "server" which is some tool built to understand a particular
+        -- In general, you have a "server"which is some tool built to understand a particular
         -- language (such as `gopls`, `lua_ls`, `rust_analyzer`, etc.). These Language Servers
         -- (sometimes called LSP servers, but that's kind of like ATM Machine) are standalone
-        -- processes that communicate with some "client" - in this case, Neovim!
+        -- processes that communicate with some "client"- in this case, Neovim!
         --
         -- LSP provides Neovim with features like:
         --  - Go to definition
@@ -49,8 +49,28 @@ return {
         vim.api.nvim_create_autocmd("LspAttach", {
             group = vim.api.nvim_create_augroup("kickstart-lsp-attach", { clear = true }),
             callback = function(event)
-                
-                -- TODO: Put LSP key mappings here
+                fzf_lua = require("fzf-lua")
+
+                -- Jump to the definition of the word under your cursor
+                vim.keymap.set("n", "gd", fzf_lua.lsp_definitions, { desc = "[G]oto [D]efinition" })
+
+                -- Goto Declaration (this is distinct from Goto Definition)
+                vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "[G]oto [D]eclaration" })
+
+                -- Find references for the word under your cursor
+                vim.keymap.set("n", "gr", fzf_lua.lsp_references, { desc = "[G]oto [R]eferences" })
+
+                -- Jump to the implementation of the word under your cursor
+                vim.keymap.set("n", "gI", fzf_lua.lsp_implementations, { desc = "[G]oto [I]mplementation" })
+
+                -- Jump to the type definition of the word under your cursor
+                vim.keymap.set("n", "<leader>D", fzf_lua.lsp_typedefs, { desc = "Type [D]efinition" })
+
+                -- Rename the variable under the cursor
+                vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "[R]e[n]ame" })
+
+                -- Execute a code action
+                vim.keymap.set({ "n", "x"}, "<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })
 
             end,
         })
