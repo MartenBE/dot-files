@@ -6,6 +6,9 @@ return {
     },
     keys = {
         { "<leader>sf", "<cmd>FzfLua files<cr>", mode = "n" },
+        { "<leader>sc", "<cmd>FzfLua files cwd=~/.config/nvim<cr>", mode = "n" },
+        { "<leader>sh", "<cmd>FzfLua oldfiles<cr>", mode = "n" },
         { "<leader>sb", "<cmd>FzfLua blines<cr>", mode = "n" },
+        { "<leader>sk", "<cmd>FzfLua keymaps<cr>", mode = "n" },
     },
 }

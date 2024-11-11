@@ -20,8 +20,6 @@
 vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>") -- Removes search highlight for current search
 vim.keymap.set("n", "<leader><tab>", "<cmd>bn<cr>") -- Switch to next buffer
 vim.keymap.set("n", "<leader>cw", "g<C-g>") -- Count words in buffer
-vim.keymap.set("n", "<leader>ev", "<cmd>edit $MYVIMRC<cr><cmd>cd %:p:h<cr><cmd>e .<cr>") -- Quickly edit the vim config file
-vim.keymap.set("n", "<leader>in", "gg=G") -- Simply indent the buffer
 vim.keymap.set("n", "<leader>q", "q") -- Remap recording
 vim.keymap.set("n", "<leader>ws", "<cmd>set list!<cr>") -- Toggle view whitespace
 vim.keymap.set("n", "<leader>ww", "<cmd>set wrap!<cr>") -- Toggle word wrap
