@@ -31,6 +31,7 @@ vim.keymap.set("i", "<S-Tab>", "<C-d>")
 vim.keymap.set("n", "<S-Tab>", "<<")
 vim.keymap.set("v", "<S-Tab>", "<gv")
 ---- Unindent
+vim.keymap.set("i", "<Tab>", "<C-t>")
 vim.keymap.set("n", "<Tab>", ">>")
 vim.keymap.set("v", "<Tab>", ">gv")
 
