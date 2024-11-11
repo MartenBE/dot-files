@@ -164,5 +164,10 @@ fi
 sudo dnf copr --assumeyes enable wezfurlong/wezterm-nightly
 sudo dnf --assumeyes install wezterm
 
+# Github CLI for copilot
+
+sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
+sudo dnf install gh --repo gh-cli
+
 echo "All done ..."
 

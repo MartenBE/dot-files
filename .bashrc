@@ -94,6 +94,10 @@ export EZA_COLORS
 
 export PYTHONSTARTUP=$HOME/.config/python/startup.py
 
+# GitHub copilot ###############################################################
+
+eval "$(gh copilot alias -- bash)"
+
 # User specific aliases and functions ##########################################
 
 # Don't use source unless necessary. When you use source, the script is executed
