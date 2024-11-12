@@ -35,6 +35,10 @@ vim.keymap.set("i", "<Tab>", "<C-t>")
 vim.keymap.set("n", "<Tab>", ">>")
 vim.keymap.set("v", "<Tab>", ">gv")
 
+-- Comments
+vim.keymap.set("n", "<leader>cc", "gcc")
+vim.keymap.set("v", "<leader>c", "gc")
+
 -- Custom functions
 vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>")
 vim.keymap.set("n", "<leader>o", "<cmd>lua occur()<cr>")
