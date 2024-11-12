@@ -1,6 +1,5 @@
 require("lazy").setup({
     require("plugins/bufferline"),
-    require("plugins/comment"),
     require("plugins/conform"),
     require("plugins/copilot"),
     require("plugins/editorconfig"),
