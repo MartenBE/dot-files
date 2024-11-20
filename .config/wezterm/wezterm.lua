@@ -27,8 +27,8 @@ config.keys = {
 	{ key = "k", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Up") },
 	{ key = "l", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Right") },
 	-- Scroll
-	{ key = "b", mods = "CTRL", action = wezterm.action.ScrollToPrompt(-1) },
-	{ key = "f", mods = "CTRL", action = wezterm.action.ScrollToPrompt(1) },
+	-- { key = "b", mods = "CTRL", action = wezterm.action.ScrollToPrompt(-1) },
+	-- { key = "f", mods = "CTRL", action = wezterm.action.ScrollToPrompt(1) },
 	-- Tabs
 	{ key = "t", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },
 	{ key = "[", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = -1 }) },

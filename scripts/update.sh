@@ -59,8 +59,19 @@ echo
 echo "=== Neovim ==============================================================="
 if command -v nvim &> /dev/null
 then
-    nvim --headless "+Lazy! sync" +qa &>/dev/null
+    nvim --headless "+Lazy! sync" +qa | grep --fixed-strings 'Finished task checkout' | sort
     echo "Updated plugins"
+    echo
+    nvim --headless -c "TSUpdateSync" -c 'qa'
+    echo # Newline necessary
+    echo "Updated treesitter language parsers"
+    echo
+    nvim --headless -c "MasonUpdate" -c 'qa'
+    echo # Newline necessary
+    echo "Updated mason registries"
+    echo
+    nvim --headless -c "MasonToolsUpdateSync" -c 'qa'
+    echo "Updated mason tools"
     echo
 else
     echo "Neovim is not installed"
