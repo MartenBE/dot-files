@@ -1,5 +1,6 @@
 require("lazy").setup({
 	require("plugins/bufferline"),
+    require("plugins/blink"),
 	require("plugins/conform"),
 	require("plugins/copilot"),
 	require("plugins/editorconfig"),
@@ -9,7 +10,6 @@ require("lazy").setup({
 	require("plugins/indent-blankline"),
 	require("plugins/lualine"),
 	require("plugins/nvim-autopairs"),
-	require("plugins/nvim-cmp"),
 	require("plugins/nvim-dap"),
 	require("plugins/nvim-highlight-colors"),
 	require("plugins/nvim-lint"),
