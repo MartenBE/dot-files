@@ -96,7 +96,7 @@ export PYTHONSTARTUP=$HOME/.config/python/startup.py
 
 # GitHub copilot ###############################################################
 
-if command -v gh
+if command -v gh &> /dev/null
 then
     eval "$(gh copilot alias -- bash)"
 else
