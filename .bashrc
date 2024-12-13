@@ -99,8 +99,6 @@ export PYTHONSTARTUP=$HOME/.config/python/startup.py
 if command -v gh &> /dev/null
 then
     eval "$(gh copilot alias -- bash)"
-else
-    echo "GitHub Copilot (gh) not found"
 fi
 
 # User specific aliases and functions ##########################################
