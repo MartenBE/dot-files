@@ -6,9 +6,9 @@ return {
 		suggestion = {
 			auto_trigger = true,
 		},
-		filetypes = {
-			markdown = true,
-			yaml = true,
-		},
+		-- filetypes = {
+		-- 	markdown = true,
+		-- 	yaml = true,
+		-- },
 	},
 }

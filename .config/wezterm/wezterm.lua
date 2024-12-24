@@ -16,6 +16,10 @@ config.font = wezterm.font("JetBrains Mono")
 
 config.enable_scroll_bar = true
 
+-- https://github.com/wez/wezterm/issues/6334
+-- https://blurbusters.com/faq/benefits-of-frame-rate-above-refresh-rate/#:~:text=Running%20at%20frame%20rates%20much,%2Dbuffered%20modes%2C%20etc
+config.max_fps = 120 --
+
 config.leader = { key = "a", mods = "CTRL" }
 config.keys = {
 	-- Panes
@@ -38,5 +42,7 @@ config.keys = {
 	{ key = "n", mods = "CTRL", action = wezterm.action({ SendKey = { key = "DownArrow" } }) },
 	{ key = "p", mods = "CTRL", action = wezterm.action({ SendKey = { key = "UpArrow" } }) },
 }
+
+-- TODO: https://github.com/wez/wezterm/issues/6256
 
 return config

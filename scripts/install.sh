@@ -85,6 +85,7 @@ sudo npm install --global markdownlint-cli2
 uv tool install ski-lint
 uv tool install subliminal
 uv tool install ffsubsync
+uv tool install markitdown
 
 # Hack font
 
