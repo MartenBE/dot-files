@@ -104,7 +104,6 @@ flatpak install flathub \
     im.riot.Riot \
     io.missioncenter.MissionCenter \
     org.videolan.VLC \
-    rest.insomnia.Insomnia \
 
 # VS Code
 

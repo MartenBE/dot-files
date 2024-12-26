@@ -39,8 +39,8 @@ config.keys = {
 	{ key = "]", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = 1 }) },
 	{ key = "q", mods = "LEADER", action = wezterm.action({ CloseCurrentTab = { confirm = true } }) },
 	-- Shell history
-	{ key = "n", mods = "CTRL", action = wezterm.action({ SendKey = { key = "DownArrow" } }) },
-	{ key = "p", mods = "CTRL", action = wezterm.action({ SendKey = { key = "UpArrow" } }) },
+	-- { key = "n", mods = "CTRL", action = wezterm.action({ SendKey = { key = "DownArrow" } }) },
+	-- { key = "p", mods = "CTRL", action = wezterm.action({ SendKey = { key = "UpArrow" } }) },
 }
 
 -- TODO: https://github.com/wez/wezterm/issues/6256
