@@ -13,6 +13,7 @@ sudo dnf --assumeyes install \
 sudo dnf --assumeyes install \
     bat \
     black \
+    btop \
     cascadia-code-fonts \
     clang \
     clang-tools-extra \
@@ -168,6 +169,10 @@ sudo dnf --assumeyes install wezterm
 
 sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
 sudo dnf install gh --repo gh-cli
+
+# https://discussion.fedoraproject.org/t/after-upgrading-to-kernel-6-12-virtualbox-fails-to-start/139896/9
+sudo grubby --update-kernel=ALL --args="kvm.enable_virt_at_load=0"
+
 
 echo "All done ..."
 
