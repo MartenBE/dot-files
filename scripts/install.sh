@@ -35,6 +35,7 @@ sudo dnf --assumeyes install \
     hexyl \
     htop \
     httpie \
+    iotop \
     java-latest-openjdk \
     java-latest-openjdk-devel \
     jetbrains-mono-fonts \
@@ -47,6 +48,7 @@ sudo dnf --assumeyes install \
     meld \
     ncdu \
     neovim \
+    nethogs \
     nextcloud-client-dolphin \
     nmap \
     nodejs \
