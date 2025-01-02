@@ -76,6 +76,9 @@ sudo dnf --assumeyes install \
     yt-dlp \
     zint-qt \
     zoxide \
+    zsh \
+    zsh-autosuggestions \
+    zsh-syntax-highlighting \
 
 # Node packages
 
@@ -90,11 +93,6 @@ uv tool install subliminal
 uv tool install ffsubsync
 uv tool install markitdown
 
-# Hack font
-
-sudo dnf --assumeyes copr enable zawertun/hack-fonts
-sudo dnf --assumeyes install hack-fonts
-
 # Flatpaks
 
 sudo dnf --assumeyes install flatpak
@@ -108,24 +106,34 @@ flatpak install flathub \
     io.missioncenter.MissionCenter \
     org.videolan.VLC \
 
-# VS Code
+# Copr
 
-sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sudo dnf --assumeyes copr enable zawertun/hack-fonts
+sudo dnf --assumeyes install hack-fonts
+
+sudo dnf copr --assumeyes enable atim/starship
+sudo dnf --assumeyes install starship
+
+sudo dnf copr --assumeyes enable wezfurlong/wezterm-nightly
+sudo dnf --assumeyes install wezterm
+
+sudo dnf copr --assumeyes enable varlad/zellij 
+sudo dnf --assumeyes install zellij
+
+# Custom repositories
+
 if [ ! -f "/etc/yum.repos.d/vscode.repo" ]
 then
+    sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
     sudo sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo'
     sudo dnf --assumeyes install code
 fi
-
-# Vivaldi
 
 if [ ! -f "/etc/yum.repos.d/vivaldi-fedora.repo" ]
 then
     sudo dnf --assumeyes config-manager addrepo --from-repofile=https://repo.vivaldi.com/archive/vivaldi-fedora.repo
     sudo dnf --assumeyes install vivaldi-stable
 fi
-
-# Docker
 
 if [ ! -f "/etc/yum.repos.d/docker-ce.repo" ]
 then
@@ -145,16 +153,11 @@ then
     sudo systemctl enable --now docker
 fi
 
-# Starship
-
-sudo dnf copr --assumeyes enable atim/starship
-sudo dnf --assumeyes install starship
-
-# HashiCorp (vagrant, terraform, ...)
-
-sudo sudo dnf --assumeyes config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
-
-# OnlyOffice
+# Vagrant, terraform, ...
+if [ ! -f "/etc/yum.repos.d/hashicorp.repo" ]
+then
+    sudo sudo dnf --assumeyes config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
+fi
 
 if [ ! -f "/etc/yum.repos.d/onlyoffice.repo" ]
 then
@@ -162,19 +165,19 @@ then
     sudo dnf --assumeyes install onlyoffice-desktopeditors
 fi
 
-# WezTerm
+if [ ! -f "/etc/yum.repos.d/gh-cli.repo" ]
+then
+    sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
+    sudo dnf install gh --repo gh-cli
+fi
 
-sudo dnf copr --assumeyes enable wezfurlong/wezterm-nightly
-sudo dnf --assumeyes install wezterm
-
-# Github CLI for copilot
-
-sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
-sudo dnf install gh --repo gh-cli
+# Bugfixes
 
 # https://discussion.fedoraproject.org/t/after-upgrading-to-kernel-6-12-virtualbox-fails-to-start/139896/9
 sudo grubby --update-kernel=ALL --args="kvm.enable_virt_at_load=0"
 
+# Config
+
+sudo chsh -s "$(which zsh)" "${USER}"
 
 echo "All done ..."
-

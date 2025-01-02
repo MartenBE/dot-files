@@ -1,29 +1,42 @@
-# Source global definitions ####################################################
+# Lines configured by zsh-newuser-install
+HISTFILE=~/.histfile
+HISTSIZE=1000000
+SAVEHIST=1000000
+bindkey -e
+# End of lines configured by zsh-newuser-install
 
-if [ -f /etc/bashrc ]
-then
-    . /etc/bashrc
-fi
+# The following lines were added by compinstall
+zstyle :compinstall filename '/home/martijn/.zshrc'
 
-# Starship #####################################################################
+autoload -Uz compinit
+compinit
+# End of lines added by compinstall
 
-export STARSHIP_CONFIG=~/.config/starship/starship.toml
-eval "$(starship init bash)"
+#################################################################################
+#################################################################################
+#################################################################################
 
-# Gromit-MPX ###################################################################
+# Settings #####################################################################
 
-# https://github.com/bk138/gromit-mpx/issues/95
-# https://bugzilla.redhat.com/show_bug.cgi?id=1963702
+setopt HIST_IGNORE_SPACE
 
-unset GDK_CORE_DEVICE_EVENTS
+# Exports ######################################################################
+
+export EDITOR=nvim
+export XDG_CONFIG_HOME=~/.config
+
+# Startship ####################################################################
+
+eval "$(starship init zsh)"
 
 # Zoxide #######################################################################
 
-eval "$(zoxide init bash)"
+eval "$(zoxide init zsh)"
+# For completions to work, the above line must be added after compinit is called. You may have to rebuild your completions cache by running rm ~/.zcompdump*; compinit.
 
-# FZF ##########################################################################
+# Fzf ###########################################################################
 
-eval "$(fzf --bash)"
+eval "$(fzf --zsh)"
 
 export FZF_DEFAULT_OPTS="--no-height --reverse"
 
@@ -96,10 +109,12 @@ export PYTHONSTARTUP=$HOME/.config/python/startup.py
 
 # GitHub copilot ###############################################################
 
-if command -v gh &> /dev/null
-then
-    eval "$(gh copilot alias -- bash)"
-fi
+# TODO
+
+# if command -v gh &> /dev/null
+# then
+#     eval "$(gh copilot alias -- zsh)"
+# fi
 
 # User specific aliases and functions ##########################################
 
@@ -126,6 +141,7 @@ alias temps='watch -n 1 sensors'
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias hexyl='hexyl --no-squeezing --character-table ascii'
 alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
+alias history='history -t "%F %T"'
 
 mkcd() {
     mkdir -p "$1" && cd "$1"
@@ -167,3 +183,14 @@ backup() {
 
     rsync ${rsync_parameters} $1 $2
 }
+
+# ZFS plugins ##################################################################
+
+# https://github.com/zsh-users/zsh-autosuggestions
+# sudo dnf install zsh-autosuggestions
+source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# https://github.com/zsh-users/zsh-syntax-highlighting
+# sudo dnf install zsh-syntax-highlighting
+# Must be last! https://github.com/zsh-users/zsh-syntax-highlighting?tab=readme-ov-file#why-must-zsh-syntax-highlightingzsh-be-sourced-at-the-end-of-the-zshrc-file
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
