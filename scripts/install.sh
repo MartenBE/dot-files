@@ -117,7 +117,7 @@ sudo dnf --assumeyes install starship
 sudo dnf copr --assumeyes enable wezfurlong/wezterm-nightly
 sudo dnf --assumeyes install wezterm
 
-sudo dnf copr --assumeyes enable varlad/zellij 
+sudo dnf copr --assumeyes enable varlad/zellij
 sudo dnf --assumeyes install zellij
 
 # Custom repositories
@@ -159,7 +159,7 @@ then
     sudo sudo dnf --assumeyes config-manager addrepo --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
 fi
 
-if [ ! -f "/etc/yum.repos.d/onlyoffice.repo" ]
+if ! rpm -q onlyoffice-desktopeditors > /dev/null
 then
     sudo dnf --assumeyes install https://download.onlyoffice.com/install/desktop/editors/linux/onlyoffice-desktopeditors.x86_64.rpm
     sudo dnf --assumeyes install onlyoffice-desktopeditors
@@ -167,8 +167,8 @@ fi
 
 if [ ! -f "/etc/yum.repos.d/gh-cli.repo" ]
 then
-    sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
-    sudo dnf install gh --repo gh-cli
+    sudo dnf --assumeyes config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
+    sudo dnf --assumeyes install gh --repo gh-cli
 fi
 
 # Bugfixes
