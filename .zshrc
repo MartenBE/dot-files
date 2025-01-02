@@ -18,7 +18,7 @@ compinit
 
 # Settings #####################################################################
 
-setopt HIST_IGNORE_SPACE
+setopt HIST_IGNORE_SPACE # Ignore commands that start with a space
 
 # Exports ######################################################################
 
@@ -51,15 +51,18 @@ export FZF_DEFAULT_OPTS="--no-height --reverse"
 
 FZF_FD_OPTS="--hidden --follow --exclude '.git'"
 # export FZF_DEFAULT_COMMAND= `| fzf` can also work on a list of strings that aren't files
-export FZF_CTRL_T_COMMAND="fd ${FZF_FD_OPTS}"
-export FZF_ALT_C_COMMAND="fd --type d ${FZF_FD_OPTS}"
+
+# Using `${=VAR}` to split the string into words according to https://stackoverflow.com/questions/6715388/variable-expansion-is-different-in-zsh-from-that-in-bash
+
+export FZF_CTRL_T_COMMAND="fd ${=FZF_FD_OPTS}"
+export FZF_ALT_C_COMMAND="fd --type d ${=FZF_FD_OPTS}"
 
 _fzf_compgen_path() {
-    fd ${FZF_FD_OPTS} . "${1}"
+    fd ${=FZF_FD_OPTS} . "${1}"
 }
 
 _fzf_compgen_dir() {
-    fd --type d ${FZF_FD_OPTS} . "${1}"
+    fd --type d ${=FZF_FD_OPTS} . "${1}"
 }
 
 export FZF_CTRL_R_OPTS="--no-sort"
@@ -169,8 +172,8 @@ backup() {
     # Don't forget the trailing slash (/) for rsync!
     mkdir -p $2
     rsync_parameters="--archive --verbose --human-readable --progress --info=progress2"
-    echo "Rsync parameters: ${rsync_parameters}"
-    rsync ${rsync_parameters} --dry-run $1 $2
+    echo "Rsync parameters: ${=rsync_parameters}"
+    rsync ${=rsync_parameters} --dry-run $1 $2
 
     echo "Is this OK? (y/N): "
 
@@ -181,7 +184,7 @@ backup() {
         return
     fi
 
-    rsync ${rsync_parameters} $1 $2
+    rsync ${=rsync_parameters} $1 $2
 }
 
 # ZFS plugins ##################################################################
@@ -192,5 +195,5 @@ source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # https://github.com/zsh-users/zsh-syntax-highlighting
 # sudo dnf install zsh-syntax-highlighting
-# Must be last! https://github.com/zsh-users/zsh-syntax-highlighting?tab=readme-ov-file#why-must-zsh-syntax-highlightingzsh-be-sourced-at-the-end-of-the-zshrc-file
+# **Must be last!** https://github.com/zsh-users/zsh-syntax-highlighting?tab=readme-ov-file#why-must-zsh-syntax-highlightingzsh-be-sourced-at-the-end-of-the-zshrc-file
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
