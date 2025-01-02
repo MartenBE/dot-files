@@ -19,11 +19,32 @@ compinit
 # Settings #####################################################################
 
 setopt HIST_IGNORE_SPACE # Ignore commands that start with a space
+setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
 
 # Exports ######################################################################
 
 export EDITOR=nvim
 export XDG_CONFIG_HOME=~/.config
+
+# Colors ########################################################################
+
+# Based on
+#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_vs.json
+#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_plus.json
+#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_modern.json
+
+BACKGROUND="#1f1f1f"
+CLASS_OR_OBJECT_OR_TYPE="#4ec9b0"
+COMMENT="#6a9955"
+CONSTANT_NUMERIC="#b5cea8"
+CONSTANT_OR_ENUM="#4fc1ff"
+CONTROL_FLOW="#c586c0"
+ERROR="#f85149"
+ESCAPED_CHAR="#d7ba7d"
+FOREGROUND="#cccccc"
+HYPERLINK="#4daafc"
+KEYWORD_OR_VARIABLE="#569cd6"
+STRING="#ce9178"
 
 # Startship ####################################################################
 
@@ -195,5 +216,22 @@ source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # https://github.com/zsh-users/zsh-syntax-highlighting
 # sudo dnf install zsh-syntax-highlighting
+
+# https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
+typeset -A ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[arg0]="fg=${CONSTANT_NUMERIC}"
+ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=${ESCAPED_CHAR}"
+ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=${ESCAPED_CHAR}"
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${CONTROL_FLOW}"
+ZSH_HIGHLIGHT_STYLES[comment]="fg=${COMMENT}"
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${KEYWORD_OR_VARIABLE}"
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${STRING}"
+ZSH_HIGHLIGHT_STYLES[globbing]="fg=${KEYWORD_OR_VARIABLE}"
+ZSH_HIGHLIGHT_STYLES[path]="fg=${STRING}"
+ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${CONTROL_FLOW}"
+ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${CONTROL_FLOW}"
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${STRING}"
+ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${ERROR}"
+
 # **Must be last!** https://github.com/zsh-users/zsh-syntax-highlighting?tab=readme-ov-file#why-must-zsh-syntax-highlightingzsh-be-sourced-at-the-end-of-the-zshrc-file
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
