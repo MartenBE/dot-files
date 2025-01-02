@@ -10,6 +10,8 @@
 #################################################################################
 
 format = """
+$cmd_duration\
+$shell\
 $time\
 $username\
 $hostname\
@@ -31,9 +33,20 @@ continuation_prompt = "[ … ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d) "
 
 # Order here is same as format above, makes it easier to reason
 
+[cmd_duration]
+min_time = 1000
+show_milliseconds = true
+format = "took [$duration]($style)\n"
+style = "bold yellow"
+
+[shell]
+disabled = false
+format = "[ $indicator ]($style)"
+style = "fg:white bg:#1f618d"
+
 [time]
 disabled = false
-format = "[ $time ]($style)"
+format = "[$time ]($style)"
 style = "fg:white bg:#1f618d"
 
 [username]
@@ -95,4 +108,3 @@ style = "fg:white bg:#8b0000"
 [character]
 error_symbol = "[\ue0b0](fg:#8b0000)\n[ ➜ ](fg:white bg:#8b0000)[\ue0b0](fg:#8b0000)"
 success_symbol = "[\ue0b0](fg:#4d5656)\n[ ➜ ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d)"
-
