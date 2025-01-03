@@ -15,19 +15,22 @@ $shell\
 $time\
 $username\
 $hostname\
-[\ue0b0 ](fg:#1f618d bg:#353839)\
+[\ue0b0 ](fg:prev_bg bg:#353839)\
 $git_branch\
 $git_status\
 $git_metrics\
 $python\
-[\ue0b0 ](fg:#353839 bg:#4d5656)\
+[\ue0b0 ](fg:prev_bg bg:#4d5656)\
 $directory\
 $status\
+[\ue0b0 ](fg:prev_bg bg:none)\
+\n\
 $character\
+[\ue0b0 ](fg:prev_bg bg:none)\
 """
 
 add_newline = true
-continuation_prompt = "[ … ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d) "
+continuation_prompt = "[ ... ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d) "
 
 #################################################################################
 
@@ -91,12 +94,12 @@ format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = "⛔ readonly"
 read_only_style = "fg:#e67e22 bg:#4d5656"
 style = "fg:white bg:#4d5656"
-truncation_symbol = "… "
+truncation_symbol = "... "
 truncate_to_repo = false
 
 [status]
 disabled = false
-format = "[\ue0b0](fg:#4d5656 bg:#8b0000)[ \\($symbol $status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
+format = "[\ue0b0](fg:prev_bg bg:#8b0000)[ \\($symbol $status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
 map_symbol = true
 not_executable_symbol = "🚫"
 not_found_symbol = "🔍" # ❓
@@ -106,5 +109,7 @@ symbol = "❌"
 style = "fg:white bg:#8b0000"
 
 [character]
-error_symbol = "[\ue0b0](fg:#8b0000)\n[ ➜ ](fg:white bg:#8b0000)[\ue0b0](fg:#8b0000)"
-success_symbol = "[\ue0b0](fg:#4d5656)\n[ ➜ ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d)"
+error_symbol = "[ ➜ ](fg:white bg:#8b0000)"
+success_symbol = "[ ➜ ](fg:white bg:#1f618d)"
+vimcmd_symbol = "[ NORMAL ➜ ](fg:white bg:#1f618d)"
+format = "[$symbol]($style)"

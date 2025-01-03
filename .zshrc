@@ -16,7 +16,12 @@ HISTSIZE=1000000
 SAVEHIST=1000000
 
 # Keybindings
-bindkey -e
+bindkey -v
+
+# Additional keybindings (detected with `od -c`)
+bindkey "^[[H" beginning-of-line
+bindkey "^[[F" end-of-line
+bindkey "^[[3~" delete-char
 
 # Autocompletion setup
 # https://thevaluable.dev/zsh-completion-guide-examples/
