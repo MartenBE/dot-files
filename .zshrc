@@ -15,8 +15,12 @@ HISTFILE="${HOME}/.histfile"
 HISTSIZE=1000000
 SAVEHIST=1000000
 
-# Keybindings
+# Use vi keybindings
 bindkey -v
+
+# Fix backspace bug when switching modes: backspace doesn't work after insert -> normal -> insert mode
+# https://vi.stackexchange.com/questions/31671/set-o-vi-in-zsh-backspace-doesnt-delete-non-inserted-characters
+bindkey "^?" backward-delete-char
 
 # Additional keybindings (detected with `od -c`)
 bindkey "^[[H" beginning-of-line
@@ -55,6 +59,13 @@ zstyle ':completion:*:*:*:*:warnings' format '%F{red}--- no matches found ---%f'
 
 # Also show `.` and `..` in completion menu
 zstyle ':completion:*' special-dirs true
+
+# Use vi keys in completion menu
+zmodload zsh/complist
+bindkey -M menuselect 'h' vi-backward-char
+bindkey -M menuselect 'j' vi-down-line-or-history
+bindkey -M menuselect 'k' vi-up-line-or-history
+bindkey -M menuselect 'l' vi-forward-char
 
 # `//` should be treated as `/`
 zstyle ':completion:*' squeeze-slashes true
