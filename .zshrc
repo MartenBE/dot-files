@@ -1,30 +1,59 @@
-# Lines configured by zsh-newuser-install
-HISTFILE="${HOME}/.histfile"
-HISTSIZE=1000000
-SAVEHIST=1000000
-bindkey -e
-# End of lines configured by zsh-newuser-install
-
-# The following lines were added by compinstall
-zstyle :compinstall filename '/home/martijn/.zshrc'
-
-autoload -Uz compinit
-compinit
-# End of lines added by compinstall
-
-#################################################################################
-#################################################################################
-#################################################################################
-
-# Settings #####################################################################
-
-setopt HIST_IGNORE_SPACE # Ignore commands that start with a space
-setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
-
 # Exports ######################################################################
 
 export EDITOR=nvim
 export XDG_CONFIG_HOME="${HOME}/.config"
+export XDG_CACHE_HOME="${HOME}/.cache"
+
+# Settings #####################################################################
+
+# Options
+setopt HIST_IGNORE_SPACE # Ignore commands that start with a space
+setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
+
+# History
+HISTFILE="${HOME}/.histfile"
+HISTSIZE=1000000
+SAVEHIST=1000000
+
+# Keybindings
+bindkey -e
+
+# Autocompletion setup
+# https://thevaluable.dev/zsh-completion-guide-examples/
+# https://zsh.sourceforge.io/Doc/Release/Completion-System.html
+zstyle :compinstall filename '/home/martijn/.zshrc'
+autoload -Uz compinit
+compinit
+
+# Also autocomplete hidden files
+_comp_options+=(globdots)
+
+# Define completers
+zstyle ':completion:*' completer _extensions _complete _approximate
+
+# Menu for completion
+zstyle ':completion:*' menu select
+
+# Same colors as `ls` in completion menu
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+
+# Group entries in completion menu
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*' format '--- %d ---'
+zstyle ':completion:*:*:*:*:descriptions' format '%F{green}--- %d ---%f'
+zstyle ':completion:*:*:*:*:messages' format '%F{purple}--- %d ---%f'
+zstyle ':completion:*:*:*:*:corrections' format '%F{yellow}--- %d (errors: %e) ---%f'
+zstyle ':completion:*:*:*:*:warnings' format '%F{red}--- no matches found ---%f'
+
+# Also show `.` and `..` in completion menu
+zstyle ':completion:*' special-dirs true
+
+# `//` should be treated as `/`
+zstyle ':completion:*' squeeze-slashes true
+
+# Enable caching
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
 
 # Startship ####################################################################
 

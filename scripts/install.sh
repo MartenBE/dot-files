@@ -153,6 +153,12 @@ then
     sudo systemctl enable --now docker
 fi
 
+if [ ! -f "/etc/yum.repos.d/shells:zsh-users:zsh-completions.repo" ]
+then
+    sudo dnf --assumeyes config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/shells:zsh-users:zsh-completions/Fedora_Rawhide/shells:zsh-users:zsh-completions.repo
+    sudo dnf --assumeyes install zsh-completions
+fi
+
 # Vagrant, terraform, ...
 if [ ! -f "/etc/yum.repos.d/hashicorp.repo" ]
 then
