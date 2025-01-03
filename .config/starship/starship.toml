@@ -36,8 +36,8 @@ continuation_prompt = "[ … ](fg:white bg:#1f618d)[\ue0b0](fg:#1f618d) "
 [cmd_duration]
 min_time = 1000
 show_milliseconds = true
-format = "took [$duration]($style)\n"
-style = "bold yellow"
+format = "[took $duration]($style)\n"
+style = "fg:#888888"
 
 [shell]
 disabled = false

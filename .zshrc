@@ -34,6 +34,9 @@ zstyle ':completion:*' completer _extensions _complete _approximate
 # Menu for completion
 zstyle ':completion:*' menu select
 
+# List entries in rows instead of columns in completion menu
+zstyle ':completion:*' list-rows-first true
+
 # Same colors as `ls` in completion menu
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 
