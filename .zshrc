@@ -1,8 +1,22 @@
+#!/usr/bin/env zsh
+
 # Exports ######################################################################
 
-export EDITOR=nvim
+export EDITOR="nvim"
 export XDG_CONFIG_HOME="${HOME}/.config"
 export XDG_CACHE_HOME="${HOME}/.cache"
+export PATH="${PATH}:${HOME}/.local/bin:${HOME}/bin"
+
+export LANG="en_US.UTF-8"           # LANG Defines all locale settings at once, while allowing further individual customization via the LC_* settings below.
+export LC_COLLATE="en_US.UTF-8"     # LC_COLLATE Define alphabetical ordering of strings. This affects e.g. output of sorted directory listings.
+export LC_CTYPE="en_US.UTF-8"       # LC_CTYPE Define the character-handling properties for the system. This determines which characters are seen as alphabetic, numeric, and so on. This also determines the character set used, if applicable.
+export LC_MEASUREMENT="nl_BE.UTF-8" # LC_MEASUREMENT Defines measurement units (metric, US customary, etc.).
+export LC_MESSAGES="en_US.UTF-8"    # LC_MESSAGES Programs' localizations stored in /usr/share/locale/ for applications that use a message-based localization scheme (the majority of GNU programs).
+export LC_MONETARY="nl_BE.UTF-8"    # LC_MONETARY Defines currency units and formatting of currency-type numeric values.
+export LC_NUMERIC="en_US.UTF-8"     # LC_NUMERIC Defines formatting of numeric values which aren't monetary. Affects things such as thousand separator and decimal separator.
+export LC_TIME="nl_BE.UTF-8"        # LC_TIME Defines formatting of dates and times.
+export LC_PAPER="nl_BE.UTF-8"       # LC_PAPER Defines default paper size.
+# LC_ALL    # Overrides all other settings. Don't set, bad practice!
 
 # Settings #####################################################################
 
@@ -12,8 +26,8 @@ setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
 
 # History
 HISTFILE="${HOME}/.histfile"
-HISTSIZE=1000000
-SAVEHIST=1000000
+HISTSIZE="1000000"
+SAVEHIST="1000000"
 
 # Use vi keybindings
 bindkey -v
@@ -79,12 +93,12 @@ zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml" # https://github.com/starship/starship/issues/896
 eval "$(starship init zsh)"
 
-# # Zoxide #######################################################################
+# Zoxide #######################################################################
 
 eval "$(zoxide init zsh)"
 # For completions to work, the above line must be added after compinit is called. You may have to rebuild your completions cache by running rm ~/.zcompdump*; compinit.
 
-# Fzf ###########################################################################
+# Fzf ############################################################################
 
 eval "$(fzf --zsh)"
 
@@ -117,7 +131,7 @@ _fzf_compgen_dir() {
 
 export FZF_CTRL_R_OPTS="--no-sort"
 
-# EZA ###########################################################################
+# EZA ##########################################################################
 
 #
 # https://the.exa.website/docs/colour-themes
@@ -197,45 +211,19 @@ alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"
 alias history='history -t "%F %T"'
 
 mkcd() {
-    mkdir -p "$1" && cd "$1"
+    mkdir -p "${1}" && cd "${1}"
 }
 
 up() {
     local count=${1:-1}
-    local path=""
-    for ((i=0; i<count; i++)); do
-        path="../$path"
+    local up_path=""
+    for ((i=0; i<count; i++))
+    do
+        up_path="../${up_path}"
     done
-    cd "$path"
+    cd "${up_path}"
 }
 alias ..='up'
-
-chmodf() {
-    find $2 -type f -exec chmod $1 {} \;
-}
-
-chmodd() {
-    find $2 -type d -exec chmod $1 {} \;
-}
-
-backup() {
-    # Don't forget the trailing slash (/) for rsync!
-    mkdir -p $2
-    rsync_parameters="--archive --verbose --human-readable --progress --info=progress2"
-    echo "Rsync parameters: ${=rsync_parameters}"
-    rsync ${=rsync_parameters} --dry-run $1 $2
-
-    echo "Is this OK? (y/N): "
-
-    read
-
-    if [ "$REPLY" != "y" ]
-    then
-        return
-    fi
-
-    rsync ${=rsync_parameters} $1 $2
-}
 
 # ZFS plugins ##################################################################
 
