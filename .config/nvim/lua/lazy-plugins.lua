@@ -20,6 +20,7 @@ require("lazy").setup({
 	require("plugins/nvim-treesitter"),
 	require("plugins/nvim-ts-autotag"),
 	require("plugins/oil"),
+    require("plugins/peek"),
 	require("plugins/smear-cursor"),
 	require("plugins/todo-comments"),
 	require("plugins/vim-dirtytalk"),

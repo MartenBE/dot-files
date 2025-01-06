@@ -88,6 +88,31 @@ zstyle ':completion:*' squeeze-slashes true
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
 
+# Colors #######################################################################
+
+# Based on
+#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_vs.json
+#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_plus.json
+#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_modern.json
+
+BLUE="#0000ff"
+GREEN="#00ff00"
+RED="#ff0000"
+
+BACKGROUND="#1f1f1f"
+CLASS_OR_OBJECT_OR_TYPE="#4ec9b0"
+COMMENT="#6a9955"
+CONSTANT_NUMERIC="#b5cea8"
+CONSTANT_OR_ENUM="#4fc1ff"
+CONTROL_FLOW="#c586c0"
+ERROR="#f85149"
+ESCAPED_CHAR="#d7ba7d"
+FOREGROUND="#cccccc"
+HYPERLINK="#4daafc"
+KEYWORD_OR_VARIABLE="#569cd6"
+STRING="#ce9178"
+SUGGESTION="#888888"
+
 # Startship ####################################################################
 
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml" # https://github.com/starship/starship/issues/896
@@ -133,11 +158,9 @@ export FZF_CTRL_R_OPTS="--no-sort"
 
 # EZA ##########################################################################
 
-#
 # https://the.exa.website/docs/colour-themes
 # https://github.com/eza-community/eza/blob/main/man/eza_colors.5.md
 # https://en.wikipedia.org/wiki/ANSI_escape_code
-#
 
 # Config eza/exa colors to shades of grey instead of a distractful bright colors
 EZA_COLORS=""
@@ -233,24 +256,6 @@ source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # https://github.com/zsh-users/zsh-syntax-highlighting
 # sudo dnf install zsh-syntax-highlighting
-
-# Colors based on
-#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_vs.json
-#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_plus.json
-#   - /usr/share/code/resources/app/extensions/theme-defaults/themes/dark_modern.json
-
-BACKGROUND="#1f1f1f"
-CLASS_OR_OBJECT_OR_TYPE="#4ec9b0"
-COMMENT="#6a9955"
-CONSTANT_NUMERIC="#b5cea8"
-CONSTANT_OR_ENUM="#4fc1ff"
-CONTROL_FLOW="#c586c0"
-ERROR="#f85149"
-ESCAPED_CHAR="#d7ba7d"
-FOREGROUND="#cccccc"
-HYPERLINK="#4daafc"
-KEYWORD_OR_VARIABLE="#569cd6"
-STRING="#ce9178"
 
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main regexp)
 
