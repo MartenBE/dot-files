@@ -1,5 +1,11 @@
 -- https://www.npmjs.com/package/deno
--- `sudo npm install -g deno`
+--
+-- ```bash
+-- sudo dnf install gtk3 gtk4 webkit2gtk4.0 webkit2gtk4.1 webkitgtk6.0`
+-- sudo npm install -g deno
+-- rm -rf ~/.local/share/nvim/lazy/peek.nvim
+-- ```
+--
 
 return {
 	"toppair/peek.nvim",
