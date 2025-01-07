@@ -6,15 +6,12 @@ local config = wezterm.config_builder()
 config.color_scheme = "SpaceGray Eighties"
 config.colors = {
 	-- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
-	foreground = "#dcdcdc",
+	foreground = "#cccccc",
+    background = "#1f1f1f",
 }
 
 config.font_size = 12.0
-
 config.font = wezterm.font("JetBrains Mono")
-
--- config.font = wezterm.font("Cascadia Code", { weight = "DemiLight" })
--- config.line_height = 1.2
 
 config.enable_scroll_bar = true
 
@@ -41,10 +38,6 @@ config.keys = {
 	{ key = "c", mods = "CTRL|SHIFT", action = wezterm.action.CopyTo("Clipboard") },
 	{ key = "v", mods = "CTRL|SHIFT", action = wezterm.action.PasteFrom("Clipboard") },
 	{ key = "Insert", mods = "SHIFT", action = wezterm.action.PasteFrom("PrimarySelection") },
-	-- Resize
-	{ key = "+", mods = "CTRL", action = wezterm.action.IncreaseFontSize },
-	{ key = "-", mods = "CTRL", action = wezterm.action.DecreaseFontSize },
-	{ key = "0", mods = "CTRL", action = wezterm.action.ResetFontSize },
 	-- Panes
 	{ key = "v", mods = "LEADER", action = wezterm.action.SplitVertical },
 	{ key = "s", mods = "LEADER", action = wezterm.action.SplitHorizontal },
@@ -53,11 +46,20 @@ config.keys = {
 	{ key = "j", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Down") },
 	{ key = "k", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Up") },
 	{ key = "l", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Right") },
+	-- Resize font
+	{ key = "+", mods = "CTRL", action = wezterm.action.IncreaseFontSize },
+	{ key = "-", mods = "CTRL", action = wezterm.action.DecreaseFontSize },
+	{ key = "0", mods = "CTRL", action = wezterm.action.ResetFontSize },
+	-- Scroll
+	{ key = "b", mods = "LEADER", action = wezterm.action.ScrollByPage(1) },
+	{ key = "f", mods = "LEADER", action = wezterm.action.ScrollByPage(-1) },
+	{ key = "d", mods = "LEADER", action = wezterm.action.ScrollByPage(0.5) },
+	{ key = "u", mods = "LEADER", action = wezterm.action.ScrollByPage(-0.5) },
+	{ key = "{", mods = "LEADER", action = wezterm.action.ScrollToPrompt(-1) },
+	{ key = "}", mods = "LEADER", action = wezterm.action.ScrollToPrompt(1) },
 	-- Tabs
 	{ key = "t", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },
-	{ key = "[", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = -1 }) },
 	{ key = "p", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = -1 }) },
-	{ key = "]", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = 1 }) },
 	{ key = "n", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = 1 }) },
 	{ key = "1", mods = "LEADER", action = wezterm.action({ ActivateTab = 0 }) },
 	{ key = "2", mods = "LEADER", action = wezterm.action({ ActivateTab = 1 }) },
@@ -71,6 +73,8 @@ config.keys = {
 	-- Other
 	{ key = "F1", mods = "LEADER", action = wezterm.action.ActivateCommandPalette },
 	{ key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
+	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
+	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
 }
 
 -- TODO: https://github.com/wez/wezterm/issues/6256
