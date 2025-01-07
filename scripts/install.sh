@@ -72,7 +72,6 @@ sudo dnf --assumeyes install \
     wireshark \
     yamllint \
     yacreader \
-    yakuake \
     yt-dlp \
     zint-qt \
     zoxide \
