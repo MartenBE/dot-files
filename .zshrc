@@ -71,9 +71,6 @@ zstyle ':completion:*:*:*:*:messages' format '%F{purple}--- %d ---%f'
 zstyle ':completion:*:*:*:*:corrections' format '%F{yellow}--- %d (errors: %e) ---%f'
 zstyle ':completion:*:*:*:*:warnings' format '%F{red}--- no matches found ---%f'
 
-# Also show `.` and `..` in completion menu
-zstyle ':completion:*' special-dirs true
-
 # Use vi keys in completion menu
 zmodload zsh/complist
 bindkey -M menuselect 'h' vi-backward-char

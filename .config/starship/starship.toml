@@ -14,6 +14,7 @@ $cmd_duration\
 $shell\
 $time\
 $username\
+$localip\
 $hostname\
 [\ue0b0 ](fg:prev_bg bg:#353839)\
 $git_branch\
@@ -24,7 +25,7 @@ $python\
 $directory\
 $status\
 [\ue0b0 ](fg:prev_bg bg:none)\
-\n\
+$line_break\
 $character\
 [\ue0b0 ](fg:prev_bg bg:none)\
 """
@@ -53,9 +54,15 @@ format = "[$time ]($style)"
 style = "fg:white bg:#1f618d"
 
 [username]
-format = "[$user ]($style)"
+format = "[$user]($style)"
 show_always = true
 style_user = "fg:white bg:#1f618d"
+
+[localip]
+disabled = false
+format = "[@$localipv4 ]($style)"
+style = "fg:white bg:#1f618d"
+ssh_only = false
 
 [hostname]
 disabled = false
@@ -107,6 +114,9 @@ sigint_symbol = "💀" # 💢
 signal_symbol = "⚡"
 symbol = "❌"
 style = "fg:white bg:#8b0000"
+
+[line_break]
+disabled = false
 
 [character]
 error_symbol = "[ ➜ ](fg:white bg:#8b0000)"
