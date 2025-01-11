@@ -12,6 +12,7 @@
 format = """
 $cmd_duration\
 $shell\
+$shlvl\
 $time\
 $username\
 $localip\
@@ -46,6 +47,12 @@ style = "fg:#888888"
 [shell]
 disabled = false
 format = "[ $indicator ]($style)"
+style = "fg:white bg:#1f618d"
+
+[shlvl]
+disabled = false
+format = "[\\($symbol$shlvl\\) ]($style)"
+symbol = "⋱"
 style = "fg:white bg:#1f618d"
 
 [time]
