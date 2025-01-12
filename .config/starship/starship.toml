@@ -15,7 +15,6 @@ $shell\
 $shlvl\
 $time\
 $username\
-$localip\
 $hostname\
 [\ue0b0 ](fg:prev_bg bg:#353839)\
 $git_branch\
