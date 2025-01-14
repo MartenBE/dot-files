@@ -6,7 +6,12 @@ return {
 		"MunifTanjim/nui.nvim",
 		-- "3rd/image.nvim", -- Optional image support in preview window: See `# Preview Mode` for more information
 	},
-    keys = {
-        { "<leader>n", "<cmd>Neotree toggle reveal<cr>", mode = "n" },
-    },
+	opts = {
+		hide_dotfiles = false,
+		hide_gitignored = false,
+		hide_hidden = false,
+	},
+	keys = {
+		{ "<leader>n", "<cmd>Neotree toggle reveal<cr>", mode = "n" },
+	},
 }

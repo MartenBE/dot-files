@@ -10,6 +10,7 @@ require("lazy").setup({
 	require("plugins/indent-blankline"), -- Show indent lines
 	require("plugins/lualine"), -- Status line
 	require("plugins/neo-tree"), -- File explorer using tree layout
+    require("plugins/neominimap"), -- Minimap
 	require("plugins/nvim-autopairs"), -- Automatically add closing brackets, quotes, ...
 	require("plugins/nvim-dap"), -- Debug Adapter Protocol configuration
 	require("plugins/nvim-highlight-colors"), -- Highlight colors in hex, rgb, ...
