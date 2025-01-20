@@ -10,8 +10,13 @@ return {
 		hide_dotfiles = false,
 		hide_gitignored = false,
 		hide_hidden = false,
+		filesystem = {
+			follow_current_file = {
+				enable = true,
+			},
+		},
 	},
 	keys = {
-		{ "<leader>n", "<cmd>Neotree toggle reveal<cr>", mode = "n" },
+		{ "<leader>tr", "<cmd>Neotree toggle reveal<cr>", mode = "n" },
 	},
 }

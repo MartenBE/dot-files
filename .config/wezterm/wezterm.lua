@@ -19,13 +19,6 @@ config.enable_scroll_bar = true
 -- https://blurbusters.com/faq/benefits-of-frame-rate-above-refresh-rate/#:~:text=Running%20at%20frame%20rates%20much,%2Dbuffered%20modes%2C%20etc
 config.max_fps = 120 --
 
--- Start maximized
-local mux = wezterm.mux
-wezterm.on("gui-startup", function(cmd)
-	local tab, pane, window = mux.spawn_window(cmd or {})
-	window:gui_window():maximize()
-end)
-
 -- Keys -------------------------------------------------------------------------
 
 config.disable_default_key_bindings = true

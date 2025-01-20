@@ -40,6 +40,8 @@ bindkey "^?" backward-delete-char
 bindkey "^[[H" beginning-of-line
 bindkey "^[[F" end-of-line
 bindkey "^[[3~" delete-char
+bindkey -M viins '^P' up-history
+bindkey -M viins '^N' down-history
 
 # Autocompletion setup
 # https://thevaluable.dev/zsh-completion-guide-examples/
@@ -229,6 +231,8 @@ alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias hexyl='hexyl --no-squeezing --character-table ascii'
 alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
 alias history='history -t "%F %T"'
+alias vi='nvim'
+alias vim='nvim'
 
 mkcd() {
     mkdir -p "${1}" && cd "${1}"

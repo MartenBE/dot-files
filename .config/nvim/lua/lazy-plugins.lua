@@ -8,6 +8,7 @@ require("lazy").setup({
 	require("plugins/fzf-lua"), -- Fuzzy finder
 	require("plugins/gitsigns"), -- Show git changes in the gutter
 	require("plugins/indent-blankline"), -- Show indent lines
+    require("plugins/lsp_lines"), -- Show LSP diagnostics in a nicer way
 	require("plugins/lualine"), -- Status line
 	require("plugins/neo-tree"), -- File explorer using tree layout
     require("plugins/neominimap"), -- Minimap
