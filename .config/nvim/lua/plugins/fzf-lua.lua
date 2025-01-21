@@ -5,14 +5,14 @@ return {
         -- Necessary to load the plugin: https://lazy.folke.io/developers
     },
     keys = {
-        { "<leader>sb", "<cmd>FzfLua blines<cr>", mode = "n" },
-        { "<leader>sc", "<cmd>FzfLua files cwd=~/.config/nvim<cr>", mode = "n" },
-        { "<leader>sf", "<cmd>FzfLua files<cr>", mode = "n" },
-        { "<leader>sg", "<cmd>FzfLua live_grep<cr>", mode = "n" },
-        { "<leader>sh", "<cmd>FzfLua oldfiles<cr>", mode = "n" },
-        { "<leader>sk", "<cmd>FzfLua keymaps<cr>", mode = "n" },
-        { "<leader>sp", "<cmd>FzfLua grep_project<cr>", mode = "n" },
-        { "<leader>ss", "<cmd>FzfLua<cr>", mode = "n" }, -- Catch all
+        { "<leader>sb", "<cmd>FzfLua blines<cr>", mode = "n" , desc = "Find in current buffer"},
+        { "<leader>sc", "<cmd>FzfLua files cwd=~/.config/nvim<cr>", mode = "n", desc = "Search files in config path" },
+        { "<leader>sf", "<cmd>FzfLua files<cr>", mode = "n", desc = "Search files" },
+        { "<leader>sg", "<cmd>FzfLua live_grep<cr>", mode = "n", desc = "Find in project" },
+        { "<leader>sh", "<cmd>FzfLua oldfiles<cr>", mode = "n", desc = "Search file history" },
+        { "<leader>sk", "<cmd>FzfLua keymaps<cr>", mode = "n", desc = "Search keymaps" },
+        { "<leader>sp", "<cmd>FzfLua grep_project<cr>", mode = "n", desc = "Find in project (live)" },
+        { "<leader>ss", "<cmd>FzfLua<cr>", mode = "n", desc = "Catch all for fzf" }, -- Catch all
     },
 }
 

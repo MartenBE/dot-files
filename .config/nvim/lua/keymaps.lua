@@ -48,6 +48,6 @@ vim.keymap.set("v", "<leader>c", "gc")
 -- Custom functions
 vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>")
 vim.keymap.set("n", "<leader>o", "<cmd>lua occur()<cr>")
-vim.keymap.set("n", "<leader>tt", "<cmd>lua ToggleLightDarkTheme()<cr>")
+vim.keymap.set("n", "<leader>th", "<cmd>lua ToggleLightDarkTheme()<cr>")
 
 -- Plugin keymaps are specified in the plugin configuration files with the `key` key.
