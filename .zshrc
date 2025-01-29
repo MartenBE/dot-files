@@ -132,8 +132,8 @@ export FZF_DEFAULT_OPTS="--no-height --reverse"
 #
 # 5x definition of command:
 # - Using it as a command
-# - Ctrl+T
-# - Alt+C
+# - Ctrl+T # files or directories
+# - Alt+C # change directory
 # - cat **<Tab> # files and directories
 # - cd **<Tab> # directories
 

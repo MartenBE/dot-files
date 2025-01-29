@@ -1,4 +1,5 @@
 require("lazy").setup({
+    require("plugins/better-escape"), -- Better escape
 	require("plugins/bufferline"), -- Status line for buffers
 	require("plugins/blink"), -- Autocompletion menu
 	require("plugins/conform"), -- Formating
