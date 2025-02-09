@@ -41,6 +41,7 @@ sudo dnf --assumeyes install \
     jetbrains-mono-fonts \
     jq \
     kamoso \
+    keyd \
     keepassxc \
     lm_sensors \
     lnav \
