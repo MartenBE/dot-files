@@ -214,7 +214,7 @@ export PYTHONSTARTUP="${HOME}/.config/python/startup.py"
 
 alias cat='bat'
 alias ls='ls --color=auto'
-alias eza='eza --all --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status'
+alias eza='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status'
 alias ll='eza --all' # Second --all gives additional info
 alias tree='eza --tree'
 # alias ll='ls --all --human-readable -l --indicator-style=slash --hide-control-chars -v'

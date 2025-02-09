@@ -1,15 +1,16 @@
 require("lazy").setup({
-    require("plugins/better-escape"), -- Better escape
+    require("plugins/better-escape"), -- Better escape using `jj`
 	require("plugins/bufferline"), -- Status line for buffers
 	require("plugins/blink"), -- Autocompletion menu
-	require("plugins/conform"), -- Formating
-	require("plugins/copilot"), -- Autocompletion using GitHub Copilot
+    require("plugins/coerce"), -- Switch between camelCase, PascalCase, snake_case, kebab-case, ...
+	require("plugins/conform"), -- Formatting
+	require("plugins/copilot"), -- Autocompletion and chat using GitHub Copilot
 	require("plugins/editorconfig"), -- EditorConfig support
 	require("plugins/fidget"), -- Show information about LSP, ... in the lower right corner
 	require("plugins/fzf-lua"), -- Fuzzy finder
 	require("plugins/gitsigns"), -- Show git changes in the gutter
 	require("plugins/indent-blankline"), -- Show indent lines
-    require("plugins/lsp_lines"), -- Show LSP diagnostics in a nicer way
+    require("plugins/lorem"), -- Insert lorem ipsum text
 	require("plugins/lualine"), -- Status line
 	require("plugins/neo-tree"), -- File explorer using tree layout
     require("plugins/neominimap"), -- Minimap
@@ -27,6 +28,7 @@ require("lazy").setup({
 	require("plugins/smear-cursor"), -- Animate cursor movement
 	require("plugins/todo-comments"), -- Highlight TODO, FIXME, ...
 	require("plugins/vim-dirtytalk"), -- Add various words to the spell checking dictionary
+    require("plugins/vim-illuminate"), -- Highlight all instances of the word under the cursor
 	require("plugins/virt-column"), -- Show a vertical line at position 80 ...
     require("plugins/visimatch"), -- Highlight text matching selection like VSCode
 	require("plugins/vscode"), -- VSCode theme

@@ -7,12 +7,6 @@
 -- o: works in operator pending mode.
 -- silent: prevents displaying the sequence of keys executed
 
--- TIP: Disable arrow keys in normal mode
--- vim.keymap.set("n", "<left>", "<cmd>echo "Use h to move!"<cr>")
--- vim.keymap.set("n", "<right>", "<cmd>echo "Use l to move!"<cr>")
--- vim.keymap.set("n", "<up>", "<cmd>echo "Use k to move!"<cr>")
--- vim.keymap.set("n", "<down>", "<cmd>echo "Use j to move!"<cr>")
-
 -- Don't set insert mode keybindings with leader as this will introduce delays when typing, especially if the leader key is space.
 -- If this happens, check the offending keymap with `:verbose imap <leader>`
 -- https://www.reddit.com/r/neovim/comments/y12zjk/when_setting_space_as_leader_then_there_is_a/
@@ -40,10 +34,6 @@ vim.keymap.set("n", "q", "<Nop>") -- Remove original recording map
 -- vim.keymap.set("i", "<Tab>", "<C-t>")
 -- vim.keymap.set("n", "<Tab>", ">>")
 -- vim.keymap.set("v", "<Tab>", ">gv")
---
--- Comments
-vim.keymap.set("n", "<leader>cc", "gcc")
-vim.keymap.set("v", "<leader>c", "gc")
 
 -- Custom functions
 vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>")
