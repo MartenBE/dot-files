@@ -23,7 +23,7 @@ return {
 	},
 	-- See Commands section for default commands if you want to lazy load on them
 	keys = {
-		{ "<leader>ta", "<cmd>CopilotChatToggle<cr>", mode = "n", desc = "Toggle copilotChat" },
+		{ "<leader>ta", "<cmd>CopilotChatToggle<cr>", mode = { "n", "v" }, desc = "Toggle copilotChat" },
 		-- Explain: Write an explanation for the selected code as paragraphs of text
 		{ "<leader>ae", "<cmd>CopilotChatExplain<cr>", mode = "v", desc = "CopilotChat: explain code" },
 		-- Review: Review the selected code

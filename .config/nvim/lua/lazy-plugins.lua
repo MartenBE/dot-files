@@ -5,6 +5,7 @@ require("lazy").setup({
     require("plugins/coerce"), -- Switch between camelCase, PascalCase, snake_case, kebab-case, ...
 	require("plugins/conform"), -- Formatting
 	require("plugins/copilot"), -- Autocompletion and chat using GitHub Copilot
+    require("plugins/diffview"), -- Show git diffs
 	require("plugins/editorconfig"), -- EditorConfig support
 	require("plugins/fidget"), -- Show information about LSP, ... in the lower right corner
 	require("plugins/fzf-lua"), -- Fuzzy finder

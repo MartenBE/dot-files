@@ -23,13 +23,13 @@ sudo dnf --assumeyes install \
     fastfetch \
     fd-find \
     filezilla \
+    fira-code-fonts \
     firefox \
     foliate \
     fzf \
     gcc \
     g++ \
     git \
-    git-delta \
     git-lfs \
     gromit-mpx \
     hexyl \

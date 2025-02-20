@@ -17,13 +17,13 @@ vim.keymap.set("n", "<right>", '<cmd>echo "Don\'t use the arrow keys, use l to m
 vim.keymap.set("n", "<up>", '<cmd>echo "Don\'t use the arrow keys, use k to move!"<cr>')
 vim.keymap.set("n", "<down>", '<cmd>echo "Don\'t use the arrow keys, use j to move!"<cr>')
 
-vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>") -- Removes search highlight for current search
-vim.keymap.set("n", "<leader><tab>", "<cmd>bn<cr>") -- Switch to next buffer
-vim.keymap.set("n", "<leader>cw", "g<C-g>") -- Count words in buffer
-vim.keymap.set("n", "<leader>q", "q") -- Remap recording
-vim.keymap.set("n", "<leader>ws", "<cmd>set list!<cr>") -- Toggle view whitespace
-vim.keymap.set("n", "<leader>ww", "<cmd>set wrap!<cr>") -- Toggle word wrap
-vim.keymap.set("n", "q", "<Nop>") -- Remove original recording map
+vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
+vim.keymap.set("n", "<leader><tab>", "<cmd>bn<cr>", { desc = "Switch to next buffer" })
+vim.keymap.set("n", "<leader>cw", "g<C-g>", { desc = "Count words in buffer" })
+vim.keymap.set("n", "<leader>q", "q", { desc = "Remap recording" })
+vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
+vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
+vim.keymap.set("n", "q", "<Nop>", { desc = "Remove original recording map" })
 
 -- -- Indentation
 -- ---- Indent
@@ -36,8 +36,7 @@ vim.keymap.set("n", "q", "<Nop>") -- Remove original recording map
 -- vim.keymap.set("v", "<Tab>", ">gv")
 
 -- Custom functions
-vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>")
-vim.keymap.set("n", "<leader>o", "<cmd>lua occur()<cr>")
-vim.keymap.set("n", "<leader>th", "<cmd>lua ToggleLightDarkTheme()<cr>")
+vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })
+vim.keymap.set("n", "<leader>th", "<cmd>lua ToggleLightDarkTheme()<cr>", { desc = "Toggle light/dark theme" })
 
 -- Plugin keymaps are specified in the plugin configuration files with the `key` key.

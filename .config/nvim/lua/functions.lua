@@ -39,26 +39,6 @@ function draw_horizontal_rule(char, endcolumn)
     vim.api.nvim_set_current_line(line .. string.rep(char, amount_char))
 end
 
-function occur()
-    local regexp = vim.fn.input("List lines matching regexp: ")
-
-    -- Clear the quickfix list before populating it
-    vim.fn.setqflist({}, "r")
-
-    -- Search the buffer and populate the quickfix list manually
-    local line_num = 1
-    local bufnr = vim.api.nvim_get_current_buf()
-    for _, line in ipairs(vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)) do
-        if line:match(regexp) then
-            vim.fn.setqflist({{ bufnr = bufnr, lnum = line_num, text = line }}, "a")
-        end
-        line_num = line_num + 1
-    end
-
-    -- Open the quickfix list
-    vim.cmd("copen")
-end
-
 function ToggleLightDarkTheme()
     if vim.opt.background:get() == "dark" then
         require("vscode").load("light")

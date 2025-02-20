@@ -4,61 +4,19 @@
 [alias]
     tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(dim green)(%cr)%Creset %C(blue)%an%Creset' --graph
     diffword = diff --color-words
-
-[core]
-    pager = delta || less -FRX
+    nvimdiff = "!nvim -c \"DiffviewOpen\""
 
 [commit]
     gpgsign = false
 
-[delta]
-    ;;; color-words
-    ; Default colors: https://github.com/dandavison/delta/blob/main/src/color.rs
-
-    color-blue = "#0000ff"
-    color-darkblue = "#0000ff"
-    color-darkgreen = "#002800"
-    color-darkred = "#3f0001"
-    color-green = "#00ff00"
-    color-red = "#ff0000"
-
-    ;;; Settings
-    ; Options: https://dandavison.github.io/delta/full---help-output.html
-
-    hunk-header-decoration-style = darkblue box
-    ; keep-plus-minus-markers = true
-    line-numbers = true
-    line-numbers-left-style = gray
-    line-numbers-minus-style = color-red
-    line-numbers-plus-style = color-green
-    line-numbers-right-style = gray
-    line-numbers-zero-style = gray
-    map-styles = \
-        bold purple => violet color-darkred, \
-        bold cyan => cyan color-darkgreen, \
-        bold blue => mediumpurple color-darkred
-    navigate = true
-    minus-emph-style = color-red bold auto
-    minus-style = color-red auto
-    plus-emph-style = color-green bold auto
-    plus-style = color-green auto
-    ; syntax-theme = "Visual Studio Dark+"
-    syntax-theme = none
-    ; zero-style = auto
-    ; hunk-header-style = omit-code-fragment
-
 [diff]
     algorithm = histogram
-    colorMoved = default
 
 [help]
     autocorrect = prompt
 
 [init]
-	defaultBranch = main
-
-[interactive]
-    diffFilter = delta --color-only
+    defaultBranch = main
 
 [merge]
     conflictstyle = diff3
@@ -68,12 +26,12 @@
     rebase = false
 
 [user]
-	email = martijn.saelens@protonmail.com
-	name = Martijn Saelens
+    email = martijn.saelens@protonmail.com
+    name = Martijn Saelens
     signingkey = 9407ED0C99F39F80
 
 [filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true

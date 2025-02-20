@@ -7,11 +7,14 @@ config.color_scheme = "SpaceGray Eighties"
 config.colors = {
 	-- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
 	foreground = "#cccccc",
-    background = "#1f1f1f",
+	background = "#1f1f1f",
 }
 
-config.font_size = 12.0
-config.font = wezterm.font("JetBrains Mono")
+-- config.font_size = 12.0
+-- config.font = wezterm.font("JetBrains Mono")
+
+config.font_size = 12.5
+config.font = wezterm.font("Fira Code")
 
 config.enable_scroll_bar = true
 
@@ -34,11 +37,12 @@ config.keys = {
 	-- Panes
 	{ key = "v", mods = "LEADER", action = wezterm.action.SplitVertical },
 	{ key = "s", mods = "LEADER", action = wezterm.action.SplitHorizontal },
-	{ key = "x", mods = "LEADER", action = wezterm.action({ CloseCurrentPane = { confirm = true } }) },
+	{ key = "c", mods = "LEADER", action = wezterm.action({ CloseCurrentPane = { confirm = true } }) },
 	{ key = "h", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Left") },
 	{ key = "j", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Down") },
 	{ key = "k", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Up") },
 	{ key = "l", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Right") },
+	{ key = "w", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Next") },
 	-- Resize font
 	{ key = "+", mods = "CTRL", action = wezterm.action.IncreaseFontSize },
 	{ key = "-", mods = "CTRL", action = wezterm.action.DecreaseFontSize },
