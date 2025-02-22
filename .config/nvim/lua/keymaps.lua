@@ -11,12 +11,6 @@
 -- If this happens, check the offending keymap with `:verbose imap <leader>`
 -- https://www.reddit.com/r/neovim/comments/y12zjk/when_setting_space_as_leader_then_there_is_a/
 
--- Disable arrow keys in normal mode
-vim.keymap.set("n", "<left>", '<cmd>echo "Don\'t use the arrow keys, use h to move!"<cr>')
-vim.keymap.set("n", "<right>", '<cmd>echo "Don\'t use the arrow keys, use l to move!"<cr>')
-vim.keymap.set("n", "<up>", '<cmd>echo "Don\'t use the arrow keys, use k to move!"<cr>')
-vim.keymap.set("n", "<down>", '<cmd>echo "Don\'t use the arrow keys, use j to move!"<cr>')
-
 vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
 vim.keymap.set("n", "<leader><tab>", "<cmd>bn<cr>", { desc = "Switch to next buffer" })
 vim.keymap.set("n", "<leader>cw", "g<C-g>", { desc = "Count words in buffer" })

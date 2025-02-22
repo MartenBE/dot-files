@@ -11,6 +11,7 @@ require("lazy").setup({
     require("plugins/fidget"), -- Show information about LSP, ... in the lower right corner
     require("plugins/fzf-lua"), -- Fuzzy finder
     require("plugins/gitsigns"), -- Show git changes in the gutter
+    require("plugins/hardtime"), -- Force good vim habbits
     require("plugins/indent-blankline"), -- Show indent lines
     require("plugins/lorem"), -- Insert lorem ipsum text
     require("plugins/lualine"), -- Status line
@@ -27,8 +28,10 @@ require("lazy").setup({
     require("plugins/nvim-ts-autotag"), -- Automatically close HTML tags
     require("plugins/oil"), -- File explorer
     require("plugins/peek"), -- Open markdown preview like VSCode
+    -- require("plugins/precognition"), -- Show vim motions hints
     require("plugins/smear-cursor"), -- Animate cursor movement
     require("plugins/todo-comments"), -- Highlight TODO, FIXME, ...
+    require("plugins/treesj"), -- Split/join lines with treesitter
     require("plugins/vim-dirtytalk"), -- Add various words to the spell checking dictionary
     require("plugins/vim-illuminate"), -- Highlight all instances of the word under the cursor
     require("plugins/virt-column"), -- Show a vertical line at position 80 ...
