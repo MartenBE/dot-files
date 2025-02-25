@@ -17,6 +17,6 @@ return {
 		},
 	},
 	keys = {
-		{ "<leader>tr", "<cmd>Neotree toggle reveal<cr>", mode = "n" },
+		{ "<leader>tr", "<cmd>Neotree toggle reveal<cr>", mode = "n", desc = "Toggle file tree" },
 	},
 }
