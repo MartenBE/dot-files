@@ -2,6 +2,7 @@ return {
 	"m4xshen/hardtime.nvim",
 	dependencies = { "MunifTanjim/nui.nvim" },
 	opts = {
-		disabled_filetypes = { "qf", "netrw", "NvimTree", "lazy", "mason", "oil" },
+        disable_mouse = false,
+		disabled_filetypes = { "qf", "netrw", "NvimTree", "lazy", "mason", "oil", "neo-tree" },
 	},
 }

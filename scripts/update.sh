@@ -71,6 +71,7 @@ then
     echo "Updated mason registries"
     echo
     nvim --headless -c "MasonToolsUpdateSync" -c 'qa'
+    echo # Newline necessary
     echo "Updated mason tools"
     echo
 else
