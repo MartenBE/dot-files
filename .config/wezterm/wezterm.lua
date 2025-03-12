@@ -3,12 +3,20 @@ local config = wezterm.config_builder()
 
 -- GUI --------------------------------------------------------------------------
 
-config.color_scheme = "SpaceGray Eighties"
-config.colors = {
+local light_theme = "AtomOneLight"
+local light_colors = {
+    foreground = "#000000",
+    background = "#ffffff"
+}
+local dark_theme = "SpaceGray Eighties"
+local dark_colors = {
 	-- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
 	foreground = "#cccccc",
 	background = "#1f1f1f",
 }
+
+config.color_scheme = dark_theme
+config.colors = dark_colors
 
 -- config.font_size = 12.0
 -- config.font = wezterm.font("JetBrains Mono")
@@ -21,6 +29,21 @@ config.enable_scroll_bar = true
 -- https://github.com/wez/wezterm/issues/6334
 -- https://blurbusters.com/faq/benefits-of-frame-rate-above-refresh-rate/#:~:text=Running%20at%20frame%20rates%20much,%2Dbuffered%20modes%2C%20etc
 config.max_fps = 120 --
+
+-- Functions --------------------------------------------------------------------
+
+-- Custom event to toggle color scheme. Fire it `config.keys`.
+wezterm.on("toggle-color-scheme", function(window, pane)
+	local overrides = window:get_config_overrides() or {}
+	if overrides.color_scheme == light_theme then
+		overrides.color_scheme = dark_theme
+		overrides.colors = dark_colors
+	else
+		overrides.color_scheme = light_theme
+		overrides.colors = light_colors
+	end
+	window:set_config_overrides(overrides)
+end)
 
 -- Keys -------------------------------------------------------------------------
 
@@ -72,6 +95,7 @@ config.keys = {
 	{ key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
+	{ key = "l", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
 }
 
 -- TODO: https://github.com/wez/wezterm/issues/6256
