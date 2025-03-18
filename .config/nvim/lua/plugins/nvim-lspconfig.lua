@@ -67,7 +67,7 @@ return {
 				vim.keymap.set("n", "<leader>D", fzf_lua.lsp_typedefs, { desc = "Type [D]efinition" })
 
 				-- Rename the variable under the cursor
-				vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "[R]e[n]ame" })
+				vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { desc = "[R]ename" })
 
 				-- Execute a code action
 				vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })

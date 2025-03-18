@@ -58,6 +58,7 @@ sudo dnf --assumeyes install \
     pre-commit \
     python3-neovim \
     python3-pip \
+    qalculate \
     ripgrep \
     shellcheck \
     speedtest-cli \
@@ -104,7 +105,7 @@ flatpak install flathub \
     org.videolan.VLC \
     im.riot.Riot \
     io.missioncenter.MissionCenter \
-    org.videolan.VLC \
+    com.github.dynobo.normcap \
 
 # Copr
 

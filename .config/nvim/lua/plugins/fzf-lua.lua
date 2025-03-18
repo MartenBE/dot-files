@@ -11,7 +11,7 @@ return {
 		{ "<leader>sh", "<cmd>FzfLua oldfiles<cr>", mode = "n", desc = "Search file history" },
 		{ "<leader>sk", "<cmd>FzfLua keymaps<cr>", mode = "n", desc = "Search keymaps" },
 		{ "<leader>sl", "<cmd>FzfLua lines<cr>", mode = "n", desc = "Search in open buffer" },
-		{ "<leader>sp", "<cmd>FzfLua grep_project<cr>", mode = "n", desc = "Search in project" },
+		{ "<leader>sp", "<cmd>FzfLua live_grep<cr>", mode = "n", desc = "Search in project" },
 		{ "<leader>ss", "<cmd>FzfLua<cr>", mode = "n", desc = "Catch all for fzf" },
 	},
 }
