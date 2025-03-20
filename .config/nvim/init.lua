@@ -12,6 +12,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 require("options")
+require("diagnostics")
 
 -- Download if necessary and execute lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
