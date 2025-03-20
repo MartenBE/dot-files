@@ -42,27 +42,36 @@ vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better compl
 vim.opt.autoread = true -- Automatically reload files when changed outside of vim
 vim.opt.inccommand = "split" -- Show live preview of substitution
 
-local signs = {
-  { name = "DiagnosticSignError", icon = "", severity = "ERROR" },
-  { name = "DiagnosticSignWarn", icon = "", severity = "WARN" },
-  { name = "DiagnosticSignHint", icon = "󰌵", severity = "HINT" },
-  { name = "DiagnosticSignInfo", icon = "", severity = "INFO" },
+local diagnostic_signs = {
+	[vim.diagnostic.severity.ERROR] = "",
+	[vim.diagnostic.severity.WARN] = "",
+	[vim.diagnostic.severity.INFO] = "",
+	[vim.diagnostic.severity.HINT] = "󰌵",
 }
 
--- Signs for gutter and create lookup table for virtual text
-local severity_lookup = {}
-for _, sign in ipairs(signs) do
-  vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.icon, numhl = "" })
-  severity_lookup[sign.severity] = sign.icon
+function diagnostic_format(diagnostic)
+	return string.format(
+		"%s %s (%s): %s",
+		diagnostic_signs[diagnostic.severity],
+		diagnostic.source,
+		diagnostic.code,
+		diagnostic.message
+	)
 end
 
--- Signs for virtual text
-vim.diagnostic.config {
-  virtual_text = {
-    prefix = function(diagnostic)
-      local severity = vim.diagnostic.severity[diagnostic.severity]
-      return severity_lookup[severity]
-    end,
-  },
-}
-
+vim.diagnostic.config({
+	virtual_text = {
+		spacing = 4,
+		prefix = "",
+		format = diagnostic_format,
+	},
+	signs = {
+		text = diagnostic_signs,
+	},
+	virtual_lines = {
+		current_line = true,
+		format = diagnostic_format,
+	},
+	underline = true,
+	severity_sort = true,
+})

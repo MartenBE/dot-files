@@ -52,25 +52,16 @@ return {
 				fzf_lua = require("fzf-lua")
 
 				-- Jump to the definition of the word under your cursor
-				vim.keymap.set("n", "gd", fzf_lua.lsp_definitions, { desc = "[G]oto [D]efinition" })
+				vim.keymap.set("n", "grd", fzf_lua.lsp_definitions, { desc = "[G]oto [D]efinition" })
 
 				-- Goto Declaration (this is distinct from Goto Definition)
-				vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "[G]oto [D]eclaration" })
+				vim.keymap.set("n", "grd", vim.lsp.buf.declaration, { desc = "[G]oto [D]eclaration" })
 
 				-- Find references for the word under your cursor
-				vim.keymap.set("n", "gr", fzf_lua.lsp_references, { desc = "[G]oto [R]eferences" })
+				vim.keymap.set("n", "grr", fzf_lua.lsp_references, { desc = "[G]oto [R]eferences" })
 
 				-- Jump to the implementation of the word under your cursor
-				vim.keymap.set("n", "gI", fzf_lua.lsp_implementations, { desc = "[G]oto [I]mplementation" })
-
-				-- Jump to the type definition of the word under your cursor
-				vim.keymap.set("n", "<leader>D", fzf_lua.lsp_typedefs, { desc = "Type [D]efinition" })
-
-				-- Rename the variable under the cursor
-				vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { desc = "[R]ename" })
-
-				-- Execute a code action
-				vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })
+				vim.keymap.set("n", "gri", fzf_lua.lsp_implementations, { desc = "[G]oto [I]mplementation" })
 			end,
 		})
 
