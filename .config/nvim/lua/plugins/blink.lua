@@ -10,11 +10,11 @@ return {
 		},
 		completion = {
 			menu = {
-				border = "single",
+				border = "rounded",
 			},
 			documentation = {
 				window = {
-					border = "single",
+					border = "rounded",
 				},
 			},
 		},
@@ -22,7 +22,7 @@ return {
 		signature = {
 			enabled = true,
 			window = {
-				border = "single",
+				border = "rounded",
 			},
 		},
 	},
