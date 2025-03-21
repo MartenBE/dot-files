@@ -8,14 +8,22 @@ return {
 			use_nvim_cmp_as_default = true,
 			nerd_font_variant = "mono",
 		},
+		completion = {
+			menu = {
+				border = "single",
+			},
+			documentation = {
+				window = {
+					border = "single",
+				},
+			},
+		},
 		-- Experimental: https://cmp.saghen.dev/configuration/signature.html
 		signature = {
 			enabled = true,
-			-- {
-			-- 	window = {
-			-- 		show_documentation = false, -- Only show signature, not documentation
-			-- 	},
-			-- },
+			window = {
+				border = "single",
+			},
 		},
 	},
 }
