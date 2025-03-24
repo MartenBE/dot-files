@@ -1,12 +1,13 @@
 local wezterm = require("wezterm")
+local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
 local config = wezterm.config_builder()
 
 -- GUI --------------------------------------------------------------------------
 
 local light_theme = "AtomOneLight"
 local light_colors = {
-    foreground = "#000000",
-    background = "#ffffff"
+	foreground = "#000000",
+	background = "#ffffff",
 }
 local dark_theme = "SpaceGray Eighties"
 local dark_colors = {
@@ -45,6 +46,24 @@ wezterm.on("toggle-color-scheme", function(window, pane)
 	window:set_config_overrides(overrides)
 end)
 
+-- Smart splits (neovim) --------------------------------------------------------
+
+smart_splits.apply_to_config(config, {
+	-- the default config is here, if you'd like to use the default keys,
+	-- you can omit this configuration table parameter and just use
+	-- smart_splits.apply_to_config(config)
+
+	-- directional keys to use in order of: left, down, up, right
+	direction_keys = { "h", "j", "k", "l" },
+	-- modifier keys to combine with direction_keys
+	modifiers = {
+		move = "CTRL", -- modifier to use for pane movement, e.g. CTRL+h to move left
+		resize = "META", -- modifier to use for pane resize, e.g. META+h to resize to the left
+	},
+	-- log level to use: info, warn, error
+	log_level = "info",
+})
+
 -- Keys -------------------------------------------------------------------------
 
 config.disable_default_key_bindings = true
@@ -61,10 +80,10 @@ config.keys = {
 	{ key = "v", mods = "LEADER", action = wezterm.action.SplitVertical },
 	{ key = "s", mods = "LEADER", action = wezterm.action.SplitHorizontal },
 	{ key = "c", mods = "LEADER", action = wezterm.action({ CloseCurrentPane = { confirm = true } }) },
-	{ key = "h", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Left") },
-	{ key = "j", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Down") },
-	{ key = "k", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Up") },
-	{ key = "l", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Right") },
+	{ key = "h", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Left") },
+	{ key = "j", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Down") },
+	{ key = "k", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Up") },
+	{ key = "l", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Right") },
 	{ key = "w", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Next") },
 	-- Resize font
 	{ key = "+", mods = "CTRL", action = wezterm.action.IncreaseFontSize },
@@ -91,13 +110,11 @@ config.keys = {
 	{ key = "8", mods = "LEADER", action = wezterm.action({ ActivateTab = 7 }) },
 	{ key = "9", mods = "LEADER", action = wezterm.action({ ActivateTab = -1 }) },
 	-- Other
-	{ key = "F1", mods = "LEADER", action = wezterm.action.ActivateCommandPalette },
+	{ key = "F1", action = wezterm.action.ActivateCommandPalette },
 	{ key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
-	{ key = "l", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
+	{ key = "-", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
 }
-
--- TODO: https://github.com/wez/wezterm/issues/6256
 
 return config

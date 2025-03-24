@@ -17,6 +17,10 @@ vim.keymap.set("n", "<leader>q", "q", { desc = "Remap recording" })
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
 vim.keymap.set("n", "q", "<Nop>", { desc = "Remove original recording map" })
+vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
+vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
+vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
+vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
 -- Custom functions
 vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })

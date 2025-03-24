@@ -5,7 +5,7 @@ require("lazy").setup({
 	require("plugins/coerce"), -- Switch between camelCase, PascalCase, snake_case, kebab-case, ...
 	require("plugins/conform"), -- Formatting
 	require("plugins/copilot"), -- Autocompletion and chat using GitHub Copilot
-    require("plugins/csvview"), -- Edit CSV  files more visually
+	require("plugins/csvview"), -- Edit CSV  files more visually
 	require("plugins/diffview"), -- Show git diffs
 	require("plugins/fidget"), -- Show information about LSP, ... in the lower right corner
 	require("plugins/fzf-lua"), -- Fuzzy finder
@@ -27,6 +27,7 @@ require("lazy").setup({
 	require("plugins/oil"), -- File explorer
 	-- require("plugins/precognition"), -- Show vim motions hints
 	require("plugins/smear-cursor"), -- Animate cursor movement
+	require("plugins/smart-splits"), -- Smart splits
 	require("plugins/todo-comments"), -- Highlight TODO, FIXME, ...
 	require("plugins/treesj"), -- Split/join lines with treesitter
 	require("plugins/vim-dirtytalk"), -- Add various words to the spell checking dictionary
