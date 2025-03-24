@@ -88,4 +88,13 @@ else
 fi
 echo
 
+echo "=== Podman ================================================================="
+if command -v podman &> /dev/null
+then
+    podman auto-update
+else
+    echo "Podman is not installed"
+fi
+echo
+
 echo "Done ..."
