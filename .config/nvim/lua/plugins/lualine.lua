@@ -3,14 +3,13 @@ return {
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 		"Mofiqul/vscode.nvim",
-		"AndreM222/copilot-lualine",
 	},
 	opts = {
 		options = {
 			theme = "vscode",
-			component_separators = { left = "", right = "" },
+			-- component_separators = { left = "", right = "" },
 			section_separators = { left = "", right = "" },
-			-- component_separators = { left = "", right = "" },
+			component_separators = { left = "", right = "" },
 			-- section_separators = { left = "", right = "" },
 		},
 		sections = {
@@ -40,6 +39,7 @@ return {
 				{ "copilot" },
 				{
 					"lsp_status",
+					icon = "",
 					symbols = {
 						separator = "+",
 					},
