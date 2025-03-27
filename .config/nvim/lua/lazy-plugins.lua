@@ -1,6 +1,5 @@
 require("lazy").setup({
 	require("plugins/better-escape"), -- Better escape using `jj`
-	require("plugins/bufferline"), -- Status line for buffers
 	require("plugins/blink"), -- Autocompletion menu
 	require("plugins/coerce"), -- Switch between camelCase, PascalCase, snake_case, kebab-case, ...
 	require("plugins/conform"), -- Formatting

@@ -39,4 +39,4 @@ vim.o.wildmode = "longest:full,full" -- Find longest common subsequence for vim 
 vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
 vim.o.autoread = true -- Automatically reload files when changed outside of vim
 vim.o.inccommand = "split" -- Show live preview of substitution
--- TODO: vim.o.winborder = "rounded" -- Use rounded borders
+vim.o.winborder = "rounded" -- Use rounded borders
