@@ -18,20 +18,21 @@ vim.o.shiftwidth = amount_spaces_indentation -- Control how many columns text is
 vim.o.expandtab = true -- Hitting Tab in insert mode will produce the appropriate number of spaces
 vim.o.list = false -- Do not show whitespace characters by default
 vim.opt.listchars = { -- TODO: Change to `vim.o.listchars` when https://github.com/neovim/neovim/issues/20107
-	tab = "» ",
-	space = "•",
-	trail = "•",
-	eol = "¶",
-	nbsp = "␣",
-	extends = "⟩",
-	precedes = "⟨",
+    tab = "» ",
+    lead = "•",
+    space = "•",
+    trail = "•",
+    eol = "↲",
+    nbsp = "␣",
+    extends = "⟩",
+    precedes = "⟨",
 } -- Symbols to show instead of whitespace characters
 vim.o.ignorecase = true -- Ignore case by default
 vim.o.smartcase = true -- Make search case sensitive only if it contains uppercase letters
 vim.o.splitbelow = true -- Open new split panes to bottom
 vim.o.splitright = true -- Open new split panes to right
 vim.schedule(function()
-	vim.o.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim
+    vim.o.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim
 end) --  Schedule the setting after `UiEnter` because it can increase startup-time.
 vim.o.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 vim.o.wildignorecase = true -- Ignore case when autocompleting vim commands
@@ -39,4 +40,8 @@ vim.o.wildmode = "longest:full,full" -- Find longest common subsequence for vim 
 vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
 vim.o.autoread = true -- Automatically reload files when changed outside of vim
 vim.o.inccommand = "split" -- Show live preview of substitution
-vim.o.winborder = "rounded" -- Use rounded borders
+if vim.fn.executable("rg") then
+    vim.o.grepprg = "rg --vimgrep --hidden --smart-case" -- Use ripgrep for grepping
+    vim.o.grepformat = "%f:%l:%c:%m" -- Ripgrep format: file:line:column:message
+end
+vim.o.winborder = "single" -- Default borders

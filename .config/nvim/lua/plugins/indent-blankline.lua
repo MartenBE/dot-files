@@ -1,6 +1,6 @@
 -- Must come **after** the colorscheme!
--- https://github.com/lukas-reineke/indent-blankline.nvim/issues/725
 -- https://github.com/Mofiqul/vscode.nvim/issues/152
+-- Find more char examples at `:h. ibl.config.indent.char`
 
 return {
     "lukas-reineke/indent-blankline.nvim",
@@ -8,10 +8,12 @@ return {
     main = "ibl",
     opts = {
         indent = {
-            char = "│",
+            char = "▏",
             highlight = { "IndentBlanklineChar" }
         },
         scope = {
+            char = "▎",
+            show_exact_scope = true,
             highlight = { "IndentBlanklineContextChar" }
         },
     },
