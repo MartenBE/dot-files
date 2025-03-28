@@ -13,7 +13,6 @@
 
 vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
 vim.keymap.set("n", "<leader>cw", "g<C-g>", { desc = "Count words in buffer" })
-vim.keymap.set("n", "<leader>q", "q", { desc = "Remap recording" })
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
 vim.keymap.set("n", "q", "<Nop>", { desc = "Remove original recording map" })

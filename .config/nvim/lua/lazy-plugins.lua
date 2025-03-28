@@ -23,6 +23,7 @@ require("lazy").setup({
     require("plugins/nvim-treesitter"), -- Syntax highlighting, ... using treesitter
     require("plugins/oil"), -- File explorer
     -- require("plugins/precognition"), -- Show vim motions hints
+    require("plugins/quicker"), -- Better quickfix list
     require("plugins/smear-cursor"), -- Animate cursor movement
     require("plugins/smart-splits"), -- Smart splits
     require("plugins/todo-comments"), -- Highlight TODO, FIXME, ...
