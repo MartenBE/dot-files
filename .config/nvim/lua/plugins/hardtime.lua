@@ -3,6 +3,6 @@ return {
 	dependencies = { "MunifTanjim/nui.nvim" },
 	opts = {
         disable_mouse = false,
-		disabled_filetypes = { "qf", "netrw", "NvimTree", "lazy", "mason", "oil", "neo-tree" },
+        restriction_mode = "hint",
 	},
 }
