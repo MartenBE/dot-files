@@ -7,14 +7,21 @@ return {
     opts = {
         options = {
             theme = "vscode",
-            -- component_separators = { left = "", right = "" },
-            section_separators = { left = "", right = "" },
-            component_separators = { left = "", right = "" },
-            -- section_separators = { left = "", right = "" },
+            section_separators = {
+                left = POWERLINE_SYMBOLS.divider_left_full,
+                right = POWERLINE_SYMBOLS.divider_right_full,
+            },
+            component_separators = {
+                left = "",
+                right = "",
+            },
         },
         sections = {
             lualine_a = {
-                { "mode" },
+                {
+                    "mode",
+                    { "branch", icon = { "x", color = { fg = "green" } } },
+                },
             },
             lualine_b = {
                 { "branch" },

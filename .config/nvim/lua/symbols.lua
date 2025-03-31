@@ -1,27 +1,37 @@
 -- https://unicodeplus.com/search
+-- https://unicode.party/
 -- https://www.nerdfonts.com/cheat-sheet
 -- https://github.com/ryanoasis/nerd-fonts/wiki/Glyph-Sets-and-Code-Points
+-- Use `ga` to get the unicode codepoint of a character
+
+POWERLINE_SYMBOLS = {
+    divider_left_full = "", -- nf-pl-left_hard_divider
+    divider_left_half = "", -- nf-pl-left_soft_divider
+    divider_right_full = "", -- nf-pl-right_hard_divider
+    divider_right_half = "", -- nf-pl-right_soft_divider
+    git_branch = "", -- nf-pl-git_branch
+}
 
 FILE_SYMBOLS = {
     alternate_file = "⮂",
     modified = "●",
-    folder = "",
-    folder_open = "",
-    folder_empty = "",
-    readonly = "󰌾",
+    folder = "", -- nf-fa-folder
+    folder_open = "", -- nf-fa-folder_open
+    folder_empty = "", -- nf-fa-folder_o
+    readonly = "󰌾", -- nf-md-lock, unicode alternative: 🔒(U+1F512) or 🚫 (U+1F6AB) or ⛔ (U+26D4)
 }
 
 OS_SYMBOLS = {
-    linux = "",
-    windows = "",
-    mac = "",
+    linux = "", -- nf-dev-linux
+    windows = "", -- nf-dev-windows
+    mac = "", -- nf-dev-apple
 }
 
 DIAGNOSTIC_SYMBOLS = {
-    error = "",
-    warning = "",
-    info = "",
-    hint = "󰌵",
+    error = "󰅙", -- nf-md-close_circle, unicode alternative: ❌(U+274C)
+    warning = "", -- nf-fa-warning, unicode alternative: ⚠️(U+26A0)
+    info = "", -- nf-fa-info_circle, unicode alternative: ℹ️(U+2139)
+    hint = "󰌵", -- nf-md-lightbulb, unicode alternative: 💡(U+1F4A1)
 }
 
 GIT_SYMBOLS = {
@@ -30,8 +40,8 @@ GIT_SYMBOLS = {
     deleted = "-",
     renamed = "➝",
     untracked = "?",
-    ignored = "󰈉",
-    unstaged = "",
-    staged = "",
-    conflict = "",
+    ignored = "󰈉", -- nf-md-eye_off
+    unstaged = "", -- nf-fa-square_o
+    staged = "", -- nf-fa-plus_square_o
+    conflict = "", -- nf-dev-git_pull_request
 }
