@@ -1,4 +1,6 @@
 return {
 	"wurli/visimatch.nvim",
-	opts = {},
+	opts = {
+        -- Necessary to load the plugin: https://lazy.folke.io/developers
+    },
 }

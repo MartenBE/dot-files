@@ -1,8 +1,6 @@
 return {
 	"Mofiqul/vscode.nvim",
 	config = function()
-		-- Generated with ChatGPT
-		-- TODO: Understand and see if correct
 		local function blend(color, bg, alpha)
 			local function hex_to_rgb(hex)
 				return tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16)
@@ -26,13 +24,15 @@ return {
 			italic_comments = true,
 			underline_links = true,
 			group_overrides = {
-				CopilotSuggestion = { fg = "#555555", ctermfg = 8 },
+				CopilotSuggestion = { fg = "#555555", ctermfg = 8 }, -- TODO: remove after https://github.com/Mofiqul/vscode.nvim/pull/233
 
 				DiagnosticVirtualTextOk = { fg = blend(c.vscBlueGreen, c.vscBack, 0.5) }, -- Dimmed vscBlueGreen
 				DiagnosticVirtualTextError = { fg = blend(c.vscRed, c.vscBack, 0.5) }, -- Dimmed vscRed
 				DiagnosticVirtualTextWarn = { fg = blend(c.vscYellow, c.vscBack, 0.5) }, -- Dimmed vscYellow
 				DiagnosticVirtualTextInfo = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
 				DiagnosticVirtualTextHint = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
+
+                CursorLine = { bg = blend(c.vscCursorDarkDark, c.vscBack, 0.5) }, -- Dimmed vscCursorDarkDark
 			},
 		})
 		require("vscode").load() -- why?

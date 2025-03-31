@@ -1,8 +1,12 @@
+-- https://unicodeplus.com/search
+-- https://www.nerdfonts.com/cheat-sheet
+-- https://github.com/ryanoasis/nerd-fonts/wiki/Glyph-Sets-and-Code-Points
+
 vim.o.background = "dark" -- Set dark theme
 vim.o.mouse = nil -- Disable mouse
 vim.o.number = true -- Enable line numbers
 vim.o.cursorline = true -- Highlight cursorline
-vim.o.colorcolumn = "81,121" -- Show col for max line length
+vim.o.colorcolumn = "80,120" -- Show col for max line length
 vim.o.signcolumn = "auto:9" -- Show the sign column
 vim.o.syntax = "on" -- Allow syntax highlighting
 vim.o.termguicolors = true -- If term supports ui color then enable

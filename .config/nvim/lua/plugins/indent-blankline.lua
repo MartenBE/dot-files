@@ -9,12 +9,12 @@ return {
     opts = {
         indent = {
             char = "▏",
-            highlight = { "IndentBlanklineChar" }
+            highlight = { "IndentBlanklineChar" } -- TODO: remove after https://github.com/Mofiqul/vscode.nvim/pull/232
         },
         scope = {
             char = "▎",
             show_exact_scope = true,
-            highlight = { "IndentBlanklineContextChar" }
+            highlight = { "IndentBlanklineContextChar" } -- TODO: remove after https://github.com/Mofiqul/vscode.nvim/pull/232
         },
     },
 }

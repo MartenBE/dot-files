@@ -98,7 +98,7 @@ config.keys = {
 	{ key = "8", mods = "LEADER", action = wezterm.action({ ActivateTab = 7 }) },
 	{ key = "9", mods = "LEADER", action = wezterm.action({ ActivateTab = -1 }) },
 	-- Other
-	{ key = "F1", action = wezterm.action.ActivateCommandPalette },
+	{ key = "F1", mods = "LEADER", action = wezterm.action.ActivateCommandPalette },
 	{ key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
