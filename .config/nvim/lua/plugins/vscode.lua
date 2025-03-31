@@ -25,14 +25,13 @@ return {
 			underline_links = true,
 			group_overrides = {
 				CopilotSuggestion = { fg = "#555555", ctermfg = 8 }, -- TODO: remove after https://github.com/Mofiqul/vscode.nvim/pull/233
-
 				DiagnosticVirtualTextOk = { fg = blend(c.vscBlueGreen, c.vscBack, 0.5) }, -- Dimmed vscBlueGreen
 				DiagnosticVirtualTextError = { fg = blend(c.vscRed, c.vscBack, 0.5) }, -- Dimmed vscRed
 				DiagnosticVirtualTextWarn = { fg = blend(c.vscYellow, c.vscBack, 0.5) }, -- Dimmed vscYellow
 				DiagnosticVirtualTextInfo = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
 				DiagnosticVirtualTextHint = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
-
                 CursorLine = { bg = blend(c.vscCursorDarkDark, c.vscBack, 0.5) }, -- Dimmed vscCursorDarkDark
+                NeoTreeDimText = { bg = "NONE" }, -- https://github.com/Mofiqul/vscode.nvim/issues/220
 			},
 		})
 		require("vscode").load() -- why?

@@ -36,8 +36,8 @@ return {
                     "filename",
                     newfile_status = true,
                     symbols = {
-                        modified = GIT_SYMBOLS.modified,
-                        readonly = "󰌾 ",
+                        modified = FILE_SYMBOLS.modified,
+                        readonly = FILE_SYMBOLS.readonly,
                         unnamed = "[No Name]",
                         newfile = "[New]",
                     },
@@ -59,9 +59,9 @@ return {
                 {
                     "fileformat",
                     symbols = {
-                        unix = " \\n",
-                        dos = " \\r\\n",
-                        mac = " \\r",
+                        unix = string.format("%s \\n", OS_SYMBOLS.linux),
+                        dos = string.format("%s \\r\\n", OS_SYMBOLS.windows),
+                        mac = string.format("%s \\r", OS_SYMBOLS.mac),
                     },
                 },
                 { "filetype" },
@@ -78,9 +78,9 @@ return {
                 {
                     "buffers",
                     symbols = {
-                        modified = " ~",
-                        alternate_file = "⮂ ",
-                        directory = "",
+                        modified = string.format(" %s", FILE_SYMBOLS.modified),
+                        alternate_file = string.format("%s ", FILE_SYMBOLS.alternate_file),
+                        directory = string.format("%s", FILE_SYMBOLS.folder),
                     },
                 },
             },

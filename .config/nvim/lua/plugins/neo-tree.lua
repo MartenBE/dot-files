@@ -7,8 +7,15 @@ return {
         -- "3rd/image.nvim", -- Optional image support in preview window: See `# Preview Mode` for more information
     },
     opts = {
-        close_if_last_window = true,
         default_component_configs = {
+            icon = {
+                folder_closed = FILE_SYMBOLS.folder,
+                folder_open = FILE_SYMBOLS.folder_open,
+                folder_empty = FILE_SYMBOLS.folder_empty,
+            },
+            modified = {
+                symbol = FILE_SYMBOLS.modified,
+            },
             git_status = {
                 symbols = {
                     added = GIT_SYMBOLS.added,

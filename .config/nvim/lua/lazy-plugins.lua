@@ -14,7 +14,8 @@ require("lazy").setup({
     require("plugins/neo-tree"), -- File explorer using tree layout
     require("plugins/nvim-highlight-colors"), -- Highlight colors in hex, rgb, ...
     require("plugins/nvim-lint"), -- Linting
-    -- require("plugins/nvim-numbertoggle"), -- Relative line numbers based on normal/insert/... mode
+    require("plugins/nvim-lspconfig"), -- Language server protocol configuration
+    require("plugins/nvim-numbertoggle"), -- Relative line numbers based on normal/insert/... mode
     require("plugins/nvim-surround"), -- Surround text with quotes, brackets, ...
     require("plugins/nvim-treesitter"), -- Syntax highlighting, ... using treesitter
     require("plugins/oil"), -- File explorer

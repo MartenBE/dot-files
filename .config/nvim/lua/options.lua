@@ -1,7 +1,3 @@
--- https://unicodeplus.com/search
--- https://www.nerdfonts.com/cheat-sheet
--- https://github.com/ryanoasis/nerd-fonts/wiki/Glyph-Sets-and-Code-Points
-
 vim.o.background = "dark" -- Set dark theme
 vim.o.mouse = nil -- Disable mouse
 vim.o.number = true -- Enable line numbers
