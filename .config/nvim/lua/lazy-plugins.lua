@@ -7,6 +7,7 @@ require("lazy").setup({
     require("plugins/diffview"), -- Show git diffs
     require("plugins/fzf-lua"), -- Fuzzy finder
     require("plugins/gitsigns"), -- Show git changes in the gutter
+    require("plugins/hardtime"), -- Force good vim habbits
     require("plugins/indent-blankline"), -- Show indent lines
     require("plugins/live-preview"), -- Open MarkDown, HTML, SVG, ... preview like VSCode
     require("plugins/lualine"), -- Status line
