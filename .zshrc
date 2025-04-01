@@ -233,6 +233,10 @@ alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"
 alias history='history -t "%F %T"'
 alias vi='nvim'
 alias vim='nvim'
+alias qup='systemctl --user daemon-reload && systemctl --user start'
+alias qstat='systemctl --user status'
+alias qlog='journalctl --user -u'
+alias qdown='systemctl --user stop'
 
 mkcd() {
     mkdir -p "${1}" && cd "${1}"

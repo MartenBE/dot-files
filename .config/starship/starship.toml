@@ -4,9 +4,6 @@
 # https://starship.rs/config
 #
 
-# Necessary for Windows terminal:
-# \ue0b0 right arrow 
-
 #################################################################################
 
 format = """
@@ -74,7 +71,7 @@ ssh_only = false
 disabled = false
 format = "[\\($ssh_symbol $hostname\\) ]($style)"
 ssh_symbol = "󰒃 󰌘"
-style = "fg:#e67e22 bg:#1f618d"
+style = "fg:#eed202 bg:#1f618d"
 
 [git_branch]
 format = "[$symbol$branch(:$remote_branch) ]($style)"
@@ -87,7 +84,7 @@ deleted = "-"
 diverged = "↕"
 format = "([\\($all_status$ahead_behind\\) ]($style))"
 modified = "~"
-style = "fg:#e67e22 bg:#353839"
+style = "fg:#ffef00 bg:#353839"
 
 [git_metrics]
 disabled = false
@@ -105,7 +102,7 @@ symbol = ""
 [directory]
 format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = "󰌾 readonly"
-read_only_style = "fg:#e67e22 bg:#4d5656"
+read_only_style = "fg:#ffef00 bg:#4d5656"
 style = "fg:white bg:#4d5656"
 truncation_symbol = "... "
 truncate_to_repo = false
