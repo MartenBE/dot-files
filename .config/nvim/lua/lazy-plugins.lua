@@ -16,8 +16,10 @@ require("lazy").setup({
     require("plugins/nvim-lint"), -- Linting
     require("plugins/nvim-lspconfig"), -- Language server protocol configuration
     require("plugins/nvim-numbertoggle"), -- Relative line numbers based on normal/insert/... mode
+    require("plugins/nvim-rooter"), -- Automatically set the root directory based on git, etc.
     require("plugins/nvim-surround"), -- Surround text with quotes, brackets, ...
     require("plugins/nvim-treesitter"), -- Syntax highlighting, ... using treesitter
+    require("plugins/precognition"), -- Show vim motion hints
     require("plugins/oil"), -- File explorer
     require("plugins/quicker"), -- Better quickfix list
     require("plugins/smear-cursor"), -- Animate cursor movement

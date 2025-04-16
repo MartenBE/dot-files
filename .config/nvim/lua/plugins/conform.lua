@@ -25,7 +25,7 @@ return {
             lua = { "stylua" },
             yaml = { "prettier" },
             markdown = { "prettier" },
-            python = { "isort", "black" },
+            python = { "ruff_format", "ruff_organize_imports" },
             ["_"] = { "trim_whitespace", "trim_newlines", "indent_buffer" },
         },
         formatters = {
@@ -47,4 +47,3 @@ return {
         },
     },
 }
-

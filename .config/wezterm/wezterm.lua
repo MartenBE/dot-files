@@ -84,6 +84,7 @@ config.keys = {
 	{ key = "u", mods = "LEADER", action = wezterm.action.ScrollByPage(-0.5) },
 	{ key = "{", mods = "LEADER", action = wezterm.action.ScrollToPrompt(-1) },
 	{ key = "}", mods = "LEADER", action = wezterm.action.ScrollToPrompt(1) },
+	{ key = "l", mods = "LEADER", action = wezterm.action.ClearScrollback("ScrollbackAndViewport") },
 	-- Tabs
 	{ key = "t", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },
 	{ key = "p", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = -1 }) },
