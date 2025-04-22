@@ -41,7 +41,6 @@ sudo dnf --assumeyes install \
     jetbrains-mono-fonts \
     jq \
     kamoso \
-    keyd \
     keepassxc \
     lm_sensors \
     lnav \
@@ -121,6 +120,9 @@ sudo dnf --assumeyes install wezterm
 sudo dnf copr --assumeyes enable varlad/zellij
 sudo dnf --assumeyes install zellij
 
+sudo dnf copr --assumeyes enable alternateved/keydb
+sudo dnf --assumeyes install keydb
+
 # Custom repositories
 
 if [ ! -f "/etc/yum.repos.d/vscode.repo" ]
@@ -177,6 +179,8 @@ then
     sudo dnf --assumeyes config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
     sudo dnf --assumeyes install gh --repo gh-cli
 fi
+
+
 
 # Bugfixes
 
