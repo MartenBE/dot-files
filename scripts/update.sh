@@ -3,18 +3,21 @@
 set -e
 
 echo "=== Dot files repo ======================================================="
+
 cd "${HOME}/.dotfiles" || exit 1
 git pull
 stow --dir "${HOME}/.dotfiles" --target "${HOME}" --verbose .
 echo
 
 echo "=== DNF =================================================================="
+
 dnf_excludes=(--exclude=kernel* --exclude=zfs*)
 echo "Excludes: ${dnf_excludes[*]}"
 sudo dnf upgrade --refresh "${dnf_excludes[@]}" --assumeyes
 echo
 
 echo "=== Flatpak =============================================================="
+
 if command -v flatpak &> /dev/null
 then
     flatpak update --assumeyes
@@ -25,6 +28,7 @@ fi
 echo
 
 echo "=== Python ==============================================================="
+
 if command -v uv &> /dev/null
 then
     uv tool upgrade --all
@@ -35,6 +39,7 @@ fi
 echo
 
 echo "=== Node.js =============================================================="
+
 if command -v npm &> /dev/null
 then
     outdated_packages=$(npm outdated --global --parseable --depth=0 | cut -d: -f4)
@@ -57,6 +62,7 @@ fi
 echo
 
 echo "=== Neovim ==============================================================="
+
 if command -v nvim &> /dev/null
 then
     nvim --headless "+Lazy! sync" +qa | grep --fixed-strings 'Finished task checkout' | sort
@@ -79,7 +85,16 @@ else
 fi
 echo
 
+echo "=== Mise ================================================================="
+
+if command -v mise &> /dev/null
+then
+    mise upgrade --bump
+fi
+echo
+
 echo "=== Tldr ================================================================="
+
 if command -v tldr &> /dev/null
 then
     tldr --update
@@ -89,6 +104,7 @@ fi
 echo
 
 echo "=== Podman ================================================================="
+
 if command -v podman &> /dev/null
 then
     podman auto-update

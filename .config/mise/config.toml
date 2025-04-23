@@ -1,0 +1,4 @@
+[tools]
+eza = "latest"
+lua-language-server = "latest"
+stylua = "latest"

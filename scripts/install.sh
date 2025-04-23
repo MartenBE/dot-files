@@ -138,6 +138,12 @@ then
     sudo dnf --assumeyes install vivaldi-stable
 fi
 
+if [ ! -f "/etc/yum.repos.d/mise.repo" ]
+then
+    sudo dnf --assumeyes config-manager addrepo --from-repofile=https://mise.jdx.dev/rpm/mise.repo
+    sudo dnf --assumeyes install mise
+fi
+
 if [ ! -f "/etc/yum.repos.d/docker-ce.repo" ]
 then
     sudo dnf --assumeyes remove \
@@ -179,8 +185,6 @@ then
     sudo dnf --assumeyes config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
     sudo dnf --assumeyes install gh --repo gh-cli
 fi
-
-
 
 # Bugfixes
 
