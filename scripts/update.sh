@@ -85,11 +85,15 @@ else
 fi
 echo
 
-echo "=== Mise ================================================================="
+echo "=== Nix =================================================================="
 
-if command -v mise &> /dev/null
+if command -v nix &> /dev/null
 then
-    mise upgrade --bump
+    nix-channel --update
+    nix-env --upgrade --attr nixpkgs.myPackages
+    echo
+else
+    echo "Nix is not installed"
 fi
 echo
 

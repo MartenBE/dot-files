@@ -205,10 +205,6 @@ export PYTHONSTARTUP="${HOME}/.config/python/startup.py"
 #     eval "$(gh copilot alias -- zsh)"
 # fi
 
-# Mise #########################################################################
-
-eval "$(mise activate zsh)"
-
 # User specific aliases and functions ##########################################
 
 # Don't use source unless necessary. When you use source, the script is executed

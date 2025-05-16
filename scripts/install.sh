@@ -80,19 +80,6 @@ sudo dnf --assumeyes install \
     zsh-autosuggestions \
     zsh-syntax-highlighting \
 
-# Node packages
-
-sudo npm install --global prettier
-sudo npm install --global prettier-plugin-java
-sudo npm install --global markdownlint-cli2
-
-# Pip packages
-
-uv tool install ski-lint
-uv tool install subliminal
-uv tool install ffsubsync
-uv tool install markitdown
-
 # Flatpaks
 
 sudo dnf --assumeyes install flatpak
@@ -141,7 +128,7 @@ fi
 if [ ! -f "/etc/yum.repos.d/mise.repo" ]
 then
     sudo dnf --assumeyes config-manager addrepo --from-repofile=https://mise.jdx.dev/rpm/mise.repo
-    sudo dnf --assumeyes install mise
+    sudo dnf --assumeyes install uv mise
 fi
 
 if [ ! -f "/etc/yum.repos.d/docker-ce.repo" ]
@@ -185,6 +172,22 @@ then
     sudo dnf --assumeyes config-manager addrepo --from-repofile=https://cli.github.com/packages/rpm/gh-cli.repo
     sudo dnf --assumeyes install gh --repo gh-cli
 fi
+
+# Node packages
+
+mise use npm:prettier
+mise use npm:markdownlint-cli2
+
+# Pip packages
+
+mise use pipx:ski-lint
+mise use pipx:markitdown
+
+# Other mise packages
+
+mise use eza
+mise use stylua
+mise use lua-language-server
 
 # Bugfixes
 
