@@ -90,7 +90,7 @@ echo "=== Nix ==================================================================
 if command -v nix &> /dev/null
 then
     nix-channel --update
-    nix-env --upgrade --attr nixpkgs.myPackages
+    nix-env --upgrade
     echo
 else
     echo "Nix is not installed"

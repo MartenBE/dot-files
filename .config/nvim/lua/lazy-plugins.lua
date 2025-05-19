@@ -12,6 +12,7 @@ require("lazy").setup({
     require("plugins/live-preview"), -- Open MarkDown, HTML, SVG, ... preview like VSCode
     require("plugins/lualine"), -- Status line
     require("plugins/neo-tree"), -- File explorer using tree layout
+    require("plugins/noice"), -- Nicer UI (cmdline, notifications, ...)
     require("plugins/nvim-highlight-colors"), -- Highlight colors in hex, rgb, ...
     require("plugins/nvim-lint"), -- Linting
     require("plugins/nvim-lspconfig"), -- Language server protocol configuration
