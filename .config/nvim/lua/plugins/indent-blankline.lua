@@ -1,5 +1,4 @@
 -- Must come **after** the colorscheme!
--- https://github.com/Mofiqul/vscode.nvim/issues/152
 -- Find more char examples at `:h. ibl.config.indent.char`
 
 return {

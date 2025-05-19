@@ -71,15 +71,6 @@ then
     nvim --headless -c "TSUpdateSync" -c 'qa'
     echo # Newline necessary
     echo "Updated treesitter language parsers"
-    echo
-    nvim --headless -c "MasonUpdate" -c 'qa'
-    echo # Newline necessary
-    echo "Updated mason registries"
-    echo
-    nvim --headless -c "MasonToolsUpdateSync" -c 'qa'
-    echo # Newline necessary
-    echo "Updated mason tools"
-    echo
 else
     echo "Neovim is not installed"
 fi

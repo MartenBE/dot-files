@@ -28,6 +28,12 @@ config.underline_position = "200%"
 config.underline_thickness = "200%"
 
 config.enable_scroll_bar = true
+config.window_padding = {
+	left = 0,
+	right = 0,
+	top = 0,
+	bottom = 0,
+}
 
 -- https://github.com/wez/wezterm/issues/6334
 -- https://blurbusters.com/faq/benefits-of-frame-rate-above-refresh-rate/#:~:text=Running%20at%20frame%20rates%20much,%2Dbuffered%20modes%2C%20etc
