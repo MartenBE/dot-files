@@ -1,21 +1,6 @@
 return {
     -- Main LSP Configuration by https://github.com/nvim-lua/kickstart.nvim/blob/master/init.lua
     "neovim/nvim-lspconfig",
-    dependencies = {
-        {
-            "williamboman/mason.nvim", -- Automatically install LSPs and related tools to stdpath for Neovim
-            config = true,
-        }, -- NOTE: Must be loaded before dependants
-        "williamboman/mason-lspconfig.nvim",
-        "WhoIsSethDaniel/mason-tool-installer.nvim",
-        "nvim-java/nvim-java",
-        {
-            "j-hui/fidget.nvim", -- Useful status updates for LSP
-            opts = {
-                -- Necessary to load the plugin: https://lazy.folke.io/developers
-            },
-        },
-    },
     config = function()
         --  This function gets run when an LSP attaches to a particular buffer.
         --    That is to say, every time a new file is opened that is associated with
@@ -44,91 +29,21 @@ return {
         local capabilities = vim.lsp.protocol.make_client_capabilities()
         capabilities = vim.tbl_deep_extend("force", capabilities, require("blink.cmp").get_lsp_capabilities())
 
-        -- Enable the following language servers
-        --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
-        --
-        --  Add any additional override configuration in the following tables. Available keys are:
-        --  - cmd (table): Override the default command used to start the server
-        --  - filetypes (table): Override the default list of associated filetypes for the server
-        --  - capabilities (table): Override fields in capabilities. Can be used to disable certain LSP features.
-        --  - settings (table): Override the default settings passed when initializing the server.
-        --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
-        local servers = {
-            -- https://github.com/williamboman/mason-lspconfig.nvim
-            ansiblels = {},
-            bashls = {},
-            clangd = {},
-            cssls = {},
-            docker_compose_language_service = {},
-            gradle_ls = {},
-            html = {},
-            jinja_lsp = {},
-            jsonls = {},
-            lua_ls = {},
-            pyright = {},
-            rust_analyzer = {},
-            terraformls = {},
-            texlab = {},
-            ts_ls = {
-                -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#vue-support
-                init_options = {
-                    plugins = {
-                        {
-                            name = "@vue/typescript-plugin",
-                            location = vim.fn.stdpath("data")
-                                .. "/mason/packages/vue-language-server/node_modules/@vue/language-server/node_modules/@vue/typescript-plugin",
-                            languages = { "javascript", "typescript", "vue" },
-                        },
-                    },
-                },
-                filetypes = {
-                    "javascript",
-                    "typescript",
-                    "vue",
-                },
-            },
-            volar = {},
-            yamlls = {},
-        }
-
-        -- Ensure the servers and tools above are installed. To check the current status of installed tools and/or manually install other tools, you can run `:Mason`. You can press `g?` for help in this menu.
-        require("mason").setup()
-
-        -- You can add other tools here that you want Mason to install for you, so that they are available from within Neovim.
-        local ensure_installed = vim.tbl_keys(servers or {})
-        vim.list_extend(ensure_installed, {
-            -- conform.nvim
-            "prettier",
-            "stylua",
-            -- nvim-lint.nvim
-            "markdownlint-cli2",
-            "shellcheck",
-            "yamllint",
-            -- for both
-            "ruff",
-        })
-        require("mason-tool-installer").setup({
-            ensure_installed = ensure_installed,
-        })
-
-        require("mason-lspconfig").setup({
-            handlers = {
-                function(server_name)
-                    local server = servers[server_name] or {}
-                    -- This handles overriding only values explicitly passed by the server configuration above. Useful when disabling certain features of an LSP (for example, turning off formatting for ts_ls)
-                    server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-                    require("lspconfig")[server_name].setup(server)
-                end,
-            },
-            jdtls = function() -- nvim-java
-                require("java").setup({
-                    -- Your custom jdtls settings goes here
-                })
-
-                require("lspconfig").jdtls.setup({
-                    -- Your custom nvim-java configuration goes here
-                })
-            end,
-        })
+        vim.lsp.enable("ansiblels")
+        vim.lsp.enable("bashls")
+        vim.lsp.enable("clangd")
+        vim.lsp.enable("cssls")
+        vim.lsp.enable("docker_compose_language_service")
+        vim.lsp.enable("gradle_ls")
+        vim.lsp.enable("html")
+        vim.lsp.enable("jinja_lsp")
+        vim.lsp.enable("jsonls")
+        vim.lsp.enable("lua_ls")
+        vim.lsp.enable("nixd")
+        vim.lsp.enable("pyright")
+        vim.lsp.enable("rust_analyzer")
+        vim.lsp.enable("terraformls")
+        vim.lsp.enable("texlab")
+        vim.lsp.enable("ts_ls")
     end,
 }

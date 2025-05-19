@@ -46,7 +46,7 @@ bindkey -M viins '^N' down-history
 # Autocompletion setup
 # https://thevaluable.dev/zsh-completion-guide-examples/
 # https://zsh.sourceforge.io/Doc/Release/Completion-System.html
-zstyle :compinstall filename '/home/martijn/.zshrc'
+zstyle :compinstall filename "${HOME}/.zshrc"
 autoload -Uz compinit
 compinit
 
@@ -257,7 +257,12 @@ alias ..='up'
 
 # https://github.com/zsh-users/zsh-autosuggestions
 # sudo dnf install zsh-autosuggestions
-source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+autosuggestions_file="/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+if [ -f "${autosuggestions_file}" ]
+then
+    source "${autosuggestions_file}"
+fi
 
 # https://github.com/zsh-users/zsh-syntax-highlighting
 # sudo dnf install zsh-syntax-highlighting
@@ -282,8 +287,13 @@ ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${STRING}"
 ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${ERROR}"
 
 # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
+
 typeset -A ZSH_HIGHLIGHT_REGEXP
 ZSH_HIGHLIGHT_REGEXP+=('\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${KEYWORD_OR_VARIABLE}") # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
 
 # **Must be last!** https://github.com/zsh-users/zsh-syntax-highlighting?tab=readme-ov-file#why-must-zsh-syntax-highlightingzsh-be-sourced-at-the-end-of-the-zshrc-file
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+syntax_highlights_file="/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+if [ -f "${syntax_highlights_file}" ]
+then
+    source "${syntax_highlights_file}"
+fi
