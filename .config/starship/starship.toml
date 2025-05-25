@@ -21,7 +21,8 @@ $python\
 [ ](fg:prev_bg bg:#4d5656)\
 $directory\
 $status\
-[ ](fg:prev_bg bg:none)\
+[](fg:prev_bg bg:none)\
+$fill\
 $line_break\
 $character\
 [ ](fg:prev_bg bg:none)\
@@ -117,6 +118,9 @@ sigint_symbol = ""
 signal_symbol = "󱐋"
 symbol = ""
 style = "fg:white bg:#8b0000"
+
+[fill]
+symbol = "-"
 
 [line_break]
 disabled = false

@@ -30,19 +30,7 @@ HISTFILE="${HOME}/.histfile"
 HISTSIZE="1000000"
 SAVEHIST="1000000"
 
-# Use vi keybindings
-bindkey -v
 
-# Fix backspace bug when switching modes: backspace doesn't work after insert -> normal -> insert mode
-# https://vi.stackexchange.com/questions/31671/set-o-vi-in-zsh-backspace-doesnt-delete-non-inserted-characters
-bindkey "^?" backward-delete-char
-
-# Additional keybindings (detected with `od -c`)
-bindkey "^[[H" beginning-of-line
-bindkey "^[[F" end-of-line
-bindkey "^[[3~" delete-char
-bindkey -M viins '^P' up-history
-bindkey -M viins '^N' down-history
 
 # Autocompletion setup
 # https://thevaluable.dev/zsh-completion-guide-examples/
@@ -74,19 +62,39 @@ zstyle ':completion:*:*:*:*:messages' format '%F{purple}--- %d ---%f'
 zstyle ':completion:*:*:*:*:corrections' format '%F{yellow}--- %d (errors: %e) ---%f'
 zstyle ':completion:*:*:*:*:warnings' format '%F{red}--- no matches found ---%f'
 
-# Use vi keys in completion menu
-zmodload zsh/complist
-bindkey -M menuselect 'h' vi-backward-char
-bindkey -M menuselect 'j' vi-down-line-or-history
-bindkey -M menuselect 'k' vi-up-line-or-history
-bindkey -M menuselect 'l' vi-forward-char
-
 # `//` should be treated as `/`
 zstyle ':completion:*' squeeze-slashes true
 
 # Enable caching
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
+
+# Suddenly gives weird issues (like inserting H + newline when pressing Home etc.)
+#
+# # Use vi keybindings
+# bindkey -v
+
+# # Fix backspace bug when switching modes: backspace doesn't work after insert -> normal -> insert mode
+# # https://vi.stackexchange.com/questions/31671/set-o-vi-in-zsh-backspace-doesnt-delete-non-inserted-characters
+# bindkey -M viins "^?" backward-delete-char
+# bindkey -M vicmd "^?" backward-delete-char
+
+# # Additional keybindings (detected with `od -c`)
+# bindkey -M viins "^[[H" beginning-of-line
+# bindkey -M vicmd "^[[H" beginning-of-line
+# bindkey -M viins "^[[F" end-of-line
+# bindkey -M vicmd "^[[F" end-of-line
+# bindkey -M viins "^[[3~" delete-char
+# bindkey -M vicmd "^[[3~" delete-char
+# bindkey -M viins '^P' up-history
+# bindkey -M viins '^N' down-history
+
+# # Use vi keys in completion menu
+# zmodload zsh/complist
+# bindkey -M menuselect 'h' vi-backward-char
+# bindkey -M menuselect 'j' vi-down-line-or-history
+# bindkey -M menuselect 'k' vi-up-line-or-history
+# bindkey -M menuselect 'l' vi-forward-char
 
 # Colors #######################################################################
 
@@ -186,12 +194,12 @@ EZA_COLORS+="nt=38;5;160:ut=38;5;197;1:"  # 1TB -> +++  : red
 export EZA_COLORS
 
 # Open issues:
-#
+
 # - https://github.com/eza-community/eza/issues/443
 # - https://github.com/eza-community/eza/issues/315
 # - https://github.com/eza-community/eza/issues/509
 # - https://github.com/eza-community/eza/pull/575
-#
+
 
 # Python #######################################################################
 
@@ -205,6 +213,10 @@ export PYTHONSTARTUP="${HOME}/.config/python/startup.py"
 # then
 #     eval "$(gh copilot alias -- zsh)"
 # fi
+
+# Direnv #######################################################################
+
+eval "$(direnv hook zsh)"
 
 # User specific aliases and functions ##########################################
 
