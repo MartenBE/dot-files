@@ -1,0 +1,23 @@
+/* https://github.com/KDE/breeze */
+
+* {
+  font-family: "Fira Code", "JetBrains Mono", sans-serif;
+  font-size: 20px;
+}
+
+window#waybar {
+  background: rgb(32, 35, 38);
+}
+
+tooltip {
+  color: white;
+  background: rgb(32, 35, 38);
+}
+
+.module {
+  /* border: 1px solid white; */
+}
+
+#custom-nixos {
+  font-size: 40px;
+}
