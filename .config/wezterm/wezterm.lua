@@ -2,7 +2,7 @@ local wezterm = require("wezterm")
 local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
 local config = wezterm.config_builder()
 
--- GUI --------------------------------------------------------------------------
+-- GUI -------------------------------------------------------------------------
 
 local light_theme = "AtomOneLight"
 local light_colors = {
@@ -19,11 +19,11 @@ local dark_colors = {
 config.color_scheme = dark_theme
 config.colors = dark_colors
 
--- config.font_size = 12.0
--- config.font = wezterm.font("JetBrains Mono")
+-- config.font_size = 12.5
+-- config.font = wezterm.font("JetBrainsMono Nerd Font")
 
 config.font_size = 12.5
-config.font = wezterm.font("Fira Code", { weight = "Light" })
+config.font = wezterm.font("Fira Code Nerd Font")
 config.underline_position = "200%"
 config.underline_thickness = "200%"
 
@@ -39,7 +39,7 @@ config.window_padding = {
 -- https://blurbusters.com/faq/benefits-of-frame-rate-above-refresh-rate/#:~:text=Running%20at%20frame%20rates%20much,%2Dbuffered%20modes%2C%20etc
 config.max_fps = 120
 
--- Functions --------------------------------------------------------------------
+-- Functions -------------------------------------------------------------------
 
 -- Custom event to toggle color scheme. Fire it `config.keys`.
 wezterm.on("toggle-color-scheme", function(window, pane)
@@ -54,11 +54,11 @@ wezterm.on("toggle-color-scheme", function(window, pane)
 	window:set_config_overrides(overrides)
 end)
 
--- Smart splits (neovim) --------------------------------------------------------
+-- Smart splits (neovim) -------------------------------------------------------
 
 smart_splits.apply_to_config(config)
 
--- Keys -------------------------------------------------------------------------
+-- Keys ------------------------------------------------------------------------
 
 config.disable_default_key_bindings = true
 config.leader = { key = "a", mods = "CTRL" }

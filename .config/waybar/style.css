@@ -1,23 +1,28 @@
-/* https://github.com/KDE/breeze */
-
 * {
-  font-family: "Fira Code", "JetBrains Mono", sans-serif;
-  font-size: 20px;
+  font-family: "Fira Code Nerd Font Propo", "JetBrains Mono", sans-serif;
+  font-size: 16px;
+  color: #ffffff;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
 }
 
 window#waybar {
-  background: rgb(32, 35, 38);
+  background-color: #000000;
 }
 
-tooltip {
-  color: white;
-  background: rgb(32, 35, 38);
-}
-
-.module {
+.modules-right .module {
+  padding-left: 10px;
+  padding-right: 10px;
   /* border: 1px solid white; */
 }
 
-#custom-nixos {
-  font-size: 40px;
+#workspaces button.focused {
+  /* colors found at https://github.com/swaywm/sway/blob/master/swaybar/config.c */
+  background-color: #285577;
+  border: 1px solid #4c7899;
 }
+
+/******************************************************************************/

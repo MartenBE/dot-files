@@ -1,28 +1,25 @@
-// -*- mode: jsonc -*-
+// https://github.com/Alexays/Waybar/wiki
 {
     "position": "bottom", // Waybar position (top|bottom|left|right)
-    "spacing": 10,
     "reload_style_on_change": true,
 
     // Choose the order of the modules
     "modules-left": [
-        "custom/nixos",
-        "wlr/taskbar",
+        "sway/workspaces"
     ],
     "modules-center": [
     ],
     "modules-right": [
         "tray",
+        "pulseaudio",
         "network", // TODO: IPv4?
-        // "keyboard-state", // TODO: doesn't work?
-        // "power-profiles-daemon",
         "clock",
     ],
 
     // Modules configuration
     "clock": {
         "interval": 60,
-        "format": "{:%H:%M\n%F}",
+        "format": "{:%Y-%m-%d %H:%M}",
         "tooltip": true,
         "tooltip-format": "{calendar}",
         "calendar": {
@@ -34,48 +31,24 @@
             "on-scroll-down": "shift_down"
         }
     } ,
-    "custom/nixos": {
-        // https://github.com/NixOS/nixos-artwork/blob/master/logo/README.md
-        "format": "{icon}",
-        "format-icons": "",
-        "on-click": "wofi --show drun",
-    },
-    // "keyboard-state": {
-    //     "numlock": true,
-    //     "capslock": true,
-    //     "format": "{name} {icon}",
-    //     "format-icons": {
-    //         "locked": "",
-    //         "unlocked": ""
-    //     }
-    // },
     "network": {
         "family": "ipv4",
-        "format-wifi": "Wifi ",
-        "format-ethernet": "Ethernet",
-        "format-disconnected": "No network", //An empty format will hide the module.
+        "format-wifi": " wifi ",
+        "format-ethernet": "󰈀 Ethernet",
+        "format-disconnected": " No network", //An empty format will hide the module.
         "tooltip-format-wifi": "{ifname}\n{essid}\n{frequency}\n{signalStrength}%",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}\nvia {gwaddr}",
     },
-    // "power-profiles-daemon": {
-    //     "format": "{icon} {profile}",
-    //     "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-    //     "tooltip": true,
-    //     "format-icons": {
-    //         "default": "",
-    //         "performance": "",
-    //         "balanced": "",
-    //         "power-saver": ""
-    //     }
-    // },
-    "tray": {
-        "icon-size": 20,
-        "spacing": 5
+    "pulseaudio": {
+        "format": "{format_source} {icon} {volume}%",
+        "format-muted": "{format_source} ",
+        "format-source": " {volume}%",
+        "format-source-muted": "",
+        "format-icons": {
+            "headset": "",
+            "headphone": "",
+            "hdmi": "󰡁",
+        },
+        "on-click": "pavucontrol",
     },
-    "wlr/taskbar": {
-        "icon-size": 40,
-        "tooltip-format": "{name} ({state})",
-        "on-click": "activate",
-        "on-click-middle": "close",
-    }
 }
