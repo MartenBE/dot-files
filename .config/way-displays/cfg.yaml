@@ -26,8 +26,12 @@ ALIGN: TOP
 ## The default ORDER is simply the order in which the displays are discovered. This is nondeterministic.
 ## You are encouraged to explicitly define your order.
 ORDER:
+  # Desktop
   - "PL2875UH"
   - "U28E590"
+  # Laptop
+  - "0x0923" # Laptop built-in display
+  - "DELL P2219H"
 
 ## Enable scaling, overrides AUTO_SCALE and SCALE
 SCALING: TRUE
@@ -75,6 +79,8 @@ VRR_OFF:
   # These monitors don't support VRR and give errors at boot
   - "PL2875UH"
   - "U28E590"
+  - "0x0923"
+  - "DELL P2219H"
 
 ## Sets a /bin/sh command to be executed following most events.
 ## Obeys LOG_THRESHOLD
