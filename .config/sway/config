@@ -10,9 +10,10 @@ set $up k
 set $right l
 
 # Standard applications
-set $term wezterm
-set $menu wofi --show drun
+set $browser firefox
 set $file_explorer nautilus
+set $menu wofi --show drun
+set $term wezterm
 
 ### Output configuration
 # You can get the names of your outputs by running: swaymsg -t get_outputs
@@ -68,11 +69,14 @@ exec swayidle -w \
 #
 # Basics:
 #
-# Start a terminal
+# Start terminal
          bindsym $mod+Return exec $term
 
 # Start file explorer
          bindsym $mod+e exec $file_explorer
+
+# Start browser
+         bindsym $mod+i exec $browser
 
 # Kill focused window
          bindsym $mod+c kill
@@ -224,14 +228,14 @@ set $slurp slurp -c '#ff0000ff'
 set $slurp_workspace $slurp -o -r
 set $printscreen_mode 'printscreen (r:region, w:window, s:screen, a:all screens)'
 mode $printscreen_mode {
-    # `swaymsg 'mode "default"' &&` is necessary so you don't stay in the mode when taking the screenshot
+# `swaymsg 'mode "default"' &&` is necessary so you don't stay in the mode when taking the screenshot
     bindsym r exec swaymsg 'mode "default"' && $slurp | grim -g - -t ppm - | $satty
-    bindsym w exec swaymsg 'mode "default"' && swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | grim -g - -t ppm - | $satty
-    bindsym s exec swaymsg 'mode "default"' && $slurp_workspace | grim -g - -t ppm - | $satty
-    bindsym a exec swaymsg 'mode "default"' && grim -t ppm - | $satty
+        bindsym w exec swaymsg 'mode "default"' && swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | grim -g - -t ppm - | $satty
+        bindsym s exec swaymsg 'mode "default"' && $slurp_workspace | grim -g - -t ppm - | $satty
+        bindsym a exec swaymsg 'mode "default"' && grim -t ppm - | $satty
 
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
 }
 bindsym Print mode $printscreen_mode
 
