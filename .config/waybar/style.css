@@ -13,10 +13,10 @@ window#waybar {
   background-color: #000000;
 }
 
+.modules-left .module,
 .modules-right .module {
   padding-left: 10px;
   padding-right: 10px;
-  /* border: 1px solid white; */
 }
 
 #workspaces button.focused {

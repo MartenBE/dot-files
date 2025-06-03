@@ -222,11 +222,13 @@ bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 set $satty satty --filename - --output-filename ~/Pictures/Screenshots/satty-$(date '+%Y%m%d-%H:%M:%S').png
 set $slurp slurp -c '#ff0000ff'
 set $slurp_workspace $slurp -o -r
-set $printscreen_mode 'printscreen (r:region, f:full, w:window)'
+set $printscreen_mode 'printscreen (r:region, w:window, s:screen, a:all screens)'
 mode $printscreen_mode {
-    bindsym r exec swaymsg 'mode "default"' && grim -g "$($slurp)" -t ppm - | $satty
-    bindsym f exec swaymsg 'mode "default"' && grim -g "$($slurp_workspace)" -t ppm - | $satty
-    bindsym w exec swaymsg 'mode "default"' && swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | grim -t ppm -g - - | $satty
+    # `swaymsg 'mode "default"' &&` is necessary so you don't stay in the mode when taking the screenshot
+    bindsym r exec swaymsg 'mode "default"' && $slurp | grim -g - -t ppm - | $satty
+    bindsym w exec swaymsg 'mode "default"' && swaymsg -t get_tree | jq -r '.. | select(.focused?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | grim -g - -t ppm - | $satty
+    bindsym s exec swaymsg 'mode "default"' && $slurp_workspace | grim -g - -t ppm - | $satty
+    bindsym a exec swaymsg 'mode "default"' && grim -t ppm - | $satty
 
     bindsym Return mode "default"
     bindsym Escape mode "default"

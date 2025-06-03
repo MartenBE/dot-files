@@ -5,11 +5,14 @@
 
     // Choose the order of the modules
     "modules-left": [
+        // "image#nixos",
+        "custom/nixos",
         "sway/workspaces"
     ],
     "modules-center": [
     ],
     "modules-right": [
+        "sway/mode",
         "tray",
         "pulseaudio",
         "network", // TODO: IPv4?
@@ -30,7 +33,15 @@
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
         }
-    } ,
+    },
+    "custom/nixos": {
+        "format": "",
+        "on-click": "wofi --show drun"
+    },
+    "image#nixos": {
+        "path": "/home/martijn/.config/waybar/nix-snowflake-colours.svg",
+        "on-click": "wofi --show drun"
+    },
     "network": {
         "family": "ipv4",
         "format-wifi": " wifi ",
@@ -51,4 +62,7 @@
         },
         "on-click": "pavucontrol",
     },
+    "sway/mode": {
+        "format": "   {}",
+    }
 }
