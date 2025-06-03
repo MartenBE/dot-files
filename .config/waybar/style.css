@@ -7,6 +7,7 @@
 
 * {
   border-radius: 0px;
+  box-shadow: none;
   font-family: "Fira Code Nerd Font Propo", "JetBrains Mono", sans-serif;
   font-size: 16px;
 }
@@ -15,6 +16,14 @@ window#waybar {
   background: @theme_base_color;
   color: @theme_text_color;
   min-height: 0;
+}
+
+.modules-left {
+  margin-left: 10px;
+}
+
+.modules-right {
+  margin-right: 10px;
 }
 
 #workspaces button {
