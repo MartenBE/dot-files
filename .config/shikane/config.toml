@@ -3,10 +3,7 @@
 [[profile]]
 name = "bieste"
 exec = [
-    "swaymsg \"workspace 1; move workspace to output DP-1\"",
-    "swaymsg \"workspace 2; move workspace to output DP-2\"",
-    "swaymsg \"focus output DP-1\"",
-    "notify-send \"Profile $SHIKANE_PROFILE_NAME activated by shikane\""
+    "swaymsg \"workspace 1; move workspace to output DP-1; workspace 2; move workspace to output DP-2; focus output DP-1\" && notify-send \"Profile $SHIKANE_PROFILE_NAME activated by shikane\""
 ]
 
 [[profile.output]]
