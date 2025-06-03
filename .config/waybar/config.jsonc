@@ -1,9 +1,9 @@
 // https://github.com/Alexays/Waybar/wiki
 {
-    "position": "bottom", // Waybar position (top|bottom|left|right)
+    "position": "bottom",
     "reload_style_on_change": true,
+    "spacing": 32,
 
-    // Choose the order of the modules
     "modules-left": [
         // "image#nixos",
         "custom/nixos",
@@ -16,10 +16,22 @@
         "tray",
         "pulseaudio",
         "network", // TODO: IPv4?
+        "battery",
         "clock",
     ],
 
     // Modules configuration
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        // See /sys/class/power_supply/<bat>/status for possible values
+        "format-plugged": "{icon} {capacity}% ",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "Time left: {timeTo}\n{power} W",
+    },
     "clock": {
         "interval": 60,
         "format": "{:%Y-%m-%d %H:%M}",
@@ -64,5 +76,8 @@
     },
     "sway/mode": {
         "format": "   {}",
+    },
+    "tray": {
+        "spacing": 10,
     }
 }

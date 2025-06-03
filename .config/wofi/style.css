@@ -1,0 +1,13 @@
+* {
+  font-family: "Fira Code Nerd Font Propo", "JetBrains Mono", sans-serif;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+#entry {
+  padding: 5px;
+}
+
+#img {
+  padding-right: 5px;
+}
