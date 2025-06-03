@@ -1,3 +1,10 @@
+/*
+ * https://gitlab.gnome.org/GNOME/gtk/-/blob/gtk-3-24/gtk/theme/Adwaita/_colors-public.scss
+ */
+
+@define-color sway_primary_color #4c7899;
+@define-color sway_secondary_color #285577;
+
 * {
   border-radius: 0px;
   font-family: "Fira Code Nerd Font Propo", "JetBrains Mono", sans-serif;
@@ -5,9 +12,8 @@
 }
 
 window#waybar {
-  background-color: #000000;
-  color: #ffffff;
-  font-size: 16px;
+  background: @theme_base_color;
+  color: @theme_text_color;
   min-height: 0;
 }
 
@@ -17,34 +23,29 @@ window#waybar {
 
 #workspaces button.focused {
   /* colors found at https://github.com/swaywm/sway/blob/master/swaybar/config.c */
-  background-color: #285577;
-  border: 1px solid #4c7899;
+  background-color: @sway_secondary_color;
+  border: 1px solid @sway_primary_color;
 }
 
 #battery.warning {
-  color: orange;
+  color: @warning_color;
 }
 
 #network.disconnected,
 #battery.critical {
-  color: red;
+  color: @error_color;
 }
 
-tooltip label,
+tooltip,
 #tray menu {
-  background-color: #000000;
-  color: #ffffff;
   opacity: 0.9;
-}
-
-#tray menu menuitem label {
-  font-size: 14px;
+  background-color: @theme_base_color;
 }
 
 #tray menu menuitem:hover {
-  background-color: #285577;
+  background-color: @sway_primary_color;
 }
 
 #tray menu separator {
-  background-color: grey;
+  background-color: @borders;
 }
