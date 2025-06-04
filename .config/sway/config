@@ -17,6 +17,7 @@ set $term wezterm
 
 ### Output configuration
 
+# Must be restarted also on reload or screens get reset
 exec_always shikane -c ~/.config/shikane/config.toml
 
 ### Idle configuration
@@ -238,6 +239,7 @@ bar {
 #
 
 font Fira Code Nerd Font 12
+seat seat0 xcursor_theme Adwaita 50
 
 # Disable titlebar
 # TODO: https://github.com/swaywm/sway/pull/8248
