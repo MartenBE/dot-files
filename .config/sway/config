@@ -44,7 +44,6 @@ exec swayidle -w \
 
 ### Services
 
-         exec autotiling-rs
          exec nm-applet --indicator
          exec swaync
          bindsym $mod+shift+n exec swaync-client -t -sw
