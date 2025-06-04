@@ -7,18 +7,44 @@ exec = [
 ]
 
 [[profile.output]]
-search = ["m=PL2875UH", "v=Iiyama North America"]
 enable = true
+search = ["m=PL2875UH", "v=Iiyama North America"]
 mode = "3840x2160"
 position = "0,0"
 scale = 1.5
+transform = "normal"
 adaptive_sync = false
 
 [[profile.output]]
-search = ["m=U28E590", "v=Samsung Electric Company"]
 enable = true
+search = ["m=U28E590", "v=Samsung Electric Company"]
 mode = "3840x2160"
 # 3840 / 1.5 = 2560 logical pixels wide
 position = "2560,0"
 scale = 1.5
+transform = "normal"
+adaptive_sync = false
+
+[[profile]]
+name = "laptop-dock"
+exec = [
+    "notify-send \"Profile $SHIKANE_PROFILE_NAME activated by shikane\""
+]
+
+[[profile.output]]
+enable = true
+search = ["m=0x0923", "v=BOE"]
+mode = "1920x1080"
+position = "0,0"
+scale = 1.0
+transform = "normal"
+adaptive_sync = false
+
+[[profile.output]]
+enable = true
+search = ["m=DELL P2219H", "v=Dell Inc."]
+mode = "1920x1080"
+position = "1920,0"
+scale = 1.0
+transform = "normal"
 adaptive_sync = false

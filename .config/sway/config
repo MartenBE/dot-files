@@ -17,7 +17,7 @@ set $term wezterm
 
 ### Output configuration
 
-exec way-displays > /tmp/way-displays.${XDG_VTNR}.${USER}.log 2>&1
+exec_always shikane -c ~/.config/shikane/config.toml
 
 ### Idle configuration
 
@@ -48,7 +48,6 @@ exec swayidle -w \
          exec swaync
          bindsym $mod+shift+n exec swaync-client -t -sw
          exec nextcloud --background
-         exec shikane -c ~/.config/shikane/config.toml
 
 ### Key bindings
 #
