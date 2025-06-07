@@ -23,6 +23,7 @@ exec_always shikane -c ~/.config/shikane/config.toml
 ### Idle configuration
 
 exec swayidle -w \
+         timeout 570 'notify-send "Locking screen in 30 seconds"' \
          timeout 600 'swaylock -f -c 000000' \
          timeout 630 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
          before-sleep 'swaylock -f -c 000000'
@@ -57,10 +58,10 @@ exec swayidle -w \
          bindsym $mod+Return exec $term
 
 # Start file explorer
-         bindsym $mod+e exec $file_explorer
+         # bindsym $mod+e exec $file_explorer
 
 # Start browser
-         bindsym $mod+i exec $browser
+         # bindsym $mod+i exec $browser
 
 # Kill focused window
          bindsym $mod+c kill
@@ -144,7 +145,7 @@ exec swayidle -w \
 # Switch the current container between different layout styles
          bindsym $mod+s layout stacking
          bindsym $mod+w layout tabbed
-         bindsym $mod+x layout toggle split
+         bindsym $mod+e layout toggle
 
 # Make the current focus fullscreen
          bindsym $mod+f fullscreen
