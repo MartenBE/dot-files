@@ -246,4 +246,8 @@ seat seat0 xcursor_theme Adwaita 50
 #
 # Includes
 #
+
+# Bugfix for https://github.com/NixOS/nixpkgs/issues/379277
+exec dbus-update-activation-environment --systemd PATH
+
 include /etc/sway/config.d/*

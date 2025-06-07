@@ -11,7 +11,7 @@ enable = true
 search = ["m=PL2875UH", "v=Iiyama North America"]
 mode = "3840x2160"
 position = "0,0"
-scale = 1.5
+scale = 1.75
 transform = "normal"
 adaptive_sync = false
 
@@ -19,9 +19,9 @@ adaptive_sync = false
 enable = true
 search = ["m=U28E590", "v=Samsung Electric Company"]
 mode = "3840x2160"
-# 3840 / 1.5 = 2560 logical pixels wide
-position = "2560,0"
-scale = 1.5
+# 3840 / 1.75 = 2194.285714285714
+position = "2195,0"
+scale = 1.75
 transform = "normal"
 adaptive_sync = false
 

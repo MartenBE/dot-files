@@ -18,10 +18,6 @@ window#waybar {
   min-height: 0;
 }
 
-.modules-left {
-  margin-left: 10px;
-}
-
 .modules-right {
   margin-right: 10px;
 }

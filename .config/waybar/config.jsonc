@@ -5,8 +5,6 @@
     "spacing": 32,
 
     "modules-left": [
-        // "image#nixos",
-        "custom/nixos",
         "sway/workspaces"
     ],
     "modules-center": [
@@ -15,6 +13,7 @@
         "sway/mode",
         "tray",
         "pulseaudio",
+        "backlight",
         "network", // TODO: IPv4?
         "battery",
         "clock",
@@ -45,14 +44,6 @@
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
         }
-    },
-    "custom/nixos": {
-        "format": "",
-        "on-click": "wofi --show drun"
-    },
-    "image#nixos": {
-        "path": "/home/martijn/.config/waybar/nix-snowflake-colours.svg",
-        "on-click": "wofi --show drun"
     },
     "network": {
         "family": "ipv4",
