@@ -23,20 +23,25 @@ header() {
 	echo
 }
 
+NIXOS_DIR="${HOME}/.nixos"
+DOTFILES_DIR="${HOME}/.dotfiles"
+
 header "nixos files repo"
 
-cd "${HOME}/.nixos" || exit 1
+cd "${NIXOS_DIR}" || exit 1
 git pull
 
 header "dot files repo"
 
-cd "${HOME}/.dotfiles" || exit 1
+cd "${DOTFILES_DIR}" || exit 1
 git pull
-stow --dir "${HOME}/.dotfiles" --target "${HOME}" --verbose .
+stow --dir "${DOTFILES_DIR}" --target "${HOME}" --verbose .
 
 header "nix"
 
-sudo nixos-rebuild test --flake "${HOME}/.nixos#$(hostname)"
+cd "${NIXOS_DIR}" || exit 1
+nix flake update
+sudo nixos-rebuild test --flake "${NIXOS_DIR}#$(hostname)"
 
 header "neovim"
 
