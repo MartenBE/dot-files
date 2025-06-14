@@ -41,7 +41,7 @@ header "nix"
 
 cd "${NIXOS_DIR}" || exit 1
 nix flake update
-sudo nixos-rebuild test --flake "${NIXOS_DIR}#$(hostname)"
+sudo nixos-rebuild switch --flake "${NIXOS_DIR}#$(hostname)"
 
 header "neovim"
 
