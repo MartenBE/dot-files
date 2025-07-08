@@ -39,6 +39,8 @@ stow --dir "${DOTFILES_DIR}" --target "${HOME}" --verbose .
 
 header "nix"
 
+sudo nix-channel --update
+
 cd "${NIXOS_DIR}" || exit 1
 nix flake update
 sudo nixos-rebuild switch --flake "${NIXOS_DIR}#$(hostname)"

@@ -120,7 +120,7 @@ symbol = ""
 style = "fg:white bg:#8b0000"
 
 [fill]
-symbol = "-"
+symbol = ""
 
 [line_break]
 disabled = false

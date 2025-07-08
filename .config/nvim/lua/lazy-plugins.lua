@@ -3,15 +3,14 @@ require("lazy").setup({
     require("plugins/coerce"), -- Switch between camelCase, PascalCase, snake_case, kebab-case, ...
     -- require("plugins/codecompanion"), -- Support for AI
     require("plugins/conform"), -- Formatting
-    -- require("plugins/copilot"), -- Autocompletion and chat using GitHub Copilot
     require("plugins/csvview"), -- Edit CSV  files more visually
-    require("plugins/diffview"), -- Show git diffs
     require("plugins/fzf-lua"), -- Fuzzy finder
     require("plugins/gitsigns"), -- Show git changes in the gutter
     require("plugins/hardtime"), -- Force good vim habbits
     require("plugins/indent-blankline"), -- Show indent lines
     require("plugins/live-preview"), -- Open MarkDown, HTML, SVG, ... preview like VSCode
     require("plugins/lualine"), -- Status line
+    require("plugins/luasnip"), -- Snippets
     require("plugins/neo-tree"), -- File explorer using tree layout
     require("plugins/nvim-highlight-colors"), -- Highlight colors in hex, rgb, ...
     require("plugins/nvim-lint"), -- Linting

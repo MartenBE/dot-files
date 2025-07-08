@@ -222,7 +222,6 @@ alias df='duf'
 alias du='dua'
 alias showdisks='ls -l /dev/disk/by-id'
 alias pubip='curl icanhazip.com'
-alias update='~/.dotfiles/scripts/update.sh'
 alias yt-dlp='yt-dlp --write-subs'
 alias temps='watch -n 1 sensors'
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS

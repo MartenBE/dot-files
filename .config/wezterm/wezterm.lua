@@ -19,13 +19,13 @@ local dark_colors = {
 config.color_scheme = dark_theme
 config.colors = dark_colors
 
--- config.font_size = 12.5
--- config.font = wezterm.font("JetBrainsMono Nerd Font")
-
 config.font_size = 12.5
-config.font = wezterm.font("Fira Code Nerd Font")
-config.underline_position = "200%"
-config.underline_thickness = "200%"
+config.font = wezterm.font("JetBrainsMono Nerd Font")
+
+-- config.font_size = 12.5
+-- config.font = wezterm.font("Fira Code Nerd Font")
+-- config.underline_position = "200%"
+-- config.underline_thickness = "200%"
 
 config.enable_scroll_bar = true
 config.window_padding = {
