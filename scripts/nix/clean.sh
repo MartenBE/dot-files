@@ -27,4 +27,11 @@ echo
 sudo nix-store --optimise
 nix-store --optimise
 
+echo
+echo "=== Storage used in nix store ==="
+echo
+
+sudo du -s -h /nix/store
+
+echo
 echo "Done ..."
