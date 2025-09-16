@@ -26,6 +26,9 @@ return {
 
                 -- Jump to the implementation of the word under your cursor
                 vim.keymap.set("n", "gri", fzf_lua.lsp_implementations, { desc = "[G]oto [I]mplementation" })
+
+                -- Show signature
+                vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { desc = "Show signature" })
             end,
         })
 
@@ -37,6 +40,7 @@ return {
             "docker_compose_language_service",
             "gradle_ls",
             "html",
+            "jdtls",
             "jinja_lsp",
             "jsonls",
             "lua_ls",
