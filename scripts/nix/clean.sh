@@ -10,17 +10,6 @@ sudo nix-collect-garbage --delete-old
 nix-collect-garbage --delete-old
 
 echo
-echo "=== nh clean ==="
-echo
-
-if command -v nh &>/dev/null; then
-	sudo nh clean all
-	nh clean all
-else
-	echo "nh is not installed"
-fi
-
-echo
 echo "=== nix-store --optimise ==="
 echo
 
