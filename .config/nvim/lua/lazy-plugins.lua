@@ -19,6 +19,7 @@ require("lazy").setup({
     require("plugins/nvim-treesitter"), -- Syntax highlighting, ... using treesitter
     require("plugins/fyler"), -- File explorer
     require("plugins/quicker"), -- Better quickfix list
+    require("plugins/sidekick"), -- AI sidekick
     require("plugins/smear-cursor"), -- Animate cursor movement
     require("plugins/smart-splits"), -- Smart splits
     require("plugins/treesj"), -- Split/join lines with treesitter
