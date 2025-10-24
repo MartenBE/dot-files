@@ -109,6 +109,7 @@ SUGGESTION="#888888"
 
 # Startship ####################################################################
 
+# https://github.com/NixOS/nixpkgs/issues/450347
 . "${WEZTERM_EXECUTABLE_DIR}/../etc/profile.d/wezterm.sh" # Support for semantic zones
 
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml" # https://github.com/starship/starship/issues/896
