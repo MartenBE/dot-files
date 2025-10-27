@@ -37,6 +37,7 @@ return {
             "bashls",
             "clangd",
             "cssls",
+            "copilot-language-server",
             "docker_compose_language_service",
             "gradle_ls",
             "html",
