@@ -38,6 +38,7 @@ config.window_padding = {
 -- https://github.com/wez/wezterm/issues/6334
 -- https://blurbusters.com/faq/benefits-of-frame-rate-above-refresh-rate/#:~:text=Running%20at%20frame%20rates%20much,%2Dbuffered%20modes%2C%20etc
 config.max_fps = 120
+config.animation_fps = 120
 
 -- Functions -------------------------------------------------------------------
 
@@ -61,7 +62,7 @@ smart_splits.apply_to_config(config)
 -- Keys ------------------------------------------------------------------------
 
 config.disable_default_key_bindings = true
-config.leader = { key = "a", mods = "CTRL" }
+config.leader = { key = " ", mods = "CTRL" }
 config.keys = {
 	-- https://wezfurlong.org/wezterm/config/keys.html
 	-- https://wezfurlong.org/wezterm/config/default-keys.html

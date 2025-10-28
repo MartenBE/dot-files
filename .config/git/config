@@ -1,16 +1,22 @@
-; https://jvns.ca/blog/2024/02/16/popular-git-config-options/
-; https://luppeng.wordpress.com/2020/10/10/when-to-use-each-of-the-git-diff-algorithms/
+# https://jvns.ca/blog/2024/02/16/popular-git-config-options/
+# https://luppeng.wordpress.com/2020/10/10/when-to-use-each-of-the-git-diff-algorithms/
 
 [alias]
     tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(dim green)(%cr)%Creset %C(blue)%an%Creset' --graph
-    diffword = diff --color-words
-    nvimdiff = "!nvim -c \"DiffviewOpen\""
+    diffw = diff --color-words
 
 [commit]
     gpgsign = false
 
 [diff]
     algorithm = histogram
+    tool = vimdiff
+
+[difftool]
+    prompt = false
+
+[difftool "vimdiff"]
+    cmd = nvim -d "$LOCAL" "$REMOTE"
 
 [help]
     autocorrect = prompt
@@ -19,7 +25,14 @@
     defaultBranch = main
 
 [merge]
-    conflictstyle = diff3
+    conflictstyle = zdiff3
+    tool = vimdiff
+
+[mergetool]
+    prompt = false
+
+[mergetool "vimdiff"]
+    cmd = nvim -d "$BASE" "$LOCAL" "$REMOTE" "$MERGED" -c 'wincmd w' -c 'wincmd J'
 
 [pull]
     ff =  only
@@ -28,7 +41,6 @@
 [user]
     email = martijn.saelens@protonmail.com
     name = Martijn Saelens
-    signingkey = 9407ED0C99F39F80
 
 [filter "lfs"]
     clean = git-lfs clean -- %f
