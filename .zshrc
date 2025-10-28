@@ -3,6 +3,7 @@
 # Exports ######################################################################
 
 export EDITOR="nvim"
+export MANPAGER="nvim -c 'Man!'"
 export XDG_CONFIG_HOME="${HOME}/.config"
 export XDG_CACHE_HOME="${HOME}/.cache"
 export PATH="${PATH}:${HOME}/.local/bin:${HOME}/bin"
@@ -11,10 +12,12 @@ export PATH="${PATH}:${HOME}/.local/bin:${HOME}/bin"
 
 # Options
 setopt HIST_IGNORE_SPACE # Ignore commands that start with a space
+setopt INC_APPEND_HISTORY # Writes each command to history immediately after execution
+setopt SHARE_HISTORY # Merges history between running sessions in memory
 setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
 
 # History
-HISTFILE="${HOME}/.histfile"
+HISTFILE="${XDG_CACHE_HOME}/.zsh_history"
 HISTSIZE="1000000"
 SAVEHIST="1000000"
 
@@ -194,15 +197,6 @@ export EZA_COLORS
 
 export PYTHONSTARTUP="${HOME}/.config/python/startup.py"
 
-# GitHub copilot ###############################################################
-
-# TODO
-
-# if command -v gh &> /dev/null
-# then
-#     eval "$(gh copilot alias -- zsh)"
-# fi
-
 # Direnv #######################################################################
 
 eval "$(direnv hook zsh)"
@@ -216,9 +210,9 @@ eval "$(direnv hook zsh)"
 
 alias cat='bat'
 alias ls='ls --color=auto'
-alias eza='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status'
+alias eza='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink'
 alias ll='eza --all' # Second --all gives additional info
-alias tree='eza --tree'
+alias lt='eza --tree'
 alias less='less --RAW-CONTROL-CHARS'
 alias dd='dd status=progress'
 alias showdisks='ls -l /dev/disk/by-id'
