@@ -27,6 +27,7 @@ vim.opt.listchars = { -- TODO: Change to `vim.o.listchars` when https://github.c
     extends = "⟩",
     precedes = "⟨",
 } -- Symbols to show instead of whitespace characters
+vim.opt.fillchars = { diff = "╱" } -- Don't use `-------------...` to display lines deleted in local compared to remote in git diff. Note: this is not a regular slash!
 vim.o.ignorecase = true -- Ignore case by default
 vim.o.smartcase = true -- Make search case sensitive only if it contains uppercase letters
 vim.o.splitbelow = true -- Open new split panes to bottom
