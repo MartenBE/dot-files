@@ -1,3 +1,6 @@
 btop.log
 kitty.conf.bak
 lazy-lock.json
+
+windows/*
+!windows/Vagrantfile
