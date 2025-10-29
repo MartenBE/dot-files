@@ -4,7 +4,7 @@ return {
     cmd = { "ConformInfo" },
     keys = {
         {
-            "<leader>f",
+            "grf",
             function()
                 require("conform").format({ async = true })
             end,

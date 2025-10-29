@@ -208,7 +208,6 @@ eval "$(direnv hook zsh)"
 # commands in script.sh will directly affect the current shell, including
 # options like set -e. This could terminate the terminal if an error occurs.
 
-alias cat='bat'
 alias ls='ls --color=auto'
 alias eza='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink'
 alias ll='eza --all' # Second --all gives additional info
