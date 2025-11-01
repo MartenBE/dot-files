@@ -4,9 +4,11 @@ return {
     cmd = { "ConformInfo" },
     keys = {
         {
-            "grf",
+            "gq",
             function()
-                require("conform").format({ async = true })
+                require("conform").format({
+                    async = true,
+                })
             end,
             mode = "",
             desc = "Format buffer",
