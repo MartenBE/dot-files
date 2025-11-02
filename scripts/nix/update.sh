@@ -53,7 +53,7 @@ if command -v nvim &>/dev/null; then
 		sort
 	echo "Updated plugins"
 	echo
-	nvim --headless -c "TSUpdateSync" -c 'qa'
+	nvim --headless -c "TSUpdate" -c 'qa'
 	echo # Newline necessary
 	echo "Updated treesitter language parsers"
 else
