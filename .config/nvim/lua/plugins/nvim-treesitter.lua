@@ -1,17 +1,44 @@
 return {
     "nvim-treesitter/nvim-treesitter",
+    lazy = false,
+    branch = "main", -- Use 'main' branch to get latest updates as 'master' is deprecated
     build = ":TSUpdate",
     config = function() -- `opts = {}` doesn't work, see https://github.com/folke/lazy.nvim/issues/1917
-        require("nvim-treesitter.configs").setup({
-            ensure_installed = "all",
-            auto_install = false,
+        local ts = require("nvim-treesitter")
 
-            highlight = {
-                enable = true
-            },
-            indent = {
-                enable = true
-            },
+        -- ts.setup()
+        ts.install({"all"})
+
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("EnableTreesitter", { clear = true }),
+            desc = "Try to enable treesitter",
+            pattern = "*",
+            callback = function()
+                local ft = vim.bo.filetype
+                local excluded = {
+                    fzf = true,
+                    fzflua_backdrop = true,
+                    fidget = true,
+                    help = true,
+                    checkhealth = true
+                }
+
+                if excluded[ft] then
+                    return
+                end
+
+                local ok, err = pcall(function()
+                    vim.treesitter.start()
+                    vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+                    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end)
+
+                if ok then
+                    vim.notify("Tree-sitter enabled for " .. ft, vim.log.levels.INFO)
+                else
+                    vim.notify("Tree-sitter not available for " .. ft, vim.log.levels.WARN)
+                end
+            end,
         })
     end,
 }
