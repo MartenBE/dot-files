@@ -60,6 +60,13 @@ return {
                     },
                 },
                 {
+                    function()
+                        if vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil then
+                            return "TS"
+                        end
+                    end
+                },
+                {
                     "encoding",
                     show_bomb = true,
                 },

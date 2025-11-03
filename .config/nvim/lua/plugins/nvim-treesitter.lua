@@ -6,8 +6,7 @@ return {
     config = function() -- `opts = {}` doesn't work, see https://github.com/folke/lazy.nvim/issues/1917
         local ts = require("nvim-treesitter")
 
-        -- ts.setup()
-        ts.install({"all"})
+        ts.install({ "all" })
 
         vim.api.nvim_create_autocmd("FileType", {
             group = vim.api.nvim_create_augroup("EnableTreesitter", { clear = true }),
@@ -16,11 +15,12 @@ return {
             callback = function()
                 local ft = vim.bo.filetype
                 local excluded = {
-                    fzf = true,
-                    fzflua_backdrop = true,
+                    checkhealth = true,
                     fidget = true,
+                    Fyler = true,
+                    fzflua_backdrop = true,
+                    fzf = true,
                     help = true,
-                    checkhealth = true
                 }
 
                 if excluded[ft] then
