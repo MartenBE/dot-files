@@ -74,7 +74,7 @@ config.keys = {
 	-- Panes
 	{ key = "v", mods = "LEADER", action = wezterm.action.SplitVertical },
 	{ key = "s", mods = "LEADER", action = wezterm.action.SplitHorizontal },
-	{ key = "q", mods = "LEADER", action = wezterm.action({ CloseCurrentPane = { confirm = true } }) },
+	{ key = "c", mods = "LEADER", action = wezterm.action({ CloseCurrentPane = { confirm = true } }) },
 	{ key = "h", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Left") },
 	{ key = "j", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Down") },
 	{ key = "k", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Up") },
