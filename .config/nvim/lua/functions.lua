@@ -5,7 +5,7 @@ function draw_horizontal_rule(char, endcolumn)
     -- Determine char to draw the line with
     if not char then
         if not line or string.len(line) == 0 then
-            vim.api.nvim_notify("ERROR: No char", vim.log.levels.ERROR, {})
+            vim.notify("ERROR: No char", vim.log.levels.ERROR)
             return
         end
 
@@ -16,31 +16,23 @@ function draw_horizontal_rule(char, endcolumn)
     if not endcolumn then
         local colorcolumn = vim.opt.colorcolumn:get()
         if not next(colorcolumn) then
-            vim.api.nvim_notify("ERROR: No endcolumn and no colorcolumn", vim.log.levels.ERROR, {})
+            vim.notify("ERROR: No endcolumn and no colorcolumn", vim.log.levels.ERROR)
             return
         end
 
         local i = 1
         while i <= #colorcolumn and column > tonumber(colorcolumn[i]) do
-            vim.api.nvim_notify(colorcolumn[i], vim.log.levels.INFO, {})
+            vim.notify(colorcolumn[i], vim.log.levels.INFO)
             i = i + 1
         end
 
         if i > #colorcolumn then
-            vim.api.nvim_notify(
-                "ERROR: Current column is greater than all colorcolumn values",
-                vim.log.levels.ERROR,
-                {}
-            )
+            vim.notify("ERROR: Current column is greater than all colorcolumn values", vim.log.levels.ERROR)
             return
         end
 
         endcolumn = tonumber(colorcolumn[i])
-        vim.api.nvim_notify(
-            "INFO: Selected " .. endcolumn .. " from colorcolumn values as endcolumn",
-            vim.log.levels.INFO,
-            {}
-        )
+        vim.notify("INFO: Selected " .. endcolumn .. " from colorcolumn values as endcolumn", vim.log.levels.INFO)
     end
 
     amount_char = (endcolumn - string.len(line))
