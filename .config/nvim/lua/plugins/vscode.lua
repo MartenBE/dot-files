@@ -32,6 +32,7 @@ return {
 				DiagnosticVirtualTextHint = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
                 CursorLine = { bg = blend(c.vscCursorDarkDark, c.vscBack, 0.5) }, -- Dimmed vscCursorDarkDark
                 NeoTreeDimText = { bg = "NONE" }, -- https://github.com/Mofiqul/vscode.nvim/issues/220
+                DiffDelete = { fg = c.vscGray },
 			},
 		})
 		require("vscode").load() -- why?
