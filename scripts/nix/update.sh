@@ -48,12 +48,12 @@ sudo nixos-rebuild switch --flake "${NIXOS_DIR}#$(hostname)"
 header "neovim"
 
 if command -v nvim &>/dev/null; then
-	nvim --headless "+Lazy! sync" +qa |
+	nvim --headless -c "Lazy! sync" -c "qa" |
 		grep --fixed-strings 'Finished task checkout' |
 		sort
 	echo "Updated plugins"
 	echo
-	nvim --headless -c "TSUpdate" -c 'qa'
+	nvim --headless -c "TSUpdate" -c "qa"
 	echo # Newline necessary
 	echo "Updated treesitter language parsers"
 else
