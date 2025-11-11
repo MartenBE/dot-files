@@ -19,9 +19,6 @@ setopt HIST_REDUCE_BLANKS # trim superfluous spaces
 setopt INC_APPEND_HISTORY # Writes each command to history immediately after execution
 setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
 setopt SHARE_HISTORY # Merges history between running sessions in memory
-# setopt AUTO_LIST # automatically list choices on ambiguous completion
-# setopt AUTO_MENU # automatically use menu completion
-# setopt ALWAYS_TO_END # move cursor to end if word had one match
 
 # History
 export HISTFILE="${XDG_CACHE_HOME}/.zsh_history"
@@ -240,12 +237,15 @@ then
     # Disable sort when completing `git checkout`
     zstyle ':completion:*:git-checkout:*' sort false
 
-    # Set descriptions format to enable group support
-    # NOTE: don't use escape sequences (like '%F{red}%d%f') here, fzf-tab will ignore them
-    zstyle ':completion:*:descriptions' format '[%d]'
-
     # Set list-colors to enable filename colorizing
     zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+
+    # Disable grouping
+    zstyle ':completion:*' group-name 'single'
+    zstyle ':completion:*' format ''
+
+    # No prefixes prepending the list entries
+    zstyle ':fzf-tab:*' prefix ''
 
     # Force zsh not to show completion menu, which allows fzf-tab to capture the unambiguous prefix
     zstyle ':completion:*' menu no
