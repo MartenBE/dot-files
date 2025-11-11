@@ -11,19 +11,27 @@ export PATH="${PATH}:${HOME}/.local/bin:${HOME}/bin"
 # Settings #####################################################################
 
 # Options
+setopt CORRECT # Ask to correct command if typo detected
+setopt HIST_FIND_NO_DUPS # skip duplicates when searching history
+setopt HIST_IGNORE_DUPS # don’t store duplicate lines
 setopt HIST_IGNORE_SPACE # Ignore commands that start with a space
+setopt HIST_REDUCE_BLANKS # trim superfluous spaces
 setopt INC_APPEND_HISTORY # Writes each command to history immediately after execution
-setopt SHARE_HISTORY # Merges history between running sessions in memory
 setopt INTERACTIVE_COMMENTS # Allow comments in interactive shell
+setopt SHARE_HISTORY # Merges history between running sessions in memory
+# setopt AUTO_LIST # automatically list choices on ambiguous completion
+# setopt AUTO_MENU # automatically use menu completion
+# setopt ALWAYS_TO_END # move cursor to end if word had one match
 
 # History
-HISTFILE="${XDG_CACHE_HOME}/.zsh_history"
-HISTSIZE="1000000"
-SAVEHIST="1000000"
+export HISTFILE="${XDG_CACHE_HOME}/.zsh_history"
+export HISTSIZE="1000000"
+export SAVEHIST="${HISTSIZE}"
 
 # Autocompletion setup
 # https://thevaluable.dev/zsh-completion-guide-examples/
 # https://zsh.sourceforge.io/Doc/Release/Completion-System.html
+zmodload zsh/complist
 zstyle :compinstall filename "${HOME}/.zshrc"
 autoload -Uz compinit
 compinit
@@ -37,11 +45,8 @@ zstyle ':completion:*' completer _extensions _complete _approximate
 # Menu for completion
 zstyle ':completion:*' menu select
 
-# List entries in rows instead of columns in completion menu
-zstyle ':completion:*' list-rows-first true
-
 # Same colors as `ls` in completion menu
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
 # Group entries in completion menu
 zstyle ':completion:*' group-name ''
@@ -51,39 +56,18 @@ zstyle ':completion:*:*:*:*:messages' format '%F{purple}--- %d ---%f'
 zstyle ':completion:*:*:*:*:corrections' format '%F{yellow}--- %d (errors: %e) ---%f'
 zstyle ':completion:*:*:*:*:warnings' format '%F{red}--- no matches found ---%f'
 
+# Show prompt if list larger than screen
+zstyle ':completion:*' list-prompt '--- more ---'
+
 # `//` should be treated as `/`
 zstyle ':completion:*' squeeze-slashes true
+
+# prefer completing for an option instead of a directory stack
+zstyle ':completion:*' complete-options true
 
 # Enable caching
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
-
-# Suddenly gives weird issues (like inserting H + newline when pressing Home etc.)
-#
-# # Use vi keybindings
-# bindkey -v
-
-# # Fix backspace bug when switching modes: backspace doesn't work after insert -> normal -> insert mode
-# # https://vi.stackexchange.com/questions/31671/set-o-vi-in-zsh-backspace-doesnt-delete-non-inserted-characters
-# bindkey -M viins "^?" backward-delete-char
-# bindkey -M vicmd "^?" backward-delete-char
-
-# # Additional keybindings (detected with `od -c`)
-# bindkey -M viins "^[[H" beginning-of-line
-# bindkey -M vicmd "^[[H" beginning-of-line
-# bindkey -M viins "^[[F" end-of-line
-# bindkey -M vicmd "^[[F" end-of-line
-# bindkey -M viins "^[[3~" delete-char
-# bindkey -M vicmd "^[[3~" delete-char
-# bindkey -M viins '^P' up-history
-# bindkey -M viins '^N' down-history
-
-# # Use vi keys in completion menu
-# zmodload zsh/complist
-# bindkey -M menuselect 'h' vi-backward-char
-# bindkey -M menuselect 'j' vi-down-line-or-history
-# bindkey -M menuselect 'k' vi-up-line-or-history
-# bindkey -M menuselect 'l' vi-forward-char
 
 # Colors #######################################################################
 
@@ -113,7 +97,11 @@ SUGGESTION="#888888"
 # Startship ####################################################################
 
 # https://github.com/NixOS/nixpkgs/issues/450347
-. "${WEZTERM_EXECUTABLE_DIR}/../etc/profile.d/wezterm.sh" # Support for semantic zones
+wezterm_shell_integration_file="$(nix path-info nixpkgs#wezterm)/etc/profile.d/wezterm.sh" # Support for semantic zones
+if [ -e "${wezterm_shell_integration_file}" ]
+then
+    source "${wezterm_shell_integration_file}"
+fi
 
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml" # https://github.com/starship/starship/issues/896
 eval "$(starship init zsh)"
@@ -242,17 +230,28 @@ alias ..='up'
 
 # ZSH plugins ##################################################################
 
-# https://github.com/zsh-users/zsh-autosuggestions
-# sudo dnf install zsh-autosuggestions
-
-autosuggestions_file="/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-if [ -f "${autosuggestions_file}" ]
+zsh_fzf_tab_file="$(nix path-info nixpkgs#zsh-fzf-tab)/share/fzf-tab/fzf-tab.plugin.zsh"
+if [ -e "${zsh_fzf_tab_file}" ]
 then
-    source "${autosuggestions_file}"
-fi
+    source "${zsh_fzf_tab_file}"
 
-# https://github.com/zsh-users/zsh-syntax-highlighting
-# sudo dnf install zsh-syntax-highlighting
+    # Disable sort when completing `git checkout`
+    zstyle ':completion:*:git-checkout:*' sort false
+
+    # Set descriptions format to enable group support
+    # NOTE: don't use escape sequences (like '%F{red}%d%f') here, fzf-tab will ignore them
+    zstyle ':completion:*:descriptions' format '[%d]'
+
+    # Set list-colors to enable filename colorizing
+    zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+
+    # Force zsh not to show completion menu, which allows fzf-tab to capture the unambiguous prefix
+    zstyle ':completion:*' menu no
+
+    # Use fzf default options
+    # NOTE: This may lead to unexpected behavior since some flags break this plugin. See https://github.com/Aloxaf/fzf-tab/issues/455.
+    zstyle ':fzf-tab:*' use-fzf-default-opts yes
+fi
 
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main regexp)
 
@@ -278,9 +277,3 @@ ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${ERROR}"
 typeset -A ZSH_HIGHLIGHT_REGEXP
 ZSH_HIGHLIGHT_REGEXP+=('\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${KEYWORD_OR_VARIABLE}") # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
 
-# **Must be last!** https://github.com/zsh-users/zsh-syntax-highlighting?tab=readme-ov-file#why-must-zsh-syntax-highlightingzsh-be-sourced-at-the-end-of-the-zshrc-file
-syntax_highlights_file="/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-if [ -f "${syntax_highlights_file}" ]
-then
-    source "${syntax_highlights_file}"
-fi

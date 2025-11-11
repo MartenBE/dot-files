@@ -21,6 +21,9 @@ return {
                     fzflua_backdrop = true,
                     fzf = true,
                     help = true,
+                    lazy = true,
+                    lazy_backdrop = true,
+                    man = true,
                 }
 
                 if excluded[ft] then

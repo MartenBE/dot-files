@@ -74,7 +74,7 @@ config.keys = {
 	-- Panes
 	{ key = "v", mods = "LEADER", action = wezterm.action.SplitVertical },
 	{ key = "s", mods = "LEADER", action = wezterm.action.SplitHorizontal },
-	{ key = "c", mods = "LEADER", action = wezterm.action({ CloseCurrentPane = { confirm = true } }) },
+	{ key = "q", mods = "LEADER", action = wezterm.action({ CloseCurrentPane = { confirm = true } }) },
 	{ key = "h", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Left") },
 	{ key = "j", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Down") },
 	{ key = "k", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Up") },
@@ -108,7 +108,7 @@ config.keys = {
 	{ key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 	{ key = "f", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
-	{ key = "t", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
+	{ key = "c", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
 	{ key = "o", mods = "LEADER", action = wezterm.action({ EmitEvent = "save-output" }) },
 }
 config.mouse_bindings = {
