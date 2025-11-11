@@ -101,6 +101,8 @@ wezterm_shell_integration_file="$(nix path-info nixpkgs#wezterm)/etc/profile.d/w
 if [ -e "${wezterm_shell_integration_file}" ]
 then
     source "${wezterm_shell_integration_file}"
+else
+    echo "WARNING: Wezterm shell integration not found!"
 fi
 
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml" # https://github.com/starship/starship/issues/896
@@ -251,6 +253,8 @@ then
     # Use fzf default options
     # NOTE: This may lead to unexpected behavior since some flags break this plugin. See https://github.com/Aloxaf/fzf-tab/issues/455.
     zstyle ':fzf-tab:*' use-fzf-default-opts yes
+else
+    echo "WARNING: FZF tab integration not found!"
 fi
 
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main regexp)
