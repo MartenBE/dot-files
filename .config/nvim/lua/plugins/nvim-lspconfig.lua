@@ -1,5 +1,4 @@
 return {
-    -- Main LSP Configuration by https://github.com/nvim-lua/kickstart.nvim/blob/master/init.lua
     "neovim/nvim-lspconfig",
     dependencies = {
         { "j-hui/fidget.nvim", opts = {} }, -- Useful status updates for LSP.
@@ -37,7 +36,7 @@ return {
             "bashls",
             "clangd",
             "cssls",
-            "copilot-language-server",
+            "copilot",
             "docker_compose_language_service",
             "gradle_ls",
             "html",

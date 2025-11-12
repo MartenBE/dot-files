@@ -12,6 +12,7 @@
 -- https://www.reddit.com/r/neovim/comments/y12zjk/when_setting_space_as_leader_then_there_is_a/
 
 vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
+vim.keymap.set("n", "<C-c>", "<cmd>qa<cr>", { desc = "Quit all windows" })
 vim.keymap.set("n", "<leader>cw", "g<C-g>", { desc = "Count words in buffer" })
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
