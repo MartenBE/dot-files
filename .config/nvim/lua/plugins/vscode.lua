@@ -33,6 +33,10 @@ return {
                 CursorLine = { bg = blend(c.vscCursorDarkDark, c.vscBack, 0.5) }, -- Dimmed vscCursorDarkDark
                 NeoTreeDimText = { bg = "NONE" }, -- https://github.com/Mofiqul/vscode.nvim/issues/220
                 DiffDelete = { fg = c.vscGray, bg = c.vscDiffRedDark },
+                SpellBad = { undercurl = true, sp = c.vscRed },
+                SpellCap = { undercurl = true, sp = c.vscYellow },
+                SpellLocal = { undercurl = true, sp = c.vscBlueGreen },
+                SpellRare = { undercurl = true, sp = c.vscBlue },
             },
         })
         require("vscode").load() -- why?
