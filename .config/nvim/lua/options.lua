@@ -46,3 +46,5 @@ if vim.fn.executable("rg") then
     vim.o.grepformat = "%f:%l:%c:%m" -- Ripgrep format: file:line:column:message
 end
 vim.o.winborder = "single" -- Default borders
+vim.o.spell = true
+vim.o.spelllang = "en_us,nl,programming"

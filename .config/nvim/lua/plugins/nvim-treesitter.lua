@@ -24,6 +24,7 @@ return {
                     lazy = true,
                     lazy_backdrop = true,
                     man = true,
+                    text = true,
                 }
 
                 if excluded[ft] then

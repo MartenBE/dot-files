@@ -4,6 +4,9 @@ local config = wezterm.config_builder()
 
 -- GUI -------------------------------------------------------------------------
 
+-- Allow undercurl etc.
+config.term = 'wezterm'
+
 local light_theme = "AtomOneLight"
 local light_colors = {
 	foreground = "#000000",

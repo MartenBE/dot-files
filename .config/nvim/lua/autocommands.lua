@@ -43,16 +43,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
--- Enable spell checking for text, markdown, and tex files
-vim.api.nvim_create_autocmd("FileType", {
-    group = vim.api.nvim_create_augroup("EnableSpellCheck", { clear = true }),
-    pattern = { "text", "markdown", "tex" },
-    callback = function()
-        vim.opt_local.spell = true
-        vim.opt_local.spelllang = "en_us,nl,programming"
-    end,
-})
-
 -- Disable line numbers in terminal buffers
 vim.api.nvim_create_autocmd("TermOpen", {
     group = vim.api.nvim_create_augroup("DisableLineNumbersInTerminal", { clear = true }),
