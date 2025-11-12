@@ -66,6 +66,16 @@ zstyle ':completion:*' complete-options true
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
 
+# Enable C-x C-e to edit a command in $EDITOR
+autoload -U edit-command-line
+# Emacs style
+zle -N edit-command-line
+bindkey '^xe' edit-command-line
+bindkey '^x^e' edit-command-line
+# Vi style:
+# zle -N edit-command-line
+# bindkey -M vicmd v edit-command-line
+
 # Colors #######################################################################
 
 # Based on
