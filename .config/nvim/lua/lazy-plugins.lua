@@ -1,5 +1,5 @@
 require("lazy").setup({
-    require("plugins/blink"), -- Autocompletion menu
+    require("plugins/blink"), -- Autocompletion menu and snippets
     require("plugins/coerce"), -- Switch between camelCase, PascalCase, snake_case, kebab-case, ...
     require("plugins/conform"), -- Formatting
     require("plugins/csvview"), -- Edit CSV  files more visually
@@ -9,7 +9,6 @@ require("lazy").setup({
     require("plugins/indent-blankline"), -- Show indent lines
     require("plugins/live-preview"), -- Open MarkDown, HTML, SVG, ... preview like VSCode
     require("plugins/lualine"), -- Status line
-    require("plugins/luasnip"), -- Snippets
     require("plugins/nvim-highlight-colors"), -- Highlight colors in hex, rgb, ...
     require("plugins/nvim-lint"), -- Linting
     require("plugins/nvim-lightbulb"), -- Show lightbulb when code action is available

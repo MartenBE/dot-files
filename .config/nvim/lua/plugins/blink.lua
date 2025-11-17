@@ -8,22 +8,9 @@ return {
 			use_nvim_cmp_as_default = true,
 			nerd_font_variant = "mono",
 		},
-		completion = {
-			menu = {
-				border = "rounded",
-			},
-			documentation = {
-				window = {
-					border = "rounded",
-				},
-			},
-		},
 		-- Experimental: https://cmp.saghen.dev/configuration/signature.html
 		signature = {
 			enabled = true,
-			window = {
-				border = "rounded",
-			},
 		},
 	},
 }

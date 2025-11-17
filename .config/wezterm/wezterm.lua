@@ -65,7 +65,7 @@ smart_splits.apply_to_config(config)
 -- Keys ------------------------------------------------------------------------
 
 config.disable_default_key_bindings = true
-config.leader = { key = " ", mods = "CTRL" }
+config.leader = { key = " ", mods = "SHIFT" }
 config.keys = {
 	-- https://wezfurlong.org/wezterm/config/keys.html
 	-- https://wezfurlong.org/wezterm/config/default-keys.html
