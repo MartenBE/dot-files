@@ -17,12 +17,13 @@ return {
                 local excluded = {
                     checkhealth = true,
                     fidget = true,
+                    fyler = true,
                     Fyler = true,
                     fzflua_backdrop = true,
                     fzf = true,
                     help = true,
-                    lazy = true,
                     lazy_backdrop = true,
+                    lazy = true,
                     man = true,
                     text = true,
                 }
