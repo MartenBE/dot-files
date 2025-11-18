@@ -6,6 +6,5 @@ return {
 		vim.keymap.set("n", "<C-j>", smart_splits.move_cursor_down)
 		vim.keymap.set("n", "<C-k>", smart_splits.move_cursor_up)
 		vim.keymap.set("n", "<C-l>", smart_splits.move_cursor_right)
-		vim.keymap.set("n", "<C-\\>", smart_splits.move_cursor_previous)
 	end,
 }
