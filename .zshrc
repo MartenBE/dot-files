@@ -221,6 +221,7 @@ alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"
 alias history='history -t "%F %T"'
 alias vi='nvim'
 alias vim='nvim'
+alias gitg='git-graph --no-pager --color always | bat'
 
 mkcd() {
     mkdir -p "${1}" && cd "${1}"
