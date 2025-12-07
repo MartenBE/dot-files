@@ -9,6 +9,7 @@ require("lazy").setup({
     require("plugins/indent-blankline"), -- Show indent lines
     require("plugins/live-preview"), -- Open MarkDown, HTML, SVG, ... preview like VSCode
     require("plugins/lualine"), -- Status line
+    require("plugins/nvim-dap"), -- Debugger
     require("plugins/nvim-highlight-colors"), -- Highlight colors in hex, rgb, ...
     require("plugins/nvim-lint"), -- Linting
     require("plugins/nvim-lightbulb"), -- Show lightbulb when code action is available

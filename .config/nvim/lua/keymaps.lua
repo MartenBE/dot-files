@@ -28,7 +28,7 @@ vim.keymap.set("n", "<leader>v", "<cmd>split<cr>", { desc = "Split vertical" })
 vim.keymap.set("n", "<leader>s", "<cmd>vsplit<cr>", { desc = "Split horizontal" })
 
 -- Custom functions
-vim.keymap.set("n", "<leader>dr", "<cmd>lua draw_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })
+vim.keymap.set("n", "<leader>ir", "<cmd>lua insert_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })
 vim.keymap.set("n", "<leader>th", "<cmd>lua toggle_light_dark_theme()<cr>", { desc = "Toggle light/dark theme" })
 vim.keymap.set("n", "<leader>td", "<cmd>lua toggle_diagnostics()<cr>", { desc = "Toggle diagnostics" })
 
