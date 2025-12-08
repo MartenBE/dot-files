@@ -15,6 +15,6 @@ return {
         },
     },
     keys = {
-        { "<leader>e", "<cmd>Fyler<cr>", mode = "n" },
+        { "<leader>o", "<cmd>Fyler<cr>", mode = "n" },
     },
 }

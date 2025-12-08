@@ -11,25 +11,27 @@
 -- If this happens, check the offending keymap with `:verbose imap <leader>`
 -- https://www.reddit.com/r/neovim/comments/y12zjk/when_setting_space_as_leader_then_there_is_a/
 
-vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
 vim.keymap.set("n", "<C-c>", "<cmd>qa<cr>", { desc = "Quit all windows" })
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center cursor" })
+vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
+vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
+vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
+vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center cursor" })
+vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
 vim.keymap.set("n", "<leader>cw", "g<C-g>", { desc = "Count words in buffer" })
+vim.keymap.set("n", "<leader>ef", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
+vim.keymap.set("n", "<leader>el", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
+vim.keymap.set("n", "<leader>s", "<cmd>vsplit<cr>", { desc = "Split horizontal" })
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
-vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
-vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center cursor" })
-vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center cursor" })
-vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center cursor" })
-vim.keymap.set("n", "N", "Nzzzv", { desc = "Goto previous search result and center cursor" })
 vim.keymap.set("n", "<leader>v", "<cmd>split<cr>", { desc = "Split vertical" })
-vim.keymap.set("n", "<leader>s", "<cmd>vsplit<cr>", { desc = "Split horizontal" })
+vim.keymap.set("n", "N", "Nzzzv", { desc = "Goto previous search result and center cursor" })
+vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center cursor" })
 
 -- Custom functions
 vim.keymap.set("n", "<leader>ir", "<cmd>lua insert_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })
-vim.keymap.set("n", "<leader>th", "<cmd>lua toggle_light_dark_theme()<cr>", { desc = "Toggle light/dark theme" })
 vim.keymap.set("n", "<leader>td", "<cmd>lua toggle_diagnostics()<cr>", { desc = "Toggle diagnostics" })
+vim.keymap.set("n", "<leader>th", "<cmd>lua toggle_light_dark_theme()<cr>", { desc = "Toggle light/dark theme" })
 
 -- Plugin keymaps are specified in the plugin configuration files with the `key` key.

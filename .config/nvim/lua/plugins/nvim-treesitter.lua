@@ -16,6 +16,13 @@ return {
                 local ft = vim.bo.filetype
                 local excluded = {
                     checkhealth = true,
+                    ["dap-repl"] = true,
+                    dapui_breakpoints = true,
+                    dapui_console = true,
+                    dapui_hover = true,
+                    dapui_watches = true,
+                    dapui_scopes = true,
+                    dapui_stacks = true,
                     fidget = true,
                     fyler = true,
                     Fyler = true,
@@ -25,6 +32,7 @@ return {
                     lazy_backdrop = true,
                     lazy = true,
                     man = true,
+                    qf = true,
                     text = true,
                 }
 

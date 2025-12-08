@@ -29,10 +29,7 @@ vim.diagnostic.config({
     signs = {
         text = diagnostic_signs,
     },
-    virtual_lines = {
-        current_line = true,
-        format = diagnostic_format,
-    },
     underline = true,
     severity_sort = true,
+    update_in_insert = true,
 })
