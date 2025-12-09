@@ -1,3 +1,31 @@
+--- @param trunc_width number trunctates component when screen width is less then trunc_width
+--- @param trunc_len number truncates component to trunc_len number of chars
+--- @param ellipsis boolean whether to enable adding '...' at end after truncation
+--- return function that can format the component accordingly
+--- https://github.com/nvim-lualine/lualine.nvim/wiki/Component-snippets
+local function trunc_to_len(min_win_width, trunc_len, ellipsis)
+    return function(str)
+        local win_width = vim.fn.winwidth(0)
+        if str ~= "" and win_width < min_win_width and #str > trunc_len then
+            return str:sub(1, trunc_len) .. (ellipsis and "…" or "")
+        end
+        return str
+    end
+end
+
+--- @param trunc_width number trunctates component when screen width is less then trunc_width
+--- return function that can format the component accordingly
+--- https://github.com/nvim-lualine/lualine.nvim/wiki/Component-snippets
+local function trunc_to_str(min_win_width, new_str)
+    return function(str)
+        local win_width = vim.fn.winwidth(0)
+        if str ~= "" and win_width < min_win_width then
+            return new_str
+        end
+        return str
+    end
+end
+
 return {
     "nvim-lualine/lualine.nvim",
     dependencies = {
@@ -69,7 +97,8 @@ return {
 
                         return "LSP:" .. table.concat(names, ",")
                     end,
-                    color = { fg = "gray"},
+                    color = { fg = "gray" },
+                    fmt = trunc_to_str(120, "LSP"),
                 },
                 {
                     -- Treesitter grammar
@@ -80,7 +109,8 @@ return {
 
                         return "TS"
                     end,
-                    color = { fg = "gray"},
+                    color = { fg = "gray" },
+                    fmt = trunc_to_str(120, "TS"),
                 },
                 {
                     -- Configured linters for the current filetype
@@ -94,7 +124,8 @@ return {
 
                         return "L:" .. table.concat(linters, ",")
                     end,
-                    color = { fg = "gray"},
+                    color = { fg = "gray" },
+                    fmt = trunc_to_str(120, "L"),
                 },
                 {
                     -- Formatters
@@ -114,7 +145,8 @@ return {
 
                         return "F:" .. table.concat(names, ",")
                     end,
-                    color = { fg = "gray"},
+                    color = { fg = "gray" },
+                    fmt = trunc_to_str(120, "F"),
                 },
                 {
                     "encoding",
