@@ -53,18 +53,68 @@ return {
             lualine_x = {
                 { "copilot" },
                 {
-                    "lsp_status",
-                    icon = "",
-                    symbols = {
-                        separator = "+",
-                    },
+                    -- LSP clients
+                    function()
+                        local buf = vim.api.nvim_get_current_buf()
+                        local clients = vim.lsp.get_clients({ bufnr = buf })
+
+                        if not clients or #clients == 0 then
+                            return ""
+                        end
+
+                        local names = {}
+                        for _, c in ipairs(clients) do
+                            table.insert(names, c.name)
+                        end
+
+                        return "LSP:" .. table.concat(names, ",")
+                    end,
+                    color = { fg = "gray"},
                 },
                 {
+                    -- Treesitter grammar
                     function()
-                        if vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil then
-                            return "TS"
+                        if vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] == nil then
+                            return ""
                         end
-                    end
+
+                        return "TS"
+                    end,
+                    color = { fg = "gray"},
+                },
+                {
+                    -- Configured linters for the current filetype
+                    function()
+                        local lint = require("lint")
+                        local linters = lint.get_running()
+
+                        if not linters or vim.tbl_isempty(linters) then
+                            return ""
+                        end
+
+                        return "L:" .. table.concat(linters, ",")
+                    end,
+                    color = { fg = "gray"},
+                },
+                {
+                    -- Formatters
+                    function()
+                        local conform = require("conform")
+                        local buf = vim.api.nvim_get_current_buf()
+                        local formatters = conform.list_formatters_to_run(buf)
+
+                        if not formatters or vim.tbl_isempty(formatters) then
+                            return ""
+                        end
+
+                        local names = {}
+                        for _, f in ipairs(formatters) do
+                            table.insert(names, f.name)
+                        end
+
+                        return "F:" .. table.concat(names, ",")
+                    end,
+                    color = { fg = "gray"},
                 },
                 {
                     "encoding",

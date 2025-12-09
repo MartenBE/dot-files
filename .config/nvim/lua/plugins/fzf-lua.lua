@@ -7,7 +7,7 @@ return {
         keymap = {
             fzf = {
                 true,
-                -- Use <c-q> to select all items and add them to the quickfix list
+                -- Select all items and add them to the quickfix list.
                 ["ctrl-q"] = "select-all+accept",
             },
         },

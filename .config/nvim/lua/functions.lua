@@ -1,3 +1,5 @@
+-- TODO `:cfdo %s/old/new/g | update | bd`
+
 function insert_horizontal_rule(char, endcolumn)
     local row, column = unpack(vim.api.nvim_win_get_cursor(0))
     local line = vim.api.nvim_get_current_line()

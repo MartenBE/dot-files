@@ -24,7 +24,7 @@ return {
             javascript = { "prettier" },
             json = { "prettier" },
             lua = { "stylua" },
-            markdown = { "prettier" },
+            markdown = { "prettier", "markdownlint-cli2" },
             python = { "ruff_format", "ruff_organize_imports" },
             rust = { "rustfmt" },
             typescript = { "prettier" },

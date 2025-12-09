@@ -46,9 +46,7 @@ return {
                     vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
                 end)
 
-                if ok then
-                    vim.notify("Tree-sitter enabled for " .. ft, vim.log.levels.INFO)
-                else
+                if not ok then
                     vim.notify("Tree-sitter not available for " .. ft, vim.log.levels.WARN)
                 end
             end,
