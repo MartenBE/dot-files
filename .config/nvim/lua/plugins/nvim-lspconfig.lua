@@ -10,8 +10,8 @@ return {
         --  an lsp (for example, opening `main.rs` is associated with `rust_analyzer`) this
         --  function will be executed to configure the current buffer
         vim.api.nvim_create_autocmd("LspAttach", {
-            group = vim.api.nvim_create_augroup("kickstart-lsp-attach", { clear = true }),
-            callback = function(event)
+            group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
+            callback = function(args)
                 fzf_lua = require("fzf-lua")
 
                 -- Jump to the definition of the word under your cursor
@@ -28,6 +28,23 @@ return {
 
                 -- Show signature
                 vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { desc = "Show signature" })
+
+                local client = vim.lsp.get_client_by_id(args.data.client_id)
+                if client.server_capabilities.inlayHintProvider then
+                    vim.keymap.set("n", "grh", function()
+                        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+                    end, { desc = "Toggle inlay hints" })
+
+                    -- rust-analyzer may provide incomplete/empty inlay hints by the time Neovim
+                    -- calls the `on_attach` callback.
+                    -- This workaround forces Neovim to redraw inlay hints if they are enabled,
+                    -- https://github.com/neovim/neovim/issues/26511
+                    vim.lsp.inlay_hint.enable(true)
+                    vim.defer_fn(function()
+                        vim.lsp.inlay_hint.enable(false)
+                        vim.lsp.inlay_hint.enable(true)
+                    end, 3000)
+                end
             end,
         })
 
