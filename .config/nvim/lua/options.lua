@@ -48,3 +48,4 @@ end
 vim.o.winborder = "single" -- Default borders
 vim.o.spell = true
 vim.o.spelllang = "en_us,nl,programming"
+vim.o.signcolumn = "auto:3" -- Only show signcolumn when there are signs and use a max width

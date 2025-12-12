@@ -6,16 +6,17 @@ return {
         "nvim-neotest/nvim-nio",
     },
     config = function()
-        local signs = {
-            DapBreakpoint = { text = " ", texthl = "SignColumn", linehl = "", numhl = "" },
-            DapBreakpointCondition = { text = "", texthl = "SignColumn", linehl = "", numhl = "" },
-            DapBreakpointRejected = { text = "", texthl = "SignColumn", linehl = "", numhl = "" },
-            DapLogPoint = { text = "", texthl = "SignColumn", linehl = "", numhl = "" },
-            DapStopped = { text = "󱋞 ", texthl = "SignColumn", linehl = "debugPC", numhl = "" },
-        }
-        for name, opts in pairs(signs) do
-            vim.fn.sign_define(name, opts)
-        end
+        vim.api.nvim_set_hl(0, "DapBreakpoint", { link = "DiagnosticSignError" })
+        vim.api.nvim_set_hl(0, "DapBreakpointCondition", { link = "DiagnosticSignWarn" })
+        vim.api.nvim_set_hl(0, "DapBreakpointRejected", { link = "DiagnosticSignError", })
+        vim.api.nvim_set_hl(0, "DapLogPoint", { link = "DiagnosticSignInfo", })
+        vim.api.nvim_set_hl(0, "DapStopped", { link = "DiagnosticSignHint", })
+
+        vim.fn.sign_define("DapBreakpoint", { text = " ", texthl = "DapBreakpoint", })
+        vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "DapBreakpointCondition", })
+        vim.fn.sign_define("DapBreakpointRejected", { text = "", texthl = "DapBreakpointRejected", })
+        vim.fn.sign_define("DapLogPoint", { text = "", texthl = "DapLogPoint", })
+        vim.fn.sign_define("DapStopped", { text = "󱋞 ", texthl = "DapStopped", linehl = "debugPC", })
 
         local dap = require("dap")
 
