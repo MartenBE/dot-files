@@ -32,6 +32,6 @@ vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center c
 -- Custom functions
 vim.keymap.set("n", "<leader>ir", "<cmd>lua insert_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })
 vim.keymap.set("n", "<leader>td", "<cmd>lua toggle_diagnostics()<cr>", { desc = "Toggle diagnostics" })
-vim.keymap.set("n", "<leader>th", "<cmd>lua toggle_light_dark_theme()<cr>", { desc = "Toggle light/dark theme" })
+vim.keymap.set("n", "<leader>tt", "<cmd>lua toggle_light_dark_theme()<cr>", { desc = "Toggle light/dark theme" })
 
 -- Plugin keymaps are specified in the plugin configuration files with the `key` key.
