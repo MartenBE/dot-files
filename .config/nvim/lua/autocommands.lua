@@ -52,11 +52,14 @@ vim.api.nvim_create_autocmd("TermOpen", {
     end,
 })
 
--- Open help in vertical split
-vim.api.nvim_create_autocmd("FileType", {
+-- Open help and man in vertical split
+vim.api.nvim_create_autocmd("BufWinEnter", {
     group = vim.api.nvim_create_augroup("HelpSplitVertical", { clear = true }),
-    pattern = "help",
-    command = "wincmd L",
+    callback = function()
+        if vim.bo.buftype == "help" or vim.bo.filetype == "man" then
+            vim.cmd.wincmd("L")
+        end
+    end,
 })
 
 -- Auto resize splits when the terminal's window is resized
