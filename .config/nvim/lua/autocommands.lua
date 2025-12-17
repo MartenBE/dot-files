@@ -76,3 +76,13 @@ vim.api.nvim_create_autocmd("BufRead", {
         vim.bo.filetype = "dosini"
     end,
 })
+
+
+-- Syntax highlighting for Vagrant files
+vim.api.nvim_create_autocmd("BufRead", {
+    group = vim.api.nvim_create_augroup("SyntaxHighlightingVagrantFiles", { clear = true }),
+    pattern = "Vagrantfile",
+    callback = function()
+        vim.bo.filetype = "ruby"
+    end,
+})
