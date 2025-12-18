@@ -32,9 +32,6 @@ vim.o.ignorecase = true -- Ignore case by default
 vim.o.smartcase = true -- Make search case sensitive only if it contains uppercase letters
 vim.o.splitbelow = true -- Open new split panes to bottom
 vim.o.splitright = true -- Open new split panes to right
--- vim.schedule(function()
---     vim.o.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim
--- end) --  Schedule the setting after `UiEnter` because it can increase startup-time.
 vim.o.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 vim.o.wildignorecase = true -- Ignore case when autocompleting vim commands
 vim.o.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
@@ -48,4 +45,4 @@ end
 vim.o.winborder = "single" -- Default borders
 vim.o.spell = true
 vim.o.spelllang = "en_us,nl,programming"
-vim.o.signcolumn = "auto:3" -- Only show signcolumn when there are signs and use a max width
+-- vim.o.signcolumn = "auto:3" -- Only show signcolumn when there are signs and use a max width
