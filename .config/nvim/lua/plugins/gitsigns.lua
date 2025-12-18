@@ -6,7 +6,7 @@ return {
         sign_priority = 100, -- So it doesn't conflixt with diagnostic signs (gitsigns left, rest (LSP, ...) right)
     },
     keys = {
-        { "gbb", ":Gitsigns blame<cr>", { mode = "n", desc = "Git blame" } },
-        { "gbl", ":Gitsigns blame_line<cr>", { mode = "n", desc = "Git blame (line)" } },
+        { "<leader>bb", ":Gitsigns blame<cr>", { mode = "n", desc = "Git blame" } },
+        { "<leader>bl", ":Gitsigns blame_line<cr>", { mode = "n", desc = "Git blame (line)" } },
     },
 }
