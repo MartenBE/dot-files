@@ -34,6 +34,11 @@ DIAGNOSTIC_SYMBOLS = {
     hint = "󰌵", -- nf-md-lightbulb, unicode alternative: 💡(U+1F4A1)
 }
 
+LSP_SYMBOLS = {
+    action = "",
+    code_lens = "",
+}
+
 GIT_SYMBOLS = {
     added = "+",
     modified = "~",

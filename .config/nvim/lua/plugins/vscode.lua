@@ -35,6 +35,7 @@ return {
                 SpellCap = { undercurl = true, sp = c.vscYellow },
                 SpellLocal = { undercurl = true, sp = c.vscBlueGreen },
                 SpellRare = { undercurl = true, sp = c.vscBlue },
+                LightBulbVirtualText = { fg = c.vscSuggestion },
             },
         })
         require("vscode").load() -- why?
