@@ -25,11 +25,6 @@ return {
             pattern = "*",
             callback = function(event)
                 local ft = event.match
-
-                if vim.tbl_contains(ignored_filetypes, ft) then
-                    return
-                end
-
                 local language = vim.treesitter.language.get_lang(ft) or ft
 
                 if not vim.treesitter.language.add(language) then
@@ -39,8 +34,8 @@ return {
                 local bufnr = event.buf
 
                 vim.treesitter.start(bufnr, language)
-                vim.wo.foldmethod = "expr"
-                vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+                -- vim.wo.foldmethod = "expr"
+                -- vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
                 vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
                 -- TODO install only treesitters I use?

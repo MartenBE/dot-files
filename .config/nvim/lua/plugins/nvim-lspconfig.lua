@@ -73,16 +73,16 @@ return {
                         })
                     end
 
-                    if client.server_capabilities.codeLensProvider then
-                        local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = true })
-                        vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
-                            group = lsp_codelens_group,
-                            buffer = bufnr,
-                            callback = function()
-                                vim.lsp.codelens.refresh()
-                            end,
-                        })
-                    end
+                    -- if client.server_capabilities.codeLensProvider then
+                    --     local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = true })
+                    --     vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
+                    --         group = lsp_codelens_group,
+                    --         buffer = bufnr,
+                    --         callback = function()
+                    --             vim.lsp.codelens.refresh()
+                    --         end,
+                    --     })
+                    -- end
                 end
             end,
         })
