@@ -19,31 +19,9 @@ return {
 
         ts.install({ "all" })
 
-        local ignored_filetypes = {
-            "checkhealth",
-            "dap-repl",
-            "dapui_breakpoints",
-            "dapui_console",
-            "dapui_hover",
-            "dapui_watches",
-            "dapui_scopes",
-            "dapui_stacks",
-            "fidget",
-            "fyler",
-            "Fyler",
-            "fzflua_backdrop",
-            "fzf",
-            "help",
-            "lazy_backdrop",
-            "lazy",
-            "man",
-            "qf",
-            "text",
-        }
-
         vim.api.nvim_create_autocmd("FileType", {
             group = vim.api.nvim_create_augroup("EnableTreesitter", { clear = true }),
-            desc = "Try to enable treesitter",
+            desc = "Enable treesitter",
             pattern = "*",
             callback = function(event)
                 local ft = event.match
@@ -53,17 +31,17 @@ return {
                 end
 
                 local language = vim.treesitter.language.get_lang(ft) or ft
+
+                if not vim.treesitter.language.add(language) then
+                    return
+                end
+
                 local bufnr = event.buf
 
-                local ok, err = pcall(function()
-                    vim.treesitter.start(bufnr, language)
-                    vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-                    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-                end)
-
-                if not ok then
-                    vim.notify("Tree-sitter not available for " .. ft, vim.log.levels.WARN)
-                end
+                vim.treesitter.start(bufnr, language)
+                vim.wo.foldmethod = "expr"
+                vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+                vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
                 -- TODO install only treesitters I use?
                 -- https://www.reddit.com/r/neovim/comments/1pndf9e/my_new_nvimtreesitter_configuration_for_the_main/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
