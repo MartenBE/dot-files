@@ -103,8 +103,10 @@ SUGGESTION="#888888"
 
 # Startship ####################################################################
 
+# Support for semantic zones
 # https://github.com/NixOS/nixpkgs/issues/450347
-wezterm_shell_integration_file="$(nix path-info nixpkgs#wezterm)/etc/profile.d/wezterm.sh" # Support for semantic zones
+# wezterm_shell_integration_file="$(nix path-info nixpkgs#wezterm)/etc/profile.d/wezterm.sh" # Needs internet connection.
+wezterm_shell_integration_file="${WEZTERM_EXECUTABLE_DIR}/../etc/profile.d/wezterm.sh"
 if [ -e "${wezterm_shell_integration_file}" ]
 then
     source "${wezterm_shell_integration_file}"
@@ -240,7 +242,8 @@ alias ..='up'
 
 # ZSH plugins ##################################################################
 
-zsh_fzf_tab_file="$(nix path-info nixpkgs#zsh-fzf-tab)/share/fzf-tab/fzf-tab.plugin.zsh"
+# zsh_fzf_tab_file="$(nix path-info nixpkgs#zsh-fzf-tab)/share/fzf-tab/fzf-tab.plugin.zsh" # Needs internet connection.
+zsh_fzf_tab_file="/etc/profiles/per-user/${USER}/share/fzf-tab/fzf-tab.plugin.zsh"
 if [ -e "${zsh_fzf_tab_file}" ]
 then
     source "${zsh_fzf_tab_file}"
