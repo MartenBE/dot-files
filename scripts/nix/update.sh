@@ -26,6 +26,12 @@ header() {
 NIXOS_DIR="${HOME}/.nixos"
 DOTFILES_DIR="${HOME}/.dotfiles"
 
+header "testing sudo"
+
+# When using fingerprints, it isn't always obvious if the check hangs on sudo or
+# the fingerprint reader. By checking sudo now, we now what is the culprit.
+sudo echo "Sudo works."
+
 header "nixos files repo"
 
 cd "${NIXOS_DIR}" || exit 1
@@ -51,13 +57,13 @@ if command -v nvim &>/dev/null; then
 	nvim --headless -c "Lazy! sync" -c "qa" |
 		grep --fixed-strings 'Finished task checkout' |
 		sort
-	echo "Updated plugins"
+	echo "Updated plugins."
 	echo
 	nvim --headless -c "TSUpdate" -c "qa"
 	echo # Newline necessary
-	echo "Updated treesitter language parsers"
+	echo "Updated treesitter language parsers."
 else
-	echo "Neovim is not installed"
+	echo "Neovim is not installed."
 fi
 
 header "tldr"
@@ -65,7 +71,7 @@ header "tldr"
 if command -v tldr &>/dev/null; then
 	tldr --update
 else
-	echo "Tldr is not installed"
+	echo "Tldr is not installed."
 fi
 
 header "podman"
@@ -73,7 +79,7 @@ header "podman"
 if command -v podman &>/dev/null; then
 	podman auto-update
 else
-	echo "Podman is not installed"
+	echo "Podman is not installed."
 fi
 
 echo "Done ..."
