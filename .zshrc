@@ -215,7 +215,7 @@ alias less='less --RAW-CONTROL-CHARS'
 alias dd='dd status=progress'
 alias showdisks='ls -l /dev/disk/by-id'
 alias pubip='curl icanhazip.com'
-alias yt-dlp='yt-dlp --write-subs'
+alias yt-dlp='yt-dlp --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --write-subs --sub-format srt --sub-langs en,nl'
 alias temps='watch -n 1 sensors'
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias hexyl='hexyl --no-squeezing --character-table ascii'

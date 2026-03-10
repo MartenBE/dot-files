@@ -5,7 +5,7 @@ local config = wezterm.config_builder()
 -- GUI -------------------------------------------------------------------------
 
 -- Allow undercurl etc.
-config.term = 'wezterm'
+config.term = "wezterm"
 
 local light_theme = "AtomOneLight"
 local light_colors = {
@@ -39,9 +39,9 @@ config.window_padding = {
 }
 
 local mux = wezterm.mux
-wezterm.on('gui-startup', function(cmd)
-  local tab, pane, window = mux.spawn_window(cmd or {})
-  window:gui_window():maximize()
+wezterm.on("gui-startup", function(cmd)
+	local tab, pane, window = mux.spawn_window(cmd or {})
+	window:gui_window():maximize()
 end)
 
 -- https://github.com/wez/wezterm/issues/6334
@@ -124,6 +124,21 @@ config.mouse_bindings = {
 	{
 		event = { Down = { streak = 3, button = "Left" } },
 		action = wezterm.action.SelectTextAtMouseCursor("SemanticZone"),
+	},
+	-- Scrolling with the mouse wheel
+	{
+		event = { Down = { streak = 1, button = { WheelUp = 1 } } },
+		mods = "NONE",
+		-- action = wezterm.action.ScrollByPage(-0.1),
+		action = wezterm.action.ScrollByLine(-3),
+		alt_screen = false,
+	},
+	{
+		event = { Down = { streak = 1, button = { WheelDown = 1 } } },
+		mods = "NONE",
+		-- action = wezterm.action.ScrollByPage(0.1),
+		action = wezterm.action.ScrollByLine(3),
+		alt_screen = false,
 	},
 }
 
