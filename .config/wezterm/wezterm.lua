@@ -116,7 +116,7 @@ config.keys = {
 	{ key = "F1", mods = "LEADER", action = wezterm.action.ActivateCommandPalette },
 	{ key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
-	{ key = "f", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
+	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
 	{ key = "c", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
 	{ key = "o", mods = "LEADER", action = wezterm.action({ EmitEvent = "save-output" }) },
 }
@@ -141,5 +141,14 @@ config.mouse_bindings = {
 		alt_screen = false,
 	},
 }
+
+--- wezterm-cmdpicker ----------------------------------------------------------
+
+local cmdpicker = wezterm.plugin.require("https://github.com/abidibo/wezterm-cmdpicker")
+cmdpicker.apply_to_config(config, {
+    key = "f",
+    mods = "LEADER",
+	title = "Command Palette",
+})
 
 return config

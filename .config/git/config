@@ -38,6 +38,9 @@
     ff =  only
     rebase = false
 
+[push]
+    autoSetupRemote = true
+
 [user]
     email = martijn.saelens@protonmail.com
     name = Martijn Saelens
