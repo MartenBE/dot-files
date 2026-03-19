@@ -18,6 +18,7 @@ $git_branch\
 $git_status\
 $git_metrics\
 $python\
+$env_var\
 [ ](fg:prev_bg bg:#4d5656)\
 $directory\
 $status\
@@ -96,9 +97,20 @@ deleted_style = "fg:red bg:#353839"
 [python]
 detect_extensions = []
 detect_files = []
-format = "[${symbol} py:$virtualenv:$version ]($style)"
+format = "[$symbol py:$virtualenv:$version ]($style)"
 style = "fg:white bg:#353839"
 symbol = ""
+
+[direnv]
+disabled = false
+format = "[$symbol ]($style)"
+symbol = "direnv"
+style = "fg:white bg:#353839"
+
+[env_var.DEVENV_RUNTIME]
+format = "[$symbol ]($style)"
+symbol = "devenv"
+style = "fg:white bg:#353839"
 
 [directory]
 format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"

@@ -5,6 +5,10 @@
             {
                 "language": "editorconfig",
                 "path": "./editorconfig.json"
+            },
+            {
+                "language": "bash",
+                "path": "./bash.sh"
             }
         ]
     }

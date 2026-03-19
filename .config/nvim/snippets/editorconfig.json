@@ -14,7 +14,6 @@
             "[*.{yml,yaml}]",
             "indent_size = 2"
         ],
-        "description": "EditorConfig - Defines a template for an EditorConfig file",
-        "scope": "text.editorconfig"
+        "description": "A template for an EditorConfig file."
     }
 }
