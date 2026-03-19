@@ -12,8 +12,10 @@
             "trim_trailing_whitespace = true",
             "",
             "[*.{yml,yaml}]",
-            "indent_size = 2"
+            "indent_size = 2",
+            "",
+            ""
         ],
-        "description": "A template for an EditorConfig file."
+        "description": "A template for a new EditorConfig file."
     }
 }

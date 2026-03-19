@@ -7,8 +7,9 @@
             "set -o errexit",
             "set -o nounset",
             "set -o pipefail",
+            "",
             ""
         ],
-        "description": "A template for a bash script."
+        "description": "A template for a new bash script."
     }
 }

@@ -7,8 +7,8 @@
                 "path": "./editorconfig.json"
             },
             {
-                "language": "bash",
-                "path": "./bash.sh"
+                "language": ["sh", "bash"],
+                "path": "./bash.json"
             }
         ]
     }
