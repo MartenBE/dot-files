@@ -1,12 +1,28 @@
 #!/usr/bin/env zsh
 
+# Secrets ######################################################################
+
+SECRETS_FILE="${HOME}/secrets.env"
+
+if [ -f "${SECRETS_FILE}" ]
+then
+    # Keep secrets file private.
+    chmod 600 "${SECRETS_FILE}"
+
+    set -o allexport
+    source "${SECRETS_FILE}"
+    set +o allexport
+fi
+
 # Exports ######################################################################
 
 export EDITOR="nvim"
 export MANPAGER="nvim -c 'Man!'"
 export XDG_CONFIG_HOME="${HOME}/.config"
 export XDG_CACHE_HOME="${HOME}/.cache"
-export PATH="${PATH}:${HOME}/.local/bin:${HOME}/bin"
+
+# Prefer user-installed binaries over system ones.
+export PATH="${HOME}/.local/bin:${HOME}/bin:${PATH}"
 
 # Settings #####################################################################
 
@@ -25,13 +41,14 @@ export HISTFILE="${XDG_CACHE_HOME}/.zsh_history"
 export HISTSIZE="1000000"
 export SAVEHIST="${HISTSIZE}"
 
-# Autocompletion setup
+# Autocompletion setup #########################################################
+
 # https://thevaluable.dev/zsh-completion-guide-examples/
 # https://zsh.sourceforge.io/Doc/Release/Completion-System.html
 zmodload zsh/complist
 zstyle :compinstall filename "${HOME}/.zshrc"
 autoload -Uz compinit
-compinit
+compinit -d "${XDG_CACHE_HOME}/zsh/.zcompdump"
 
 # Also autocomplete hidden files
 _comp_options+=(globdots)
@@ -42,8 +59,11 @@ zstyle ':completion:*' completer _extensions _complete _approximate
 # Menu for completion
 zstyle ':completion:*' menu select
 
-# Same colors as `ls` in completion menu
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+# Same colors as `ls` in completion menu if available
+if [ -n "${LS_COLORS}" ]
+then
+    zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+fi
 
 # Group entries in completion menu
 zstyle ':completion:*' group-name ''
@@ -59,7 +79,7 @@ zstyle ':completion:*' list-prompt '--- more ---'
 # `//` should be treated as `/`
 zstyle ':completion:*' squeeze-slashes true
 
-# prefer completing for an option instead of a directory stack
+# Prefer completing for an option instead of a directory stack
 zstyle ':completion:*' complete-options true
 
 # Enable caching
@@ -101,7 +121,7 @@ KEYWORD_OR_VARIABLE="#569cd6"
 STRING="#ce9178"
 SUGGESTION="#888888"
 
-# Startship ####################################################################
+# Starship #####################################################################
 
 # Support for semantic zones
 # https://github.com/NixOS/nixpkgs/issues/450347
@@ -111,7 +131,7 @@ if [ -e "${wezterm_shell_integration_file}" ]
 then
     source "${wezterm_shell_integration_file}"
 else
-    echo "WARNING: Wezterm shell integration not found!"
+    echo "WARNING: WezTerm shell integration not found!"
 fi
 
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml" # https://github.com/starship/starship/issues/896
@@ -119,10 +139,10 @@ eval "$(starship init zsh)"
 
 # Zoxide #######################################################################
 
+# For completions to work, the following line must be added after compinit is called.
 eval "$(zoxide init zsh)"
-# For completions to work, the above line must be added after compinit is called. You may have to rebuild your completions cache by running rm ~/.zcompdump*; compinit.
 
-# Fzf ############################################################################
+# Fzf ##########################################################################
 
 eval "$(fzf --zsh)"
 
@@ -161,7 +181,7 @@ export FZF_CTRL_R_OPTS="--no-sort"
 # https://github.com/eza-community/eza/blob/main/man/eza_colors.5.md
 # https://en.wikipedia.org/wiki/ANSI_escape_code
 
-# Config eza/exa colors to shades of grey instead of a distractful bright colors
+# Configure eza/exa colors to shades of grey instead of distracting bright colors
 EZA_COLORS=""
 EZA_COLORS+="lc=38;5;239:lm=38;5;239:" # darker number of links
 EZA_COLORS+="sn=38;5;29:sb=38;5;100:" # darker and better contrast for file size
@@ -176,21 +196,19 @@ EZA_COLORS+="xa=38;5;24:" # xattr marker ('@')
 EZA_COLORS+="xx=38;5;240:" # punctuation ('-')
 
 # Color file sizes by order of magnitude
-EZA_COLORS+="nb=38;5;239:"                #  0  -> <1KB : grey
-EZA_COLORS+="nk=38;5;29:uk=38;5;100:"     # 1KB -> <1MB : green
-EZA_COLORS+="nm=38;5;26:um=38;5;32:"      # 1MB -> <1GB : blue
-EZA_COLORS+="ng=38;5;130:ug=38;5;166;1:"  # 1GB -> <1TB : orange
-EZA_COLORS+="nt=38;5;160:ut=38;5;197;1:"  # 1TB -> +++  : red
+EZA_COLORS+="nb=38;5;239:" #  0  -> <1KB : grey
+EZA_COLORS+="nk=38;5;29:uk=38;5;100:" # 1KB -> <1MB : green
+EZA_COLORS+="nm=38;5;26:um=38;5;32:" # 1MB -> <1GB : blue
+EZA_COLORS+="ng=38;5;130:ug=38;5;166;1:" # 1GB -> <1TB : orange
+EZA_COLORS+="nt=38;5;160:ut=38;5;197;1:" # 1TB -> +++  : red
 
 export EZA_COLORS
 
 # Open issues:
-
 # - https://github.com/eza-community/eza/issues/443
 # - https://github.com/eza-community/eza/issues/315
 # - https://github.com/eza-community/eza/issues/509
 # - https://github.com/eza-community/eza/pull/575
-
 
 # Python #######################################################################
 
@@ -221,7 +239,7 @@ alias gitg='git-graph --no-pager --color always | bat'
 alias hexyl='hexyl --no-squeezing --character-table ascii'
 alias history='history -t "%F %T"'
 alias less='less --RAW-CONTROL-CHARS'
-alias ll='eza --all' # Second --all gives additional info
+alias ll='eza --all'
 alias ls='ls --color=auto'
 alias lt='eza --tree'
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
@@ -239,10 +257,13 @@ mkcd() {
 up() {
     local count=${1:-1}
     local up_path=""
-    for ((i=0; i<count; i++))
+
+    local i
+    for ((i = 0; i < count; i++))
     do
         up_path="../${up_path}"
     done
+
     cd "${up_path}"
 }
 alias ..='up'
@@ -259,7 +280,10 @@ then
     zstyle ':completion:*:git-checkout:*' sort false
 
     # Set list-colors to enable filename colorizing
-    zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+    if [ -n "${LS_COLORS}" ]
+    then
+        zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+    fi
 
     # Disable grouping
     zstyle ':completion:*' group-name 'single'
@@ -272,10 +296,11 @@ then
     zstyle ':completion:*' menu no
 
     # Use fzf default options
-    # NOTE: This may lead to unexpected behavior since some flags break this plugin. See https://github.com/Aloxaf/fzf-tab/issues/455.
+    # NOTE: This may lead to unexpected behavior since some flags break this plugin.
+    # See https://github.com/Aloxaf/fzf-tab/issues/455.
     zstyle ':fzf-tab:*' use-fzf-default-opts yes
 else
-    echo "WARNING: FZF tab integration not found!"
+    echo "WARNING: fzf-tab integration not found!"
 fi
 
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main regexp)
