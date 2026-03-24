@@ -208,6 +208,7 @@ eval "$(direnv hook zsh)"
 # options like set -e. This could terminate the terminal if an error occurs.
 
 alias cat='bat'
+alias cd='z'
 alias dd='dd status=progress'
 alias df='duf'
 alias du='dua'
