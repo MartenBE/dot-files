@@ -1,0 +1,8 @@
+enter_accept = false
+invert = true
+style = "full"
+
+[sync]
+records = true
+
+
