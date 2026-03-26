@@ -2,51 +2,68 @@
 # https://luppeng.wordpress.com/2020/10/10/when-to-use-each-of-the-git-diff-algorithms/
 
 [alias]
-    tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(dim green)(%cr)%Creset %C(blue)%an%Creset' --graph
-    diffw = diff --color-words
+tree = log --all --decorate --pretty=format:'%C(yellow)%h%Creset -%C(bold red)%d%Creset %s %C(dim green)(%cr)%Creset %C(blue)%an%Creset' --graph
+diffw = diff --color-words
 
 [commit]
-    gpgsign = false
+gpgsign = false
+
+[delta]
+syntax-theme = "Visual Studio Dark+"
+hyperlinks = true
+line-numbers = true
+navigate = true
+
+file-decoration-style = "grey ol ul"
+file-style = "white"
+file-label = ""
+hunk-header-decoration-style = "grey ul"
+hunk-header-style = "line-number file"
+hunk-header-file-style = "grey"
+hunk-header-line-number-style = "grey"
+hunk-label = ""
+line-numbers-left-style = "grey"
+line-numbers-right-style = "grey"
 
 [diff]
-    algorithm = histogram
-    tool = vimdiff
+algorithm = histogram
+tool = vimdiff
 
 [difftool]
-    prompt = false
+prompt = false
 
 [difftool "vimdiff"]
-    cmd = nvim -d "$LOCAL" "$REMOTE"
+cmd = nvim -d "$LOCAL" "$REMOTE"
 
 [help]
-    autocorrect = prompt
+autocorrect = prompt
 
 [init]
-    defaultBranch = main
+defaultBranch = main
 
 [merge]
-    conflictstyle = zdiff3
-    tool = vimdiff
+conflictstyle = zdiff3
+tool = vimdiff
 
 [mergetool]
-    prompt = false
+prompt = false
 
 [mergetool "vimdiff"]
-    cmd = nvim -d "$BASE" "$LOCAL" "$REMOTE" "$MERGED" -c 'wincmd w' -c 'wincmd J'
+cmd = nvim -d "$BASE" "$LOCAL" "$REMOTE" "$MERGED" -c 'wincmd w' -c 'wincmd J'
 
 [pull]
-    ff =  only
-    rebase = false
+ff =  only
+rebase = false
 
 [push]
-    autoSetupRemote = true
+autoSetupRemote = true
 
 [user]
-    email = martijn.saelens@protonmail.com
-    name = Martijn Saelens
+email = martijn.saelens@protonmail.com
+name = Martijn Saelens
 
 [filter "lfs"]
-    clean = git-lfs clean -- %f
-    smudge = git-lfs smudge -- %f
-    process = git-lfs filter-process
-    required = true
+clean = git-lfs clean -- %f
+process = git-lfs filter-process
+required = true
+smudge = git-lfs smudge -- %f
