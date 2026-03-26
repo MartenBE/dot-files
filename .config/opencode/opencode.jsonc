@@ -1,0 +1,25 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "agent": {
+        "build": {
+            "disable": true,
+        },
+        "explore": {
+            "disable": true,
+        },
+    },
+    "provider": {
+        "ollama": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "Ollama (local)",
+            "options": {
+                "baseURL": "http://localhost:11434/v1"
+            },
+            "models": {
+                "gpt-oss:20b": {
+                    "name": "GPT OSS"
+                }
+            }
+        }
+    }
+}
