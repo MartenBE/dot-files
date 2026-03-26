@@ -87,10 +87,12 @@ return {
             end,
         })
 
+        -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md
         local servers = {
             "ansiblels",
             "bashls",
             "clangd",
+            "copilot",
             "cssls",
             "docker_compose_language_service",
             "gradle_ls",
