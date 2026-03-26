@@ -1,0 +1,7 @@
+[theme]
+name = "default-override"
+parent = "default"
+
+[colors]
+# https://github.com/atuinsh/atuin/issues/2663
+AlertError = "green"

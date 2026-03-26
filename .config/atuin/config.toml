@@ -5,4 +5,5 @@ style = "full"
 [sync]
 records = true
 
-
+[theme]
+name = "default-override"
