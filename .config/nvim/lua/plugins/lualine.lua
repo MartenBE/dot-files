@@ -31,6 +31,7 @@ return {
     dependencies = {
         "Mofiqul/vscode.nvim",
         "nvim-tree/nvim-web-devicons",
+        "AndreM222/copilot-lualine",
     },
     opts = {
         options = {
@@ -79,7 +80,6 @@ return {
                 },
             },
             lualine_x = {
-                { "copilot" },
                 {
                     -- LSP clients
                     function()
@@ -148,6 +148,7 @@ return {
                     color = { fg = "gray" },
                     fmt = trunc_to_str(120, "F"),
                 },
+                { "copilot" },
                 {
                     "encoding",
                     show_bomb = true,
