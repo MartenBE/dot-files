@@ -4,4 +4,4 @@ parent = "default"
 
 [colors]
 # https://github.com/atuinsh/atuin/issues/2663
-AlertError = "green"
+AlertError = "#6a9955"

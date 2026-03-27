@@ -9,21 +9,26 @@ diffw = diff --color-words
 gpgsign = false
 
 [delta]
-syntax-theme = "Visual Studio Dark+"
+# https://github.com/dandavison/delta/discussions/2134
+file-added-label = "+ Added"
+file-copied-label = "+ Copied"
+file-decoration-style = "#444444 ol ul"
+file-modified-label = "~ Modified"
+file-removed-label = "- Removed"
+file-renamed-label = "→ Renamed"
+file-style = "normal"
+hunk-header-decoration-style = "#444444 ul"
+hunk-header-file-style = "#444444"
+hunk-header-line-number-style = "#444444"
+hunk-header-style = "#444444 file line-number omit-code-fragment"
+hunk-label = " Hunk"
 hyperlinks = true
 line-numbers = true
+line-numbers-left-style = "#444444"
+line-numbers-right-style = "#444444"
 navigate = true
-
-file-decoration-style = "grey ol ul"
-file-style = "white"
-file-label = ""
-hunk-header-decoration-style = "grey ul"
-hunk-header-style = "line-number file"
-hunk-header-file-style = "grey"
-hunk-header-line-number-style = "grey"
-hunk-label = ""
-line-numbers-left-style = "grey"
-line-numbers-right-style = "grey"
+syntax-theme = "Visual Studio Dark+" # `#444444` is the bat color for grid.
+tabs = 4
 
 [diff]
 algorithm = histogram

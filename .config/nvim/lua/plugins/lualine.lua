@@ -150,6 +150,17 @@ return {
                 },
                 { "copilot" },
                 {
+
+                    function()
+                        local status = require("sidekick.status").cli()
+                        if not status then
+                            return "󱚧 "
+                        end
+
+                        return "󰚩 " .. (#status > 1 and #status or "")
+                    end,
+                },
+                {
                     "encoding",
                     show_bomb = true,
                 },
