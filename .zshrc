@@ -210,6 +210,8 @@ export EZA_COLORS
 # - https://github.com/eza-community/eza/issues/509
 # - https://github.com/eza-community/eza/pull/575
 
+EZA_COMMON='--binary --group --header --links --classify --extended --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink'
+
 # Python #######################################################################
 
 export PYTHONSTARTUP="${HOME}/.config/python/startup.py"
@@ -247,9 +249,9 @@ alias gitg='git-graph --no-pager --color always | bat'
 alias hexyl='hexyl --no-squeezing --character-table ascii'
 alias history='history -t "%F %T"'
 alias less='less --RAW-CONTROL-CHARS'
-alias ls='eza'
-alias ll='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink --all'
-alias lt='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink --all --tree'
+alias ll="eza ${EZA_COMMON} --long --all"
+alias ls="eza ${EZA_COMMON}"
+alias lt="eza ${EZA_COMMON} --long --all --tree"
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias pubip='curl icanhazip.com'
 alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
