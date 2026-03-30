@@ -11,12 +11,14 @@ local light_theme = "AtomOneLight"
 local light_colors = {
 	foreground = "#000000",
 	background = "#ffffff",
+	scrollbar_thumb = "#444444",
 }
 local dark_theme = "SpaceGray Eighties"
 local dark_colors = {
 	-- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
 	foreground = "#cccccc",
 	background = "#1f1f1f",
+	scrollbar_thumb = "#444444",
 }
 
 config.color_scheme = dark_theme
@@ -30,13 +32,24 @@ config.font = wezterm.font("JetBrainsMono Nerd Font")
 -- config.underline_position = "200%"
 -- config.underline_thickness = "200%"
 
-config.enable_scroll_bar = true
 config.window_padding = {
 	left = 0,
-	right = 0,
+	right = "1cell", -- For scroll bar.
 	top = 0,
 	bottom = 0,
 }
+
+config.enable_scroll_bar = true
+-- https://github.com/wezterm/wezterm/discussions/2590#discussioncomment-10330315
+wezterm.on("update-status", function(window, pane)
+	local overrides = window:get_config_overrides() or {}
+	local dimensions = pane:get_dimensions()
+
+	overrides.enable_scroll_bar = dimensions.scrollback_rows > dimensions.viewport_rows
+		and not pane:is_alt_screen_active()
+
+	window:set_config_overrides(overrides)
+end)
 
 local mux = wezterm.mux
 wezterm.on("gui-startup", function(cmd)
@@ -125,7 +138,7 @@ config.mouse_bindings = {
 		event = { Down = { streak = 3, button = "Left" } },
 		action = wezterm.action.SelectTextAtMouseCursor("SemanticZone"),
 	},
-	-- Scrolling with the mouse wheel
+	-- Scrolling with the mouse wheel.
 	{
 		event = { Down = { streak = 1, button = { WheelUp = 1 } } },
 		mods = "NONE",
@@ -140,14 +153,25 @@ config.mouse_bindings = {
 		action = wezterm.action.ScrollByLine(3),
 		alt_screen = false,
 	},
+    -- Zoom.
+	{
+		event = { Down = { streak = 1, button = { WheelUp = 1 } } },
+		mods = "CTRL",
+		action = wezterm.action.IncreaseFontSize,
+	},
+	{
+		event = { Down = { streak = 1, button = { WheelDown = 1 } } },
+		mods = "CTRL",
+		action = wezterm.action.DecreaseFontSize,
+	},
 }
 
 --- wezterm-cmdpicker ----------------------------------------------------------
 
 local cmdpicker = wezterm.plugin.require("https://github.com/abidibo/wezterm-cmdpicker")
 cmdpicker.apply_to_config(config, {
-    key = "f",
-    mods = "LEADER",
+	key = "f",
+	mods = "LEADER",
 	title = "Command Palette",
 })
 

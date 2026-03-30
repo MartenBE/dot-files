@@ -2,7 +2,7 @@ require("lazy").setup({
     require("plugins/blink"), -- Autocompletion menu and snippets
     require("plugins/coerce"), -- Switch between camelCase, PascalCase, snake_case, kebab-case, ...
     require("plugins/conform"), -- Formatting
-    require("plugins/copilot"), -- Copilot inline suggestions (ghost text)
+    -- require("plugins/copilot"), -- Copilot inline suggestions (ghost text)
     require("plugins/csvview"), -- Edit CSV  files more visually
     require("plugins/fyler"), -- File explorer
     require("plugins/fzf-lua"), -- Fuzzy finder
@@ -20,7 +20,7 @@ require("lazy").setup({
     require("plugins/nvim-surround"), -- Surround text with quotes, brackets, ...
     require("plugins/nvim-treesitter"), -- Syntax highlighting, ... using treesitter
     require("plugins/quicker"), -- Better quickfix list
-    require("plugins/sidekick"), -- Copilot next edit suggestions (NES)
+    -- require("plugins/sidekick"), -- Copilot next edit suggestions (NES)
     require("plugins/smart-splits"), -- Smart splits
     require("plugins/smear-cursor"), -- Animate cursor movement
     require("plugins/treesj"), -- Split/join lines with treesitter
