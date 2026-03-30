@@ -40,6 +40,7 @@ config.window_padding = {
 }
 
 config.enable_scroll_bar = true
+config.scrollback_lines = 100000
 -- https://github.com/wezterm/wezterm/discussions/2590#discussioncomment-10330315
 wezterm.on("update-status", function(window, pane)
 	local overrides = window:get_config_overrides() or {}
