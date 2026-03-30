@@ -239,21 +239,21 @@ alias cat='bat'
 alias cd='z'
 alias dd='dd status=progress'
 alias df='duf --hide special --hide-mp /nix/store'
+alias disks='ls -l /dev/disk/by-id'
 alias du='dua'
-alias eza='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink'
 alias gitd='git diff | delta'
 alias gitds='git diff | delta --side-by-side'
 alias gitg='git-graph --no-pager --color always | bat'
 alias hexyl='hexyl --no-squeezing --character-table ascii'
 alias history='history -t "%F %T"'
 alias less='less --RAW-CONTROL-CHARS'
-alias ll='eza --all'
-alias ls='ls --color=auto'
-alias lt='eza --tree'
+alias ls='eza'
+alias ll='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink --all'
+alias lt='eza --long --binary --group --header --links --classify --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink --all --tree'
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias pubip='curl icanhazip.com'
-alias disks='ls -l /dev/disk/by-id'
 alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
+alias tree='eza --tree'
 alias vi='nvim'
 alias vim='nvim'
 alias yt-dlp='yt-dlp --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --write-subs --sub-format srt --sub-langs en,nl'
@@ -278,7 +278,6 @@ alias ..='up'
 
 # ZSH plugins ##################################################################
 
-# zsh_fzf_tab_file="$(nix path-info nixpkgs#zsh-fzf-tab)/share/fzf-tab/fzf-tab.plugin.zsh" # Needs internet connection.
 zsh_fzf_tab_file="/etc/profiles/per-user/${USER}/share/fzf-tab/fzf-tab.plugin.zsh"
 if [ -e "${zsh_fzf_tab_file}" ]
 then
