@@ -36,6 +36,9 @@ return {
                 SpellLocal = { undercurl = true, sp = c.vscBlueGreen },
                 SpellRare = { undercurl = true, sp = c.vscBlue },
                 LightBulbVirtualText = { fg = c.vscSuggestion },
+                SidekickDiffContext = { bg = c.vscDiffGreenDark },
+                SidekickDiffAdd = { bg = c.vscDiffGreenLight },
+                SidekickDiffDelete = { bg = c.vscDiffRedLight },
             },
         })
         require("vscode").load() -- why?
