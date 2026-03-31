@@ -12,13 +12,15 @@ $shell\
 $shlvl\
 $time\
 $username\
+$localip\
 $hostname\
 [ ](fg:prev_bg bg:#353839)\
 $git_branch\
 $git_status\
 $git_metrics\
+$direnv\
+$nix_shell\
 $python\
-$env_var\
 [ ](fg:prev_bg bg:#4d5656)\
 $directory\
 $status\
@@ -37,6 +39,7 @@ continuation_prompt = "[ ... ](fg:white bg:#1f618d)[](fg:#1f618d) "
 # Order here is same as format above, makes it easier to reason
 
 [cmd_duration]
+disabled = false
 min_time = 1000
 show_milliseconds = true
 format = "[took $duration]($style)\n"
@@ -59,12 +62,13 @@ format = "[$time ]($style)"
 style = "fg:white bg:#1f618d"
 
 [username]
+disabled = false
 format = "[$user]($style)"
 show_always = true
 style_user = "fg:white bg:#1f618d"
 
 [localip]
-disabled = false
+disabled = true
 format = "[@$localipv4 ]($style)"
 style = "fg:white bg:#1f618d"
 ssh_only = false
@@ -76,10 +80,12 @@ ssh_symbol = "󰒃 󰌘"
 style = "fg:#eed202 bg:#1f618d"
 
 [git_branch]
+disabled = false
 format = "[$symbol$branch(:$remote_branch) ]($style)"
 style = "fg:white bg:#353839"
 
 [git_status]
+disabled = false
 ahead = "↑"
 behind = "↓"
 deleted = "-"
@@ -94,25 +100,28 @@ format = "([+$added ]($added_style))([-$deleted ]($deleted_style))"
 added_style = "fg:green bg:#353839"
 deleted_style = "fg:red bg:#353839"
 
+[direnv]
+disabled = true
+format = "[$symbol ]($style)"
+symbol = "direnv"
+style = "fg:white bg:#353839"
+
+[nix_shell]
+disabled = false
+format = "[$symbol$name ]($style)"
+symbol = "󱄅 "
+style = "fg:white bg:#353839"
+
 [python]
+disabled = false
 detect_extensions = []
 detect_files = []
 format = "[$symbol py:$virtualenv:$version ]($style)"
 style = "fg:white bg:#353839"
 symbol = ""
 
-[direnv]
-disabled = false
-format = "[$symbol ]($style)"
-symbol = "direnv"
-style = "fg:white bg:#353839"
-
-[env_var.DEVENV_RUNTIME]
-format = "[$symbol ]($style)"
-symbol = "devenv"
-style = "fg:white bg:#353839"
-
 [directory]
+disabled = false
 format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = " readonly"
 read_only_style = "fg:#ffef00 bg:#4d5656"
@@ -132,12 +141,14 @@ symbol = ""
 style = "fg:white bg:#8b0000"
 
 [fill]
+disabled = false
 symbol = ""
 
 [line_break]
 disabled = false
 
 [character]
+disabled = false
 error_symbol = "[ ➜ ](fg:white bg:#8b0000)"
 success_symbol = "[ ➜ ](fg:white bg:#1f618d)"
 vimcmd_symbol = "[ NORMAL ➜ ](fg:white bg:#1f618d)"
