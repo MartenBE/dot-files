@@ -210,7 +210,7 @@ export EZA_COLORS
 # - https://github.com/eza-community/eza/issues/509
 # - https://github.com/eza-community/eza/pull/575
 
-EZA_COMMON='--binary --group --header --links --classify --extended --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink'
+EZA_COMMON='--binary --group --header --links --extended --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink'
 
 # Python #######################################################################
 
