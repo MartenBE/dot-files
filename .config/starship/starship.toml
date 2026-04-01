@@ -142,7 +142,8 @@ style = "fg:white bg:#8b0000"
 
 [fill]
 disabled = false
-symbol = ""
+symbol = "─"
+style = "fg:#444444 bg:none"
 
 [line_break]
 disabled = false
