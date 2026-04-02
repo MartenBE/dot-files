@@ -36,3 +36,6 @@ require("keymaps")
 require("functions")
 require("filetypes")
 require("autocommands")
+
+-- TODO: Experimental
+require("ui2")
