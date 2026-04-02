@@ -50,12 +50,13 @@ return {
                     vim.notify(
                         "Formatted by conform using "
                             .. table.concat(formatter_names, ", ")
-                            .. ", then by treesitter/indentexpr.",
+                            .. ", then by TS/indent.",
                         vim.log.levels.INFO
                     )
-                else
-                    vim.notify("Formatted by treesitter/indentexpr.", vim.log.levels.INFO)
+                    return
                 end
+
+                vim.notify("Formatted by treesitter/indentexpr.", vim.log.levels.INFO)
             end,
             mode = { "n", "v" },
             desc = "Format buffer",
