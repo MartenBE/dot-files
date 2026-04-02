@@ -19,15 +19,24 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper win
 vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center cursor" })
 vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
+vim.keymap.set("n", "<leader>P", '"+P', { desc = "Paste before cursor from system clipboard" })
 vim.keymap.set("n", "<leader>cw", "g<C-g>", { desc = "Count words in buffer" })
 vim.keymap.set("n", "<leader>ef", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
 vim.keymap.set("n", "<leader>el", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
+vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste after cursor from system clipboard" })
 vim.keymap.set("n", "<leader>s", "<cmd>vsplit<cr>", { desc = "Split horizontal" })
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
 vim.keymap.set("n", "<leader>v", "<cmd>split<cr>", { desc = "Split vertical" })
+vim.keymap.set("n", "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Goto previous search result and center cursor" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center cursor" })
+vim.keymap.set("x", "<", "<gv", { desc = "Indent left and stay in visual mode" })
+vim.keymap.set("x", ">", ">gv", { desc = "Indent right and stay in visual mode" })
+-- By default, Neovim will overwrite your paste register if you paste over some text.
+-- This keymap stops that behavior and you retain your original paste register to continue to apply the same changes over and over.
+-- This can also be done using `ciw <C-r>0` (e.g. to replace a word) in normal mode without this keymap, but this is more intuitive in visual mode.
+vim.keymap.set("x", "p", '"_dP', { desc = "Paste in visual mode without overwriting the default register" })
 
 -- Custom functions
 vim.keymap.set("n", "<leader>ir", "<cmd>lua insert_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })
