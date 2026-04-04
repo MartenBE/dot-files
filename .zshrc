@@ -1,5 +1,28 @@
 #!/usr/bin/env zsh
 
+# MOTD #########################################################################
+
+cat << "EOF"
+Readline keybindings:
+
+                    movement:
+<------|            C-a (line)
+   <---|            M-b (word)
+      <|            C-b (char)
+       |>           C-f (char)
+       |-->         M-f (word)
+       |------->    C-e (line)
+       |
+cp myfolder dir/
+       |
+       |            deletion:
+-------|            C-u (line)
+   ----|            C-w (word)
+       |---         M-d / M-backspace (word boundary)
+       |--------    C-k (line)
+       |            C-d (char)
+EOF
+
 # Secrets ######################################################################
 
 SECRETS_FILE="${HOME}/secrets.env"
