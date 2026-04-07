@@ -1,88 +1,79 @@
 return {
     "neovim/nvim-lspconfig",
     dependencies = {
-        { "j-hui/fidget.nvim", opts = {} }, -- Useful status updates for LSP.
-        "saghen/blink.cmp", -- Allows extra capabilities provided by blink.cmp
+        { "j-hui/fidget.nvim", opts = {} },
+        "saghen/blink.cmp",
         "ibhagwan/fzf-lua",
     },
     config = function()
+        -- If you :source your config again, without clear = true, you’ll get duplicate autocmds firing multiple times.
         local lsp_attach_group = vim.api.nvim_create_augroup("lsp-attach", { clear = true })
-        --  This function gets run when an LSP attaches to a particular buffer.
-        --  That is to say, every time a new file is opened that is associated with
-        --  an lsp (for example, opening `main.rs` is associated with `rust_analyzer`) this
-        --  function will be executed to configure the current buffer
+
+        -- If you used clear = true here: opening a second buffer would delete autocmds from the first buffer classic bug
+        local lsp_highlight_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
+        local lsp_detach_group = vim.api.nvim_create_augroup("lsp-detach", { clear = false })
+        local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = false })
+
         vim.api.nvim_create_autocmd("LspAttach", {
             group = lsp_attach_group,
             callback = function(args)
+                local client = vim.lsp.get_client_by_id(args.data.client_id)
+                if not client then
+                    return
+                end
+
                 local bufnr = args.buf
                 local fzf_lua = require("fzf-lua")
 
                 vim.keymap.set("n", "grd", fzf_lua.lsp_definitions, { buffer = bufnr, desc = "[G]oto [D]efinition" })
                 vim.keymap.set("n", "grD", fzf_lua.lsp_declarations, { buffer = bufnr, desc = "[G]oto [D]eclaration" })
-                vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Show signature" })
+                vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Show [s]ignature" })
 
-                local client = vim.lsp.get_client_by_id(args.data.client_id)
-                if client then
-                    if client.supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, { bufnr = bufnr }) then
-                        vim.keymap.set("n", "<leader>th", function()
-                            local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
-                            vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = bufnr })
-                        end, { desc = "Toggle inlay hints" })
+                if client:supports_method("textDocument/inlayHint") then
+                    vim.keymap.set("n", "<leader>th", function()
+                        local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
+                        vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = bufnr })
+                    end, { buffer = bufnr, desc = "Toggle inlay hints" })
 
-                        -- rust-analyzer may provide incomplete/empty inlay hints by the time Neovim
-                        -- calls the `on_attach` callback.
-                        -- This workaround forces Neovim to redraw inlay hints if they are enabled,
-                        -- https://github.com/neovim/neovim/issues/26511
-                        vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-                        vim.defer_fn(function()
-                            vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
-                            vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-                        end, 3000)
-                    end
+                    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+                end
 
-                    if
-                        client
-                        and client.supports_method(
-                            vim.lsp.protocol.Methods.textDocument_documentHighlight,
-                            { bufnr = bufnr }
-                        )
-                    then
-                        local lsp_highlight_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
-                        vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-                            buffer = bufnr,
-                            group = lsp_highlight_group,
-                            callback = vim.lsp.buf.document_highlight,
-                        })
+                if client:supports_method("textDocument/documentHighlight") then
+                    vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+                        group = lsp_highlight_group,
+                        buffer = bufnr,
+                        callback = vim.lsp.buf.document_highlight,
+                    })
 
-                        vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
-                            buffer = bufnr,
-                            group = lsp_highlight_group,
-                            callback = vim.lsp.buf.clear_references,
-                        })
+                    vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+                        group = lsp_highlight_group,
+                        buffer = bufnr,
+                        callback = vim.lsp.buf.clear_references,
+                    })
 
-                        local lsp_detach_group = vim.api.nvim_create_augroup("lsp-detach", { clear = true })
-                        vim.api.nvim_create_autocmd("LspDetach", {
-                            group = lsp_detach_group,
-                            callback = function(args2)
-                                vim.lsp.buf.clear_references()
-                                vim.api.nvim_clear_autocmds({
-                                    group = lsp_highlight_group,
-                                    buffer = args2.buf,
-                                })
-                            end,
-                        })
-                    end
+                    vim.api.nvim_create_autocmd("LspDetach", {
+                        group = lsp_detach_group,
+                        buffer = bufnr,
+                        callback = function(args2)
+                            vim.lsp.buf.clear_references()
+                            vim.api.nvim_clear_autocmds({
+                                group = lsp_highlight_group,
+                                buffer = args2.buf,
+                            })
+                        end,
+                    })
+                end
 
-                    -- if client.server_capabilities.codeLensProvider then
-                    --     local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = true })
-                    --     vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
-                    --         group = lsp_codelens_group,
-                    --         buffer = bufnr,
-                    --         callback = function()
-                    --             vim.lsp.codelens.refresh()
-                    --         end,
-                    --     })
-                    -- end
+                if client:supports_method("textDocument/codeLens") then
+                    vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
+                        group = lsp_codelens_group,
+                        buffer = bufnr,
+                        callback = vim.lsp.codelens.refresh,
+                    })
+                end
+
+                if client:supports_method("textDocument/linkedEditingRange") then
+                    vim.lsp.linked_editing_range.enable(true, { client_id = client.id })
                 end
             end,
         })
