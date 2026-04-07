@@ -25,8 +25,8 @@ return {
                 local bufnr = args.buf
                 local fzf_lua = require("fzf-lua")
 
-                vim.keymap.set("n", "grd", fzf_lua.lsp_definitions, { buffer = bufnr, desc = "[G]oto [D]efinition" })
-                vim.keymap.set("n", "grD", fzf_lua.lsp_declarations, { buffer = bufnr, desc = "[G]oto [D]eclaration" })
+                vim.keymap.set("n", "grd", fzf_lua.lsp_definitions, { buffer = bufnr })
+                vim.keymap.set("n", "grD", fzf_lua.lsp_declarations, { buffer = bufnr })
                 vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Show [s]ignature" })
 
                 if client:supports_method("textDocument/inlayHint") then
