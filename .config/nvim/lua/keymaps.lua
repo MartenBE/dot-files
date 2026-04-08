@@ -25,6 +25,7 @@ vim.keymap.set("n", "<leader>ef", vim.diagnostic.open_float, { desc = "Open floa
 vim.keymap.set("n", "<leader>el", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
 vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste after cursor from system clipboard" })
 vim.keymap.set("n", "<leader>s", "<cmd>vsplit<cr>", { desc = "Split horizontal" })
+vim.keymap.set("n", "<leader>tl", "<cmd>set cursorcolumn!<cr>", { desc = "Toggle cursorcolumn" })
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
 vim.keymap.set("n", "<leader>v", "<cmd>split<cr>", { desc = "Split vertical" })
@@ -33,6 +34,17 @@ vim.keymap.set("n", "N", "Nzzzv", { desc = "Goto previous search result and cent
 vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center cursor" })
 vim.keymap.set("x", "<", "<gv", { desc = "Indent left and stay in visual mode" })
 vim.keymap.set("x", ">", ">gv", { desc = "Indent right and stay in visual mode" })
+
+-- vim.diagnostic.jump(...)
+-- vim.keymap.set("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })
+-- vim.keymap.set("n", "]E", diagnostic_goto(true, "ERROR"), { desc = "Last Error" })
+-- vim.keymap.set("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
+-- vim.keymap.set("n", "[E", diagnostic_goto(false, "ERROR"), { desc = "First Error" })
+-- vim.keymap.set("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
+-- vim.keymap.set("n", "]W", diagnostic_goto(true, "WARN"), { desc = "Last Warning" })
+-- vim.keymap.set("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
+-- vim.keymap.set("n", "[W", diagnostic_goto(false, "WARN"), { desc = "First Warning" })
+
 -- By default, Neovim will overwrite your paste register if you paste over some text.
 -- This keymap stops that behavior and you retain your original paste register to continue to apply the same changes over and over.
 -- This can also be done using `ciw <C-r>0` (e.g. to replace a word) in normal mode without this keymap, but this is more intuitive in visual mode.

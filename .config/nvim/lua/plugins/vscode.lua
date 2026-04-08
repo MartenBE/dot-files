@@ -29,7 +29,9 @@ return {
                 DiagnosticVirtualTextWarn = { fg = blend(c.vscYellow, c.vscBack, 0.5) }, -- Dimmed vscYellow
                 DiagnosticVirtualTextInfo = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
                 DiagnosticVirtualTextHint = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
-                CursorLine = { bg = blend(c.vscCursorDarkDark, c.vscBack, 0.5) }, -- Dimmed vscCursorDarkDark
+                -- ColorColumn = { bg = c.vscContext },
+                -- CursorColumn = { bg = c.vscCursorDarkDark },
+                -- CursorLine = { bg = "#292a2a" },
                 DiffDelete = { fg = c.vscGray, bg = c.vscDiffRedDark },
                 SpellBad = { undercurl = true, sp = c.vscRed },
                 SpellCap = { undercurl = true, sp = c.vscYellow },

@@ -2,8 +2,6 @@ return {
     "neovim/nvim-lspconfig",
     dependencies = {
         { "j-hui/fidget.nvim", opts = {} },
-        "saghen/blink.cmp",
-        "ibhagwan/fzf-lua",
     },
     config = function()
         -- If you :source your config again, without clear = true, you’ll get duplicate autocmds firing multiple times.
@@ -12,7 +10,7 @@ return {
         -- If you used clear = true here: opening a second buffer would delete autocmds from the first buffer classic bug
         local lsp_highlight_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
         local lsp_detach_group = vim.api.nvim_create_augroup("lsp-detach", { clear = false })
-        local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = false })
+        -- local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = false })
 
         vim.api.nvim_create_autocmd("LspAttach", {
             group = lsp_attach_group,
@@ -23,11 +21,25 @@ return {
                 end
 
                 local bufnr = args.buf
-                local fzf_lua = require("fzf-lua")
 
-                vim.keymap.set("n", "grd", fzf_lua.lsp_definitions, { buffer = bufnr })
-                vim.keymap.set("n", "grD", fzf_lua.lsp_declarations, { buffer = bufnr })
-                vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Show [s]ignature" })
+                vim.keymap.set(
+                    "n",
+                    "grd",
+                    vim.lsp.buf.definition,
+                    { buffer = bufnr, desc = "vim.lsp.buf.definition()" }
+                )
+                vim.keymap.set(
+                    "n",
+                    "grD",
+                    vim.lsp.buf.declaration,
+                    { buffer = bufnr, desc = "vim.lsp.buf.declaration()" }
+                )
+                vim.keymap.set(
+                    "n",
+                    "grs",
+                    vim.lsp.buf.signature_help,
+                    { buffer = bufnr, desc = "vim.lsp.buf.signature_help()" }
+                )
 
                 if client:supports_method("textDocument/inlayHint") then
                     vim.keymap.set("n", "<leader>th", function()
@@ -64,13 +76,13 @@ return {
                     })
                 end
 
-                if client:supports_method("textDocument/codeLens") then
-                    vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
-                        group = lsp_codelens_group,
-                        buffer = bufnr,
-                        callback = vim.lsp.codelens.refresh,
-                    })
-                end
+                -- if client:supports_method("textDocument/codeLens") then
+                --     vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
+                --         group = lsp_codelens_group,
+                --         buffer = bufnr,
+                --         callback = vim.lsp.codelens.refresh,
+                --     })
+                -- end
 
                 if client:supports_method("textDocument/linkedEditingRange") then
                     vim.lsp.linked_editing_range.enable(true, { client_id = client.id })
