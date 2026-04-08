@@ -1,6 +1,5 @@
 require("lazy").setup({
     require("plugins/conform"), -- Formatting
-    require("plugins/copilot"), -- Copilot inline suggestions (ghost text)
     require("plugins/csvview"), -- Edit CSV  files more visually
     require("plugins/fyler"), -- File explorer
     require("plugins/fzf-lua"), -- Fuzzy finder

@@ -74,6 +74,16 @@ return {
                     vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
                 end
 
+                if client:supports_method("textDocument/inlineCompletion") then
+                    vim.keymap.set("i", "<M-l>", function()
+                        if not vim.lsp.inline_completion.get() then
+                            return "<Escape><Right>"
+                        end
+                    end, { expr = true, desc = "Accept the current inline completion" })
+
+                    vim.lsp.inline_completion.enable(true, { bufnr = bufnr })
+                end
+
                 if client:supports_method("textDocument/linkedEditingRange") then
                     vim.lsp.linked_editing_range.enable(true, { client_id = client.id })
                 end

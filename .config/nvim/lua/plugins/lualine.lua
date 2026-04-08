@@ -14,9 +14,7 @@ end
 return {
     "nvim-lualine/lualine.nvim",
     dependencies = {
-        "Mofiqul/vscode.nvim",
         "nvim-tree/nvim-web-devicons",
-        "AndreM222/copilot-lualine",
     },
     opts = {
         options = {
@@ -77,7 +75,13 @@ return {
 
                         local names = {}
                         for _, c in ipairs(clients) do
-                            table.insert(names, c.name)
+                            local name = c.name
+
+                            if name == "copilot" then
+                                name = " "
+                            end
+
+                            table.insert(names, name)
                         end
 
                         return "LSP:" .. table.concat(names, ",")
@@ -133,17 +137,16 @@ return {
                     color = { fg = "gray" },
                     fmt = trunc_to_str(120, "F"),
                 },
-                { "copilot" },
                 {
-
                     function()
                         local status = require("sidekick.status").cli()
                         if not status then
-                            return "󱚧 "
+                            return ""
                         end
 
                         return "󰚩 " .. (#status > 1 and #status or "")
                     end,
+                    color = { fg = "gray" },
                 },
                 {
                     "encoding",
