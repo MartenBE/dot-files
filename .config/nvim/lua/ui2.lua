@@ -8,7 +8,7 @@ require("vim._core.ui2").enable({
         cmd = {},
         dialog = {},
         msg = {
-            timeout = 3000,
+            timeout = 5000,
         },
         pager = {},
         targets = {
@@ -17,6 +17,7 @@ require("vim._core.ui2").enable({
             -- "pager" → larger scrollable window (like :messages or errors)
             --
             -- https://neovim.io/doc/user/api-ui-events/#ui-messages
+            -- https://github.com/neovim/neovim/issues/35654
             [""] = "cmd", -- Unknown
             empty = "cmd", -- Empty message (:echo ""), with empty content. Should clear messages sharing the 'cmdheight' area if it is the only message in a batch.
             bufwrite = "cmd", -- :write message
@@ -29,7 +30,7 @@ require("vim._core.ui2").enable({
             list_cmd = "cmd", -- List output for various commands (:ls, :set, ...)
             lua_error = "cmd", -- Error in :lua code
             lua_print = "cmd", -- print() from :lua code
-            progress = "cmd", -- Progress message emitted by nvim_echo()
+            progress = "msg", -- Progress message emitted by nvim_echo()
             rpc_error = "cmd", -- Error response from rpcrequest()
             quickfix = "cmd", -- Quickfix navigation message
             search_cmd = "cmd", -- Entered search command
