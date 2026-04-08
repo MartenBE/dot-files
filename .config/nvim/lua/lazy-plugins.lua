@@ -1,5 +1,4 @@
 require("lazy").setup({
-    require("plugins/blink"), -- Autocompletion menu and snippets
     require("plugins/conform"), -- Formatting
     require("plugins/copilot"), -- Copilot inline suggestions (ghost text)
     require("plugins/csvview"), -- Edit CSV  files more visually
@@ -22,9 +21,7 @@ require("lazy").setup({
     require("plugins/sidekick"), -- Copilot next edit suggestions (NES)
     require("plugins/smart-splits"), -- Smart splits
     require("plugins/smear-cursor"), -- Animate cursor movement
-    require("plugins/treesj"), -- Split/join lines with treesitter
-    -- https://github.com/psliwka/vim-dirtytalk/issues/25
-    -- require("plugins/vim-dirtytalk"), -- Add various words to the spell checking dictionary
+    -- https://github.com/psliwka/vim-dirtytalk/issues/25 -- require("plugins/vim-dirtytalk"), -- Add various words to the spell checking dictionary
     require("plugins/vscode"), -- VSCode theme
     require("plugins/which-key"), -- Show possible keybindings
 }, {})

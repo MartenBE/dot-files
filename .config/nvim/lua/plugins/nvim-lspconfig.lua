@@ -22,32 +22,24 @@ return {
 
                 local bufnr = args.buf
 
-                vim.keymap.set(
-                    "n",
-                    "grd",
-                    vim.lsp.buf.definition,
-                    { buffer = bufnr, desc = "vim.lsp.buf.definition()" }
-                )
-                vim.keymap.set(
-                    "n",
-                    "grD",
-                    vim.lsp.buf.declaration,
-                    { buffer = bufnr, desc = "vim.lsp.buf.declaration()" }
-                )
-                vim.keymap.set(
-                    "n",
-                    "grs",
-                    vim.lsp.buf.signature_help,
-                    { buffer = bufnr, desc = "vim.lsp.buf.signature_help()" }
-                )
+                vim.keymap.set("n", "grd", vim.lsp.buf.definition, { buffer = bufnr, desc = "Definition" })
+                vim.keymap.set("n", "grD", vim.lsp.buf.declaration, { buffer = bufnr, desc = "Declaration" })
+                vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Signature Help" })
 
-                if client:supports_method("textDocument/inlayHint") then
-                    vim.keymap.set("n", "<leader>th", function()
-                        local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
-                        vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = bufnr })
-                    end, { buffer = bufnr, desc = "Toggle inlay hints" })
+                -- if client:supports_method("textDocument/codeLens") then
+                --     vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
+                --         group = lsp_codelens_group,
+                --         buffer = bufnr,
+                --         callback = vim.lsp.codelens.refresh,
+                --     })
+                -- end
 
-                    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+                if client:supports_method("textDocument/completion") then
+                    vim.lsp.completion.enable(true, client.id, bufnr, {
+                        autotrigger = true,
+                    })
+
+                    vim.keymap.set("i", "<C-space>", vim.lsp.completion.get, { desc = "Trigger autocompletion" })
                 end
 
                 if client:supports_method("textDocument/documentHighlight") then
@@ -76,13 +68,14 @@ return {
                     })
                 end
 
-                -- if client:supports_method("textDocument/codeLens") then
-                --     vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
-                --         group = lsp_codelens_group,
-                --         buffer = bufnr,
-                --         callback = vim.lsp.codelens.refresh,
-                --     })
-                -- end
+                if client:supports_method("textDocument/inlayHint") then
+                    vim.keymap.set("n", "<leader>th", function()
+                        local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
+                        vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = bufnr })
+                    end, { buffer = bufnr, desc = "Toggle inlay hints" })
+
+                    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+                end
 
                 if client:supports_method("textDocument/linkedEditingRange") then
                     vim.lsp.linked_editing_range.enable(true, { client_id = client.id })

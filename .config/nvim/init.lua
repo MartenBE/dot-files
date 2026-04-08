@@ -14,6 +14,7 @@ vim.g.maplocalleader = " "
 require("symbols")
 require("options")
 require("diagnostics")
+require("autocomplete")
 
 -- Download if necessary and execute lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"

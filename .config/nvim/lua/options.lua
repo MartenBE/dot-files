@@ -1,10 +1,10 @@
 local amount_spaces_indentation = 4
+local default_border = "rounded"
 
 vim.o.autoread = true -- Automatically reload files when changed outside of vim
 vim.o.background = "dark" -- Set dark theme
 vim.o.breakindent = true -- Every wrapped line will continue visually indented (same amount of space as the beginning of that line)
 vim.o.colorcolumn = "80,120" -- Show col for max line length
-vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
 vim.o.confirm = true -- Display confirm dialog when using :q on unsaved files
 vim.o.cursorline = true -- Highlight cursorline
 vim.o.expandtab = true -- Hitting Tab in insert mode will produce the appropriate number of spaces
@@ -14,6 +14,7 @@ vim.o.inccommand = "split" -- Show live preview of substitution
 vim.o.list = false -- Do not show whitespace characters by default
 vim.o.mouse = nil -- Disable mouse
 vim.o.number = true -- Enable line numbers
+vim.o.pumborder = default_border -- Default border style of popup windows
 vim.o.scrolloff = 4 -- Lines of context above/under while scrolling
 vim.o.shiftwidth = amount_spaces_indentation -- Control how many columns text is indented with the reindent operations
 vim.o.showbreak = "↪" -- Symbol to show on the next line when text is wrapped
@@ -33,7 +34,7 @@ vim.o.termguicolors = true -- If term supports true color then enable
 vim.o.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 vim.o.wildignorecase = true -- Ignore case when autocompleting vim commands
 vim.o.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
-vim.o.winborder = "single" -- Default borders
+vim.o.winborder = default_border -- Default border style of floating windows
 vim.o.wrap = false -- Don't wrap lines
 
 vim.opt.fillchars = {
