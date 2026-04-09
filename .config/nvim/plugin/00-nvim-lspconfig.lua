@@ -1,3 +1,4 @@
+--- Dependency for copilot-lsp.
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 
 -- If you :source your config again, without clear = true, you’ll get duplicate autocmds firing multiple times.
