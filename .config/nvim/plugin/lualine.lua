@@ -99,16 +99,27 @@ require("lualine").setup({
                 fmt = trunc_to_str(120, "TS"),
             },
             {
-                -- Configured linters for the current file type
+                -- Linters
                 function()
                     local lint = require("lint")
-                    local linters = lint.get_running()
+                    local configured_linters = lint.linters_by_ft[vim.bo.filetype] or {}
+                    local running_linters = lint.get_running() or {}
 
-                    if not linters or vim.tbl_isempty(linters) then
+                    if vim.tbl_isempty(configured_linters) then
                         return ""
                     end
 
-                    return "L:" .. table.concat(linters, ",")
+                    local names = {}
+                    for _, name in ipairs(configured_linters) do
+                        local display_name = name
+                        if vim.tbl_contains(running_linters, name) then
+                            display_name = display_name .. "  "
+                        end
+
+                        table.insert(names, display_name)
+                    end
+
+                    return "L:" .. table.concat(names, ",")
                 end,
                 color = { fg = "gray" },
                 fmt = trunc_to_str(120, "L"),
@@ -133,17 +144,6 @@ require("lualine").setup({
                 end,
                 color = { fg = "gray" },
                 fmt = trunc_to_str(120, "F"),
-            },
-            {
-                function()
-                    local status = require("sidekick.status").cli()
-                    if not status then
-                        return ""
-                    end
-
-                    return "󰚩 " .. (#status > 1 and #status or "")
-                end,
-                color = { fg = "gray" },
             },
             {
                 "encoding",
