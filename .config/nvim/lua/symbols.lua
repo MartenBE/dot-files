@@ -35,8 +35,21 @@ DIAGNOSTIC_SYMBOLS = {
 }
 
 LSP_SYMBOLS = {
+    label = "LSP",
     action = "",
     code_lens = "",
+}
+
+TREESITTER_SYMBOLS = {
+    label = "TS",
+}
+
+FORMATTER_SYMBOLS = {
+    label = "F",
+}
+
+LINTER_SYMBOLS = {
+    label = "L",
 }
 
 GIT_SYMBOLS = {

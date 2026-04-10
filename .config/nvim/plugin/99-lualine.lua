@@ -13,6 +13,42 @@ local function trunc_to_str(min_win_width, new_str)
     end
 end
 
+local function get_lsp_clients_for_current_buffer()
+    local buf = vim.api.nvim_get_current_buf()
+    local clients = vim.lsp.get_clients({ bufnr = buf })
+
+    return clients or {}
+end
+
+local function get_formatters_for_current_buffer()
+    local conform = require("conform")
+    local buf = vim.api.nvim_get_current_buf()
+    local formatters = conform.list_formatters_to_run(buf)
+
+    return formatters or {}
+end
+
+local function get_configured_linters_for_current_buffer()
+    local lint = require("lint")
+    local ft = vim.bo[vim.api.nvim_get_current_buf()].filetype
+    local configured_linters = lint.linters_by_ft[ft]
+
+    return configured_linters or {}
+end
+
+local function get_running_linters_for_current_buffer()
+    local lint = require("lint")
+
+    return lint.get_running() or {}
+end
+
+local function determine_color(is_inactive)
+    if is_inactive then
+        return { fg = "gray", gui = "strikethrough" }
+    end
+    return { fg = "gray" }
+end
+
 require("lualine").setup({
     options = {
         theme = "vscode",
@@ -63,11 +99,9 @@ require("lualine").setup({
             {
                 -- LSP clients
                 function()
-                    local buf = vim.api.nvim_get_current_buf()
-                    local clients = vim.lsp.get_clients({ bufnr = buf })
-
-                    if not clients or #clients == 0 then
-                        return ""
+                    local clients = get_lsp_clients_for_current_buffer()
+                    if vim.tbl_isempty(clients) then
+                        return LSP_SYMBOLS.label
                     end
 
                     local names = {}
@@ -81,58 +115,56 @@ require("lualine").setup({
                         table.insert(names, name)
                     end
 
-                    return "LSP:" .. table.concat(names, ",")
+                    return LSP_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
-                color = { fg = "gray" },
-                fmt = trunc_to_str(120, "LSP"),
+                color = function()
+                    return determine_color(vim.tbl_isempty(get_lsp_clients_for_current_buffer()))
+                end,
+                fmt = trunc_to_str(120, LSP_SYMBOLS.label),
             },
             {
                 -- Treesitter grammar
                 function()
-                    if vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] == nil then
-                        return ""
-                    end
-
-                    return "TS"
+                    return TREESITTER_SYMBOLS.label
                 end,
-                color = { fg = "gray" },
-                fmt = trunc_to_str(120, "TS"),
+                color = function()
+                    return determine_color(vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] == nil)
+                end,
+                fmt = trunc_to_str(120, TREESITTER_SYMBOLS.label),
             },
             {
                 -- Linters
                 function()
-                    local lint = require("lint")
-                    local configured_linters = lint.linters_by_ft[vim.bo.filetype] or {}
-                    local running_linters = lint.get_running() or {}
+                    local configured_linters = get_configured_linters_for_current_buffer()
+                    local running_linters = get_running_linters_for_current_buffer()
 
                     if vim.tbl_isempty(configured_linters) then
-                        return ""
+                        return LINTER_SYMBOLS.label
                     end
 
                     local names = {}
                     for _, name in ipairs(configured_linters) do
                         local display_name = name
                         if vim.tbl_contains(running_linters, name) then
-                            display_name = display_name .. "  "
+                            display_name = display_name .. " 󱥸 "
                         end
 
                         table.insert(names, display_name)
                     end
 
-                    return "L:" .. table.concat(names, ",")
+                    return LINTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
-                color = { fg = "gray" },
-                fmt = trunc_to_str(120, "L"),
+                color = function()
+                    return determine_color(vim.tbl_isempty(get_configured_linters_for_current_buffer()))
+                end,
+                fmt = trunc_to_str(120, LINTER_SYMBOLS.label),
             },
             {
                 -- Formatters
                 function()
-                    local conform = require("conform")
-                    local buf = vim.api.nvim_get_current_buf()
-                    local formatters = conform.list_formatters_to_run(buf)
-
-                    if not formatters or vim.tbl_isempty(formatters) then
-                        return ""
+                    local formatters = get_formatters_for_current_buffer()
+                    if vim.tbl_isempty(formatters) then
+                        return FORMATTER_SYMBOLS.label
                     end
 
                     local names = {}
@@ -140,10 +172,12 @@ require("lualine").setup({
                         table.insert(names, f.name)
                     end
 
-                    return "F:" .. table.concat(names, ",")
+                    return FORMATTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
-                color = { fg = "gray" },
-                fmt = trunc_to_str(120, "F"),
+                color = function()
+                    return determine_color(vim.tbl_isempty(get_formatters_for_current_buffer()))
+                end,
+                fmt = trunc_to_str(120, FORMATTER_SYMBOLS.label),
             },
             {
                 "encoding",
