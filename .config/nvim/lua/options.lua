@@ -14,6 +14,7 @@ vim.o.inccommand = "split" -- Show live preview of substitution
 vim.o.list = false -- Do not show whitespace characters by default
 vim.o.mouse = nil -- Disable mouse
 vim.o.number = true -- Enable line numbers
+vim.o.nrformats = "blank,hex,bin" -- Better incrementing/decrementing of dec/hex/bin numbers with Ctrl-a/Ctrl-x
 vim.o.pumborder = default_border -- Default border style of popup windows
 vim.o.scrolloff = 4 -- Lines of context above/under while scrolling
 vim.o.shiftwidth = amount_spaces_indentation -- Control how many columns text is indented with the reindent operations

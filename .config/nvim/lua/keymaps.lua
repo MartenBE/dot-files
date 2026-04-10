@@ -51,8 +51,9 @@ vim.keymap.set("x", ">", ">gv", { desc = "Indent right and stay in visual mode" 
 vim.keymap.set("x", "p", '"_dP', { desc = "Paste in visual mode without overwriting the default register" })
 
 -- Custom functions
-vim.keymap.set("n", "<leader>ir", "<cmd>lua insert_horizontal_rule()<cr>", { desc = "Draw horizontal rule" })
-vim.keymap.set("n", "<leader>td", "<cmd>lua toggle_diagnostics()<cr>", { desc = "Toggle diagnostics" })
-vim.keymap.set("n", "<leader>tt", "<cmd>lua toggle_light_dark_theme()<cr>", { desc = "Toggle light/dark theme" })
+vim.keymap.set("n", "<leader>ir", "<cmd>InsertHorizontalRule<cr>", { desc = "Insert horizontal rule" })
+vim.keymap.set("n", "<leader>td", "<cmd>ToggleDiagnostics<cr>", { desc = "Toggle diagnostics" })
+vim.keymap.set("n", "<leader>tt", "<cmd>ToggleBetweenLightDarkTheme<cr>", { desc = "Toggle between light/dark theme" })
 
 -- Plugin keymaps are specified in the plugin configuration files with the `key` key.
+

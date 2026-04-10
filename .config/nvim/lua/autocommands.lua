@@ -52,6 +52,10 @@ vim.api.nvim_create_autocmd("BufWritePre", {
         end
 
         local dir = vim.fn.fnamemodify(vim.uv.fs_realpath(file) or file, ":p:h")
+        if dir == "" then
+            return
+        end
+
         vim.fn.mkdir(dir, "p")
     end,
 })
