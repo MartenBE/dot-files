@@ -1,6 +1,7 @@
 -- EXPERIMENTAL UI2!
 
--- vim.o.cmdheight = 1 -- backup for original behavior
+-- vim.o.cmdheight = 1 -- Backup for original behavior.
+vim.o.shortmess = "F" -- Don't show file info when opening a file.
 
 require("vim._core.ui2").enable({
     enable = true,
@@ -16,7 +17,10 @@ require("vim._core.ui2").enable({
             --
             -- https://neovim.io/doc/user/api-ui-events/#ui-messages
             -- https://github.com/neovim/neovim/issues/35654
+
+            -- TODO: Somehow, everything from plugin/* falls under [""]?
             [""] = "msg", -- Unknown
+
             empty = "msg", -- Empty message (:echo ""), with empty content. Should clear messages sharing the 'cmdheight' area if it is the only message in a batch.
             bufwrite = "msg", -- :write message
             confirm = "dialog", -- Message preceding a prompt (:confirm, confirm(), inputlist(), z=, ...)
