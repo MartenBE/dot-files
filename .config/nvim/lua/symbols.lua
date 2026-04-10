@@ -36,8 +36,8 @@ DIAGNOSTIC_SYMBOLS = {
 
 LSP_SYMBOLS = {
     label = "LSP",
-    action = "",
-    code_lens = "",
+    action = "", -- nf-oct-light_bulb
+    code_lens = "", -- nf-fa-search
 }
 
 TREESITTER_SYMBOLS = {
