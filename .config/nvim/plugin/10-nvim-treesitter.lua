@@ -36,6 +36,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
     end,
 })
 
+--------------------------------------------------------------------------------
+
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" })
 
 require("nvim-treesitter-textobjects").setup({
@@ -66,3 +68,13 @@ end, { desc = "class" })
 vim.keymap.set({ "x", "o" }, "al", function()
     tsto_select.select_textobject("@local.scope", "locals")
 end, { desc = "local scope" })
+
+--------------------------------------------------------------------------------
+
+vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter-context" })
+
+require("treesitter-context").setup({})
+
+vim.keymap.set("n", "grc", function()
+    require("treesitter-context").go_to_context()
+end, { desc = "Treesitter Context" })

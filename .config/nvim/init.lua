@@ -11,14 +11,23 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- First so other lua code can use them.
-require("symbols")
-require("functions")
+-- Built-in
 
+vim.cmd.packadd("nvim.difftool")
+require("difftool")
+
+vim.cmd.packadd("nvim.undotree")
+require("undotree")
+
+require("lua.ui2") -- Experimental
+
+-- Custom
+
+require("symbols") -- First so other lua code can use them.
+require("functions") -- First so other lua code can use them.
 require("options")
 require("diagnostics")
 require("autocomplete")
 require("keymaps")
 require("filetypes")
 require("autocommands")
-require("ui2") -- Experimental
