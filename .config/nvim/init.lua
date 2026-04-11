@@ -26,4 +26,4 @@ require("autocommands")
 
 vim.cmd.packadd("nvim.difftool")
 vim.cmd.packadd("nvim.undotree")
-require("lua.ui2") -- Experimental
+require("ui2") -- Experimental
