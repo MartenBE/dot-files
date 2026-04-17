@@ -233,7 +233,12 @@ export EZA_COLORS
 # - https://github.com/eza-community/eza/issues/509
 # - https://github.com/eza-community/eza/pull/575
 
-EZA_COMMON='--binary --group --header --links --extended --time-style "+%a %_d %b %Y %R" --group-directories-first --git --git-repos-no-status --icons --hyperlink'
+# https://github.com/eza-community/eza?tab=readme-ov-file#display-options
+EZA_COMMON_DISPLAY="--hyperlink --icons"
+# https://github.com/eza-community/eza?tab=readme-ov-file#filtering-options
+EZA_COMMON_FILTERING="--group-directories-first"
+# https://github.com/eza-community/eza?tab=readme-ov-file#long-view-options
+EZA_COMMON_LONG="--binary --extended --git --git-repos --group --header --links --time-style \"+%a %_d %b %Y %R\""
 
 # Python #######################################################################
 
@@ -272,13 +277,13 @@ alias gitg='git-graph --no-pager --color always | bat'
 alias hexyl='hexyl --no-squeezing --character-table ascii'
 alias history='history -t "%F %T"'
 alias less='less --RAW-CONTROL-CHARS'
-alias ll="eza ${EZA_COMMON} --long --all"
-alias ls="eza ${EZA_COMMON}"
-alias lt="eza ${EZA_COMMON} --long --all --tree"
+alias ll="eza ${EZA_COMMON_DISPLAY} ${EZA_COMMON_FILTERING} ${EZA_COMMON_LONG} --long --all"
+alias ls="eza ${EZA_COMMON_DISPLAY} ${EZA_COMMON_FILTERING}"
+alias lt="eza ${EZA_COMMON_DISPLAY} ${EZA_COMMON_LONG} --long --all --tree"
 alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
 alias pubip='curl icanhazip.com'
 alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
-alias tree='eza --tree'
+alias tree="eza ${EZA_COMMON_DISPLAY} --tree"
 alias vi='nvim'
 alias vim='nvim'
 alias yt-dlp='yt-dlp --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --write-subs --sub-format srt --sub-langs en,nl'
