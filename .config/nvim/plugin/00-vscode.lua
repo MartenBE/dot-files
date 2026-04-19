@@ -25,14 +25,13 @@ require("vscode").setup({
     italic_comments = true,
     underline_links = true,
     group_overrides = {
+        -- https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults/themes
         DiagnosticVirtualTextOk = { fg = blend(c.vscBlueGreen, c.vscBack, 0.5) }, -- Dimmed vscBlueGreen
         DiagnosticVirtualTextError = { fg = blend(c.vscRed, c.vscBack, 0.5) }, -- Dimmed vscRed
         DiagnosticVirtualTextWarn = { fg = blend(c.vscYellow, c.vscBack, 0.5) }, -- Dimmed vscYellow
         DiagnosticVirtualTextInfo = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
         DiagnosticVirtualTextHint = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
-        -- ColorColumn = { bg = c.vscContext },
-        -- CursorColumn = { bg = c.vscCursorDarkDark },
-        -- CursorLine = { bg = "#292a2a" },
+        CursorLine = { bg = "#242526" }, -- Revert https://github.com/Mofiqul/vscode.nvim/pull/236, value from 2026-dark.json in VSCode GitHub.
         DiffDelete = { fg = c.vscGray, bg = c.vscDiffRedDark },
         SpellBad = { undercurl = true, sp = c.vscRed },
         SpellCap = { undercurl = true, sp = c.vscYellow },
@@ -42,6 +41,7 @@ require("vscode").setup({
         SidekickDiffContext = { bg = c.vscDiffGreenDark },
         SidekickDiffAdd = { bg = c.vscDiffGreenLight },
         SidekickDiffDelete = { bg = c.vscDiffRedLight },
+        VirtColumn = { fg = c.vscContext },
     },
 })
 require("vscode").load() -- why?
