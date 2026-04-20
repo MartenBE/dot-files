@@ -21,26 +21,29 @@ end
 
 local c = require("vscode.colors").get_colors()
 
+local CustomCursorLineBgColor = "#242526" -- Value from 2026-dark.json in VSCode GitHub repo.
+
 require("vscode").setup({
     italic_comments = true,
     underline_links = true,
     group_overrides = {
         -- https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults/themes
-        DiagnosticVirtualTextOk = { fg = blend(c.vscBlueGreen, c.vscBack, 0.5) }, -- Dimmed vscBlueGreen
+        CursorLine = { bg = CustomCursorLineBgColor }, -- Revert https://github.com/Mofiqul/vscode.nvim/pull/236.
         DiagnosticVirtualTextError = { fg = blend(c.vscRed, c.vscBack, 0.5) }, -- Dimmed vscRed
-        DiagnosticVirtualTextWarn = { fg = blend(c.vscYellow, c.vscBack, 0.5) }, -- Dimmed vscYellow
-        DiagnosticVirtualTextInfo = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
         DiagnosticVirtualTextHint = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
-        CursorLine = { bg = "#242526" }, -- Revert https://github.com/Mofiqul/vscode.nvim/pull/236, value from 2026-dark.json in VSCode GitHub.
+        DiagnosticVirtualTextInfo = { fg = blend(c.vscBlue, c.vscBack, 0.5) }, -- Dimmed vscBlue
+        DiagnosticVirtualTextOk = { fg = blend(c.vscBlueGreen, c.vscBack, 0.5) }, -- Dimmed vscBlueGreen
+        DiagnosticVirtualTextWarn = { fg = blend(c.vscYellow, c.vscBack, 0.5) }, -- Dimmed vscYellow
         DiffDelete = { fg = c.vscGray, bg = c.vscDiffRedDark },
+        LightBulbVirtualText = { fg = c.vscSuggestion },
+        Pmenu = { bg = CustomCursorLineBgColor },
+        SidekickDiffAdd = { bg = c.vscDiffGreenLight },
+        SidekickDiffContext = { bg = c.vscDiffGreenDark },
+        SidekickDiffDelete = { bg = c.vscDiffRedLight },
         SpellBad = { undercurl = true, sp = c.vscRed },
         SpellCap = { undercurl = true, sp = c.vscYellow },
         SpellLocal = { undercurl = true, sp = c.vscBlueGreen },
         SpellRare = { undercurl = true, sp = c.vscBlue },
-        LightBulbVirtualText = { fg = c.vscSuggestion },
-        SidekickDiffContext = { bg = c.vscDiffGreenDark },
-        SidekickDiffAdd = { bg = c.vscDiffGreenLight },
-        SidekickDiffDelete = { bg = c.vscDiffRedLight },
         VirtColumn = { fg = c.vscContext },
     },
 })
