@@ -244,9 +244,9 @@ EZA_COMMON_LONG="--binary --extended --git --git-repos --group --header --links 
 
 export PYTHONSTARTUP="${HOME}/.config/python/startup.py"
 
-# Direnv #######################################################################
+# Devenv #######################################################################
 
-eval "$(direnv hook zsh)"
+eval "$(devenv hook zsh)"
 
 # Atuin ########################################################################
 
