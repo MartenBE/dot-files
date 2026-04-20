@@ -33,8 +33,6 @@ vim.o.syntax = "on" -- Allow syntax highlighting
 vim.o.tabstop = amount_spaces_indentation -- Tell vim how many columns a tab counts for
 vim.o.termguicolors = true -- If term supports true color then enable
 vim.o.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
-vim.o.wildignorecase = true -- Ignore case when autocompleting vim commands
-vim.o.wildmode = "longest:full,full" -- Find longest common subsequence for vim command autocompletion and show list, autofill on second Tab
 vim.o.winborder = default_border -- Default border style of floating windows
 vim.o.wrap = false -- Don't wrap lines
 
