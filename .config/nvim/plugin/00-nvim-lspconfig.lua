@@ -77,7 +77,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         if client:supports_method("textDocument/inlineCompletion") then
             vim.keymap.set("i", "<M-l>", function()
                 if not vim.lsp.inline_completion.get() then
-                    return "<Escape><Right>"
+                    return "<Esc><Right>"
                 end
             end, { expr = true, desc = "Accept the current inline completion" })
 

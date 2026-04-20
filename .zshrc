@@ -5,22 +5,16 @@
 cat << "EOF"
 Readline keybindings:
 
-                    movement:
-<------|            C-a (line)
-   <---|            M-b (word)
-      <|            C-b (char)
-       |>           C-f (char)
-       |-->         M-f (word)
-       |------->    C-e (line)
-       |
-cp myfolder dir/
-       |
-       |            deletion:
--------|            C-u (line)
-   ----|            C-w (word)
-       |---         M-d / M-backspace (word boundary)
-       |--------    C-k (line)
-       |            C-d (char)
+movement:                           deletion
+
+cp myfolder dir/                    cp myfolder dir/
+<------|            C-a (line)      -------|            C-u (line)
+   <---|            M-b (word)         ----|            C-w (word)
+      <|            C-b (char)             |---         M-d
+       |>           C-f (char)             |---         M-backspace (word boundary)
+       |-->         M-f (word)             |--------    C-k (line)
+       |------->    C-e (line)             |            C-d (char)
+
 EOF
 
 # Secrets ######################################################################
@@ -118,6 +112,18 @@ bindkey '^x^e' edit-command-line
 # Vi style:
 # zle -N edit-command-line
 # bindkey -M vicmd v edit-command-line
+
+# Undo
+bindkey '^z' undo
+
+# Accept autosuggestions
+bindkey '^[l' autosuggest-accept
+
+# Magic key: processes wildcards, variables, !! to their expanded form. If you
+# set this to ' ' (space), it will almost like it expands automatically during
+# regular CLI use. Tab is default.
+#
+# bindkey ' ' magic-space
 
 # Colors #######################################################################
 
@@ -305,6 +311,40 @@ up() {
     cd "${up_path}"
 }
 alias ..='up'
+
+extract() {
+    case $1 in
+        *.tar.gz|*.tgz) tar -xzf "$1";;
+        *.tar.bz2|*.tbz2) tar -xjf "$1";;
+        *.zip) unzip "$1";;
+        *.rar) unrar x "$1";;
+        *) echo "Unknown archive format";;
+    esac
+}
+
+# Suffix aliases
+
+IMAGE_VIEWER="gwenview"
+PDF_VIEWER="okular"
+VIDEO_PLAYER="vlc"
+
+alias -s gif="${IMAGE_VIEWER}"
+alias -s jpg="${IMAGE_VIEWER}"
+alias -s md="${EDITOR}"
+alias -s mkv="${VIDEO_PLAYER}"
+alias -s mp3="${VIDEO_PLAYER}"
+alias -s mp4="${VIDEO_PLAYER}"
+alias -s pdf="${PDF_VIEWER}"
+alias -s png="${IMAGE_VIEWER}"
+alias -s txt="${EDITOR}"
+alias -s webp="${IMAGE_VIEWER}"
+
+# Global aliases
+# Tip: keep these uppercase to avoid conflicts.
+
+alias -g NO='>/dev/null'
+alias -g NE='2>/dev/null'
+alias -g NOE='>/dev/null 2>&1'
 
 # ZSH plugins ##################################################################
 
