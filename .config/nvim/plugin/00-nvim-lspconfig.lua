@@ -81,6 +81,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 end
             end, { expr = true, desc = "Accept the current inline completion" })
 
+            vim.keymap.set("i", "<C-e>", function()
+                vim.lsp.inline_completion.get()
+            end, { expr = true, desc = "Accept the current inline completion" })
+
             vim.lsp.inline_completion.enable(true, { bufnr = bufnr })
         end
 
