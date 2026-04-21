@@ -12,7 +12,6 @@ vim.o.complete = "o,.,w,b,u"
 
 -- In CmdLine
 
-vim.o.wildchar = 0 -- Disable Tab as completion char.
 vim.o.wildignorecase = true
 vim.o.wildmode = "full:noselect"
 vim.o.wildoptions = "pum"
