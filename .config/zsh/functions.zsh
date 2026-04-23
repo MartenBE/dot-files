@@ -26,3 +26,25 @@ extract() {
         *) echo "Unknown archive format";;
     esac
 }
+
+hex_to_xterm() {
+    local hex="$1"
+
+    # Remove leading #
+    hex="${hex#\#}"
+
+    # Validate length
+    if [[ "${#hex}" -ne "6" ]]
+    then
+      echo "Invalid hex color: ${1}"
+      return 1
+    fi
+
+    # Extract RGB components
+    local r="${hex:0:2}"
+    local g="${hex:2:2}"
+    local b="${hex:4:2}"
+
+    # Convert to decimal
+    printf "%d;%d;%d" "0x$r" "0x$g" "0x$b"
+}

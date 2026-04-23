@@ -1,6 +1,6 @@
 enter_accept = false
 invert = true
-style = "full"
+style = "compact"
 
 [sync]
 records = true
