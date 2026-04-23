@@ -8,12 +8,14 @@ then
     source "${zsh_autocomplete_file}"
 
     # # Restore the default zsh keybindings for history control.
-    bindkey -M emacs \
-        "^[OA" .up-line-or-history \
-        "^[[A" .up-line-or-history \
-        "^[OB" .down-line-or-history \
-        "^[[B" .down-line-or-history
-    
+    bindkey -M emacs "^[OA" .up-line-or-history
+    bindkey -M emacs "^[[A" .up-line-or-history
+    # bindkey -M emacs "^P"   .up-line-or-history # No multiline history.
+    bindkey -M emacs "^[OB" .down-line-or-history
+    bindkey -M emacs "^[[B" .down-line-or-history
+    # Don't enable this, or you won't be able to navigate the menu.
+    # bindkey -M emacs "^N"  .down-line-or-history
+
     # Exit menu with Escape. "^G" is the default.
     #
     # KEYTIMEOUT: The time the shell waits, in hundredths of seconds, for
@@ -22,24 +24,22 @@ then
     # arrive after Escape in multi-key escape sequences.
     export KEYTIMEOUT=5
     # Remember: no dot before send-break (thus not `.send-break`).
-    bindkey -M menuselect "^[" send-break 
+    bindkey -M menuselect "^[" send-break
 
     # Enter should always execute the command, even if a completion menu is open.
     bindkey -M menuselect "^M" .accept-line
 
-    # Makes the arrows always move the cursor on the command line, even when you
-    # are in the menu.
-    bindkey -M menuselect  \
-        "^[[D" .backward-char \
-        "^[OD" .backward-char \
-        "^[[C" .forward-char \
-        "^[OC" .forward-char
+    # Makes the arrow keys always move the cursor on the command line, even
+    # when you are in the menu.
+    bindkey -M menuselect "^[[D" .backward-char
+    bindkey -M menuselect "^[OD" .backward-char
+    bindkey -M menuselect "^[[C" .forward-char
+    bindkey -M menuselect "^[OC" .forward-char
 
     # Makes the arrows navigate the menu when it is open, and enables
     # wrap-around.
-    bindkey -M menuselect  \
-        "^N" menu-complete \
-        "^P" reverse-menu-complete
+    bindkey -M menuselect "^N" menu-complete
+    bindkey -M menuselect "^P" reverse-menu-complete
 
     # Set colors for completion.
     if [ -n "${LS_COLORS}" ]
