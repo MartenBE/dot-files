@@ -128,7 +128,7 @@ config.keys = {
 	{ key = "9", mods = "LEADER", action = wezterm.action({ ActivateTab = -1 }) },
 	-- Other
 	{ key = "F1", mods = "LEADER", action = wezterm.action.ActivateCommandPalette },
-	{ key = "r", mods = "LEADER", action = wezterm.action.SendString("exec \"${SHELL}\" # Restarting current shell.\n") },
+	{ key = "r", mods = "LEADER", action = wezterm.action.SendString("\x03\x15exec \"${SHELL}\" # Restarting current shell.\n") }, -- 0x03 = Ctrl-C, 0x15 = Ctrl-U.
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
 	{ key = "c", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },

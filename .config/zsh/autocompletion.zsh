@@ -15,12 +15,12 @@ then
 
     # Exit menu with Escape. "^G" is the default.
     #
-    # KEYTIMEOUT: The time the shell waits, in hundredths of seconds, for 
-    # another key to be pressed when reading bound multi-character sequences. 
+    # KEYTIMEOUT: The time the shell waits, in hundredths of seconds, for
+    # another key to be pressed when reading bound multi-character sequences.
     # Otherwise there is a small bit of delay due to waiting for the next key to
     # arrive after Escape in multi-key escape sequences.
-    export KEYTIMEOUT=5 
-    bindkey -M menuselect "^[" send-break 
+    export KEYTIMEOUT=5
+    bindkey -M menuselect "^[" send-break
 
     # Set colors for completion.
     if [ -n "${LS_COLORS}" ]
@@ -32,25 +32,26 @@ then
     # You can see all formatting done by zsh-autocomplete with following command:
     # `zstyle -L | grep 'autocomplete:config:format'`
 
-    # completion_color_format() {
-    #     local hex_color="${1}"
-    #     local text="${2}"
-    #     local rgb_color=$(hex_to_xterm "${hex_color}")   
-    #     local esc_start=$(printf '\033[38;2;%sm' "${rgb_color}")
-    #     local esc_end=$(printf '\033[0m')
-        
-    #     reply=("%{${esc_start}%}${text}%{${esc_end}%}")
-    # }
+    export DEFAULT_HEADER_COLOR="${SUGGESTION}"
 
-    # autocomplete:config:format() {
-    #     completion_color_format "${SUGGESTION}" "--- %d ---"
-    # }
+    autocomplete:config:format() {
+        local hex_color text
 
-    # zstyle -e ':completion:*:command' 'completion_color_format "${CONSTANT_OR_ENUM}" "--- %d ---"'
-    # zstyle -e ':completion:*:descriptions' format autocomplete:config:format %d
-    # zstyle -e ':completion:*:all-expansions' format autocomplete:config:format expansion
-    # zstyle -e ':completion:*:expansions' format autocomplete:config:format:expansions
-    # zstyle -e ':completion:*:warnings' format autocomplete:config:format:warnings
+        if [[ -n "${2}" ]]
+        then
+            hex_color="${1}"
+            text="${2}"
+        else
+            hex_color="${DEFAULT_HEADER_COLOR}"  # Default color if not specified.
+            text="${1}"
+        fi
+
+        local rgb_color=$(hex_to_xterm "${hex_color}")
+        local esc_start=$(printf '\033[38;2;%sm' "${rgb_color}")
+        local esc_end=$(printf '\033[0m')
+
+        reply=("%{${esc_start}%}--- ${text} ---%{${esc_end}%}")
+    }
 
     # Wait with autocompletion until typing stops for a certain amount of seconds.
     zstyle ':autocomplete:*' delay 0.15  # seconds (float)
