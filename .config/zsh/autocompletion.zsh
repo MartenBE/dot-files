@@ -7,12 +7,13 @@ if [ -e "${zsh_autocomplete_file}" ]
 then
     source "${zsh_autocomplete_file}"
 
-    # Restore the default zsh keybindings for history control.
-    bindkey "^[OA" up-line-or-history
-    bindkey "^[[A" up-line-or-history
-    bindkey "^[OB" down-line-or-history
-    bindkey "^[[B" down-line-or-history
-
+    # # Restore the default zsh keybindings for history control.
+    bindkey -M emacs \
+        "^[OA" .up-line-or-history \
+        "^[[A" .up-line-or-history \
+        "^[OB" .down-line-or-history \
+        "^[[B" .down-line-or-history
+    
     # Exit menu with Escape. "^G" is the default.
     #
     # KEYTIMEOUT: The time the shell waits, in hundredths of seconds, for
@@ -20,10 +21,25 @@ then
     # Otherwise there is a small bit of delay due to waiting for the next key to
     # arrive after Escape in multi-key escape sequences.
     export KEYTIMEOUT=5
-    bindkey -M menuselect "^[" send-break
+    # Remember: no dot before send-break (thus not `.send-break`).
+    bindkey -M menuselect "^[" send-break 
 
     # Enter should always execute the command, even if a completion menu is open.
     bindkey -M menuselect "^M" .accept-line
+
+    # Makes the arrows always move the cursor on the command line, even when you
+    # are in the menu.
+    bindkey -M menuselect  \
+        "^[[D" .backward-char \
+        "^[OD" .backward-char \
+        "^[[C" .forward-char \
+        "^[OC" .forward-char
+
+    # Makes the arrows navigate the menu when it is open, and enables
+    # wrap-around.
+    bindkey -M menuselect  \
+        "^N" menu-complete \
+        "^P" reverse-menu-complete
 
     # Set colors for completion.
     if [ -n "${LS_COLORS}" ]
