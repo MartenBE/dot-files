@@ -40,7 +40,7 @@ config.window_padding = {
 }
 
 config.enable_scroll_bar = true
-config.scrollback_lines = 100000
+config.scrollback_lines = 1000000
 -- https://github.com/wezterm/wezterm/discussions/2590#discussioncomment-10330315
 wezterm.on("update-status", function(window, pane)
 	local overrides = window:get_config_overrides() or {}
@@ -62,6 +62,12 @@ end)
 -- https://blurbusters.com/faq/benefits-of-frame-rate-above-refresh-rate/#:~:text=Running%20at%20frame%20rates%20much,%2Dbuffered%20modes%2C%20etc
 config.max_fps = 120
 config.animation_fps = 120
+
+config.audible_bell = "Disabled"
+config.warn_about_missing_glyphs = false
+config.ui_key_cap_rendering = "Emacs"
+
+-- # TODO: learn more about QuickSelect and how to use it. https://wezterm.org/quickselect.html.
 
 -- Functions -------------------------------------------------------------------
 
