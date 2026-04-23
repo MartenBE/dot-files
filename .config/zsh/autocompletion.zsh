@@ -22,6 +22,9 @@ then
     export KEYTIMEOUT=5
     bindkey -M menuselect "^[" send-break
 
+    # Enter should always execute the command, even if a completion menu is open.
+    bindkey -M menuselect "^M" .accept-line
+
     # Set colors for completion.
     if [ -n "${LS_COLORS}" ]
     then
@@ -69,5 +72,5 @@ then
     setopt globdots
     _comp_options+=(globdots)
 else
-    echo "WARNING: autocomplete not found!"
+    echo "WARNING: zsh-autocomplete not found!"
 fi
