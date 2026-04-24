@@ -11,7 +11,6 @@ source "${HOME}/.config/zsh/autocompletion.zsh"
 # Or use the default completion system.
 # source "${HOME}/.config/zsh/completion.zsh"
 
-source "${HOME}/.config/zsh/atuin.zsh"
 source "${HOME}/.config/zsh/bat.zsh"
 # source "${HOME}/.config/zsh/devenv.zsh"
 source "${HOME}/.config/zsh/eza.zsh"

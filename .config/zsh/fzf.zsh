@@ -1,8 +1,5 @@
 #!/usr/bin/env zsh
 
-# Do not take over from atuin.
-export FZF_CTRL_R_COMMAND=""
-
 eval "$(fzf --zsh)"
 
 export FZF_DEFAULT_OPTS="--no-height --reverse"

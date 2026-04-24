@@ -1,9 +1,0 @@
-enter_accept = false
-invert = true
-style = "compact"
-
-[sync]
-records = true
-
-[theme]
-name = "default-override"

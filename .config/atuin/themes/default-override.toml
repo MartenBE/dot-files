@@ -1,8 +1,0 @@
-[theme]
-name = "default-override"
-parent = "default"
-
-[colors]
-# https://github.com/atuinsh/atuin/issues/2663
-AlertError = "" # Default foreground color.
-AlertWarn= "#afd7af" # Same as FZF: xterm color palette color 151. https://github.com/junegunn/fzf/blob/27dab2422e5faa6149b302d941280fcb8f9fe74c/src/tui/tui.go#L1160.
