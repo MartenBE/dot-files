@@ -41,6 +41,10 @@ then
     bindkey -M menuselect "^N" menu-complete
     bindkey -M menuselect "^P" reverse-menu-complete
 
+    # Make Tab and ShiftTab go to the menu, otherwise it will cycle on the command line.
+    bindkey "^I" menu-select
+    bindkey "$terminfo[kcbt]" menu-select
+
     # Make Tab and Shift-Tab change the selection in the menu.
     bindkey -M menuselect "^I" menu-complete
     bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
@@ -103,6 +107,10 @@ then
 
     # Don't add `;` after autocompleting a history line.
     zstyle ':autocomplete:*' add-semicolon no
+
+    # Don't add a space after certain completions. This makes ^P and Tab work
+    # the same way in the menu.
+    zstyle ':autocomplete:*' add-space
 else
     echo "WARNING: zsh-autocomplete not found!"
 fi
