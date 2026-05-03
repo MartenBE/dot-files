@@ -62,5 +62,16 @@ vim.keymap.set("n", "<leader>ir", "<cmd>InsertHorizontalRule<cr>", { desc = "Ins
 vim.keymap.set("n", "<leader>td", "<cmd>ToggleDiagnostics<cr>", { desc = "Toggle diagnostics" })
 vim.keymap.set("n", "<leader>tt", "<cmd>ToggleBetweenLightDarkTheme<cr>", { desc = "Toggle between light/dark theme" })
 
--- Plugin keymaps are specified in the plugin configuration files with the `key` key.
+-- Make CmdLine act like GNU Readline.
+-- C-n, C-p, C-u, C-w are already mapped correctly by default.
+-- C-k is already mapped for tiling window navigation, so we won't use it here.
+vim.keymap.set("c", "<C-a>", "<Home>", { noremap = true })   -- beginning of line
+vim.keymap.set("c", "<C-b>", "<Left>", { noremap = true })   -- back char
+vim.keymap.set("c", "<C-d>", "<Del>", { noremap = true })    -- delete char
+vim.keymap.set("c", "<C-e>", "<End>", { noremap = true })    -- end of line
+vim.keymap.set("c", "<C-f>", "<Right>", { noremap = true })  -- forward char
+vim.keymap.set("c", "<M-b>", "<S-Left>", { noremap = true })   -- back word
+vim.keymap.set("c", "<M-d>", "<S-Right><Del>", { noremap = true }) -- delete word forward
+vim.keymap.set("c", "<M-f>", "<S-Right>", { noremap = true })  -- forward word
 
+-- Plugin keymaps are specified in the plugin configuration files with the `key` key.
