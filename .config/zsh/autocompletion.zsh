@@ -41,6 +41,10 @@ then
     bindkey -M menuselect "^N" menu-complete
     bindkey -M menuselect "^P" reverse-menu-complete
 
+    # Make Tab and Shift-Tab change the selection in the menu.
+    bindkey -M menuselect "^I" menu-complete
+    bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
+
     # Set colors for completion.
     if [ -n "${LS_COLORS}" ]
     then
@@ -73,7 +77,16 @@ then
     }
 
     # Wait with autocompletion until typing stops for a certain amount of seconds.
-    zstyle ':autocomplete:*' delay 0.15  # seconds (float)
+    zstyle ':autocomplete:*' delay 0.5  # seconds (float)
+
+    # More aggressive timeout for completers that are slow to respond, like _approximate.
+    zstyle ':autocomplete:*' timeout 0.5 # seconds (float)
+
+    # Define allowed completers and their order.
+    builtin zstyle ':completion:*' completer \
+        _complete \
+        _extensions \
+        _approximate
 
     # Show a maximum of 1/5th of the terminal lines in the completion list.
     max_lines() {
@@ -87,6 +100,9 @@ then
     # Also autocomplete hidden files.
     setopt globdots
     _comp_options+=(globdots)
+
+    # Don't add `;` after autocompleting a history line.
+    zstyle ':autocomplete:*' add-semicolon no
 else
     echo "WARNING: zsh-autocomplete not found!"
 fi
