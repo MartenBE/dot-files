@@ -27,6 +27,20 @@ extract() {
     esac
 }
 
+hash_folder() {
+    local input_folder="$1"
+    local hash_command="${2:-sha256sum}"
+
+    echo "Hashing folder: \"${input_folder}\" using \"${hash_command}\""
+
+    (
+        # Cd to the input folder to ensure the relative paths outputted by find
+        # are consistent and not affected by the current working directory.
+        cd "${input_folder}"
+        find . -type f -exec "${hash_command}" {} \; | sort | "${hash_command}"
+    )
+}
+
 hex_to_xterm() {
     local hex="$1"
 
