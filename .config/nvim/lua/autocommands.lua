@@ -6,13 +6,23 @@
 -- config-defined autocmds, because augroups let you clear and redefine them
 -- safely when you re-source your config.
 
--- Auto resize splits when the terminal's window is resized
+-- Auto resize splits when the terminal's window is resized.
 vim.api.nvim_create_autocmd("VimResized", {
     group = vim.api.nvim_create_augroup("ResizeSplitOnTerminalResize", { clear = true }),
     command = "wincmd =",
 })
 
--- Notification after file change
+-- Check if we need to reload the file when it changed.
+vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave", "VimResume" }, {
+    group = vim.api.nvim_create_augroup("CheckTime", { clear = true }),
+    callback = function()
+        if vim.o.buftype ~= "nofile" then
+            vim.cmd("checktime")
+        end
+    end,
+})
+
+-- Notification after file change.
 -- https://vi.stackexchange.com/questions/13091/autocmd-event-for-autoread
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
     group = vim.api.nvim_create_augroup("NotifyFileChange", { clear = true }),
@@ -24,7 +34,7 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
     end,
 })
 
--- Highlight when yanking (copying) text
+-- Highlight when yanking (copying) text.
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = vim.api.nvim_create_augroup("HighlightYankText", { clear = true }),
     callback = function()
@@ -32,7 +42,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
--- Delete trailing whitespace on save
+-- Delete trailing whitespace on save.
 vim.api.nvim_create_autocmd("BufWritePre", {
     group = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true }),
     callback = function()
@@ -42,7 +52,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end,
 })
 
--- Auto create directory when saving a file
+-- Auto create directory when saving a file.
 vim.api.nvim_create_autocmd("BufWritePre", {
     group = vim.api.nvim_create_augroup("AutoCreateDirectory", { clear = true }),
     callback = function(event)
