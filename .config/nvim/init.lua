@@ -27,3 +27,19 @@ require("autocommands")
 vim.cmd.packadd("nvim.difftool")
 vim.cmd.packadd("nvim.undotree")
 require("ui2") -- Experimental
+
+-- Clean up plugins
+--
+-- Execute :lua vim.pack.update(nil, { offline = true }) to see the state of all
+-- plugins managed by vim.pack. The { offline = true } is optional to not
+-- redownload new updates.
+--
+-- The shown confirmation buffer already shows all plugins, active (i.e. loaded)
+-- or not. The not active plugins have a visible (not active) suffix in their
+-- title.
+--
+-- You can delete a plugin via in-process LSP code action. With default
+-- mappings, type gra when the cursor is on the plugin you want to delete. It
+-- should open a vim.ui.select() dialog with available actions and
+-- "Delete plugin-name" should be present. Choose it and the plugin is deleted
+-- from disk.
