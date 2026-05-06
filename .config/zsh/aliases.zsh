@@ -17,6 +17,7 @@ alias pubip='curl icanhazip.com'
 alias rebuild='(cd ~/.nixos && nix flake update && sudo nixos-rebuild switch --flake "${HOME}/.nixos#$(hostname)")'
 alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
 alias update='~/.nixos/scripts/update.sh'
+alias vi='nvim'
 alias vim='nvim'
 alias yt-dlp='yt-dlp --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --write-subs --sub-format srt --sub-langs en,nl'
 
