@@ -1,14 +1,23 @@
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 
+local DEFAULT_MIN_WIN_WIDTH = 120
+
 --- @param min_win_width number truncates component when screen width is less then min_win_width
 --- Return a function that can format the component accordingly.
 --- https://github.com/nvim-lualine/lualine.nvim/wiki/Component-snippets
-local function trunc_to_str(min_win_width, new_str)
+local function shorthand_below_width(min_win_width, short_str)
     return function(str)
-        local win_width = vim.fn.winwidth(0)
-        if str ~= "" and win_width < min_win_width then
-            return new_str
+        if str == "" then
+            return str
         end
+
+        local win_width = vim.fn.winwidth(0)
+        local str_width = vim.fn.strdisplaywidth(str)
+
+        if win_width < min_win_width or str_width > win_width then
+            return short_str
+        end
+
         return str
     end
 end
@@ -110,17 +119,21 @@ require("lualine").setup({
 
                         if name == "copilot" then
                             name = " "
+                        elseif name == "filepaths_ls" then
+                            name = "󰙅 "
                         end
 
                         table.insert(names, name)
                     end
+
+                    table.sort(names)
 
                     return LSP_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
                 color = function()
                     return determine_color(vim.tbl_isempty(get_lsp_clients_for_current_buffer()))
                 end,
-                fmt = trunc_to_str(120, LSP_SYMBOLS.label),
+                fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, LSP_SYMBOLS.label),
             },
             {
                 -- Treesitter grammar
@@ -130,7 +143,7 @@ require("lualine").setup({
                 color = function()
                     return determine_color(vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] == nil)
                 end,
-                fmt = trunc_to_str(120, TREESITTER_SYMBOLS.label),
+                fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, TREESITTER_SYMBOLS.label),
             },
             {
                 -- Linters
@@ -152,12 +165,14 @@ require("lualine").setup({
                         table.insert(names, display_name)
                     end
 
+                    table.sort(names)
+
                     return LINTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
                 color = function()
                     return determine_color(vim.tbl_isempty(get_configured_linters_for_current_buffer()))
                 end,
-                fmt = trunc_to_str(120, LINTER_SYMBOLS.label),
+                fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, LINTER_SYMBOLS.label),
             },
             {
                 -- Formatters
@@ -172,12 +187,14 @@ require("lualine").setup({
                         table.insert(names, f.name)
                     end
 
+                    table.sort(names)
+
                     return FORMATTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
                 color = function()
                     return determine_color(vim.tbl_isempty(get_formatters_for_current_buffer()))
                 end,
-                fmt = trunc_to_str(120, FORMATTER_SYMBOLS.label),
+                fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, FORMATTER_SYMBOLS.label),
             },
             {
                 "encoding",

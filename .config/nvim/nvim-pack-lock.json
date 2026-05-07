@@ -8,6 +8,10 @@
       "rev": "7022e18a0fbae9aecf99a3ba02b2a541edc2b8a1",
       "src": "https://github.com/hat0uma/csvview.nvim"
     },
+    "filepaths_ls.nvim": {
+      "rev": "c5ebc0aa1cb0c7dc4509be834ca54f2c8364c11b",
+      "src": "https://github.com/antonk52/filepaths_ls.nvim"
+    },
     "fyler.nvim": {
       "rev": "e87911e6c21d099225063f5aa672e00f6dbb5976",
       "src": "https://github.com/A7Lavinraj/fyler.nvim"

@@ -1,4 +1,3 @@
---- Dependency for copilot-lsp.
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 
 -- If you :source your config again, without clear = true, you’ll get duplicate autocmds firing multiple times.
@@ -32,9 +31,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
         -- end
 
         if client:supports_method("textDocument/completion") then
-            vim.lsp.completion.enable(true, client.id, bufnr, {
-                autotrigger = true,
-            })
+            -- Already enabled with `vim.o.complete`.
+            -- See: https://www.reddit.com/r/neovim/comments/1t4sfiz/comment/okawsc7/
+            --
+            -- vim.lsp.completion.enable(true, client.id, bufnr, {
+            --     autotrigger = true,
+            -- })
 
             vim.keymap.set("i", "<C-space>", vim.lsp.completion.get, { desc = "Trigger autocompletion" })
         end
@@ -153,3 +155,8 @@ local servers = {
 for _, server in ipairs(servers) do
     vim.lsp.enable(server)
 end
+
+-- Filepath completion through Neovim's built-in LSP completion.
+-- TODO: https://github.com/neovim/neovim/discussions/38274.
+vim.pack.add({ "https://github.com/antonk52/filepaths_ls.nvim" })
+vim.lsp.enable("filepaths_ls")
