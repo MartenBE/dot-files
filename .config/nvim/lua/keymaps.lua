@@ -29,10 +29,10 @@ vim.keymap.set("n", "<leader>tl", "<cmd>set cursorcolumn!<cr>", { desc = "Toggle
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
 vim.keymap.set("n", "<leader>v", "<cmd>split<cr>", { desc = "Split vertical" })
-vim.keymap.set("n", "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Goto previous search result and center cursor" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center cursor" })
 vim.keymap.set("x", "<", "<gv", { desc = "Indent left and stay in visual mode" })
+vim.keymap.set("x", "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 vim.keymap.set("x", ">", ">gv", { desc = "Indent right and stay in visual mode" })
 
 -- vim.diagnostic.jump(...)
