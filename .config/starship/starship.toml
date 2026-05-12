@@ -16,6 +16,7 @@ $localip\
 $hostname\
 [ ](fg:prev_bg bg:#353839)\
 $git_branch\
+$git_state\
 $git_status\
 $git_metrics\
 $direnv\
@@ -42,7 +43,9 @@ continuation_prompt = "[ ... ](fg:white bg:#1f618d)[](fg:#1f618d) "
 disabled = false
 min_time = 1000
 show_milliseconds = true
-format = "[took $duration]($style)\n"
+show_notifications = true
+min_time_to_notify = 30_000
+format = "[Took $duration]($style)\n"
 style = "fg:#888888"
 
 [shell]
@@ -68,7 +71,7 @@ show_always = true
 style_user = "fg:white bg:#1f618d"
 
 [localip]
-disabled = false
+disabled = true
 format = "[@$localipv4 ]($style)"
 style = "fg:white bg:#1f618d"
 ssh_only = false
@@ -83,6 +86,11 @@ style = "fg:#eed202 bg:#1f618d"
 disabled = false
 format = "[$symbol$branch(:$remote_branch) ]($style)"
 style = "fg:white bg:#353839"
+
+[git_state]
+disabled = false
+format = "[$state ($progress_current/$progress_total) ]($style)"
+style = "fg:#ffef00 bg:#353839"
 
 [git_status]
 disabled = false
