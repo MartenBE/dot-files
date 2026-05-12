@@ -1,10 +1,10 @@
-
-#
 # https://github.com/starship/starship
 # https://starship.rs/config
-#
 
-#################################################################################
+# Get editor completions based on the config schema
+"$schema" = 'https://starship.rs/config-schema.json'
+
+################################################################################
 
 format = """
 $cmd_duration\
@@ -24,7 +24,7 @@ $python\
 [ ](fg:prev_bg bg:#4d5656)\
 $directory\
 $status\
-[](fg:prev_bg bg:none)\
+[ ](fg:prev_bg bg:none)\
 $fill\
 $line_break\
 $character\
@@ -34,7 +34,7 @@ $character\
 add_newline = true
 continuation_prompt = "[ ... ](fg:white bg:#1f618d)[](fg:#1f618d) "
 
-#################################################################################
+################################################################################
 
 # Order here is same as format above, makes it easier to reason
 
@@ -63,12 +63,12 @@ style = "fg:white bg:#1f618d"
 
 [username]
 disabled = false
-format = "[$user]($style)"
+format = "[$user ]($style)"
 show_always = true
 style_user = "fg:white bg:#1f618d"
 
 [localip]
-disabled = true
+disabled = false
 format = "[@$localipv4 ]($style)"
 style = "fg:white bg:#1f618d"
 ssh_only = false

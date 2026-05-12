@@ -24,13 +24,19 @@ local dark_colors = {
 config.color_scheme = dark_theme
 config.colors = dark_colors
 
-config.font_size = 12.5
-config.font = wezterm.font("JetBrainsMono Nerd Font")
-
 -- config.font_size = 12.5
--- config.font = wezterm.font("Fira Code Nerd Font")
--- config.underline_position = "200%"
--- config.underline_thickness = "200%"
+-- config.font = wezterm.font("JetBrainsMono Nerd Font")
+
+-- https://gist.github.com/ErebusBat/9744f25f3735c1e0491f6ef7f3a9ddc3
+config.font_size = 12.25
+config.font = wezterm.font({
+	family = "Monaspace Neon",
+	stretch = "Normal",
+	style = "Normal",
+    weight = "Regular",
+	harfbuzz_features = { "calt", "liga", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08" },
+})
+config.underline_position = "200%"
 
 config.window_padding = {
 	left = 0,
@@ -134,7 +140,11 @@ config.keys = {
 	{ key = "9", mods = "LEADER", action = wezterm.action({ ActivateTab = -1 }) },
 	-- Other
 	{ key = "F1", mods = "LEADER", action = wezterm.action.ActivateCommandPalette },
-	{ key = "r", mods = "LEADER", action = wezterm.action.SendString("\x03\x15exec \"${SHELL}\" # Restarting current shell.\n") }, -- 0x03 = Ctrl-C, 0x15 = Ctrl-U.
+	{
+		key = "r",
+		mods = "LEADER",
+		action = wezterm.action.SendString('\x03\x15exec "${SHELL}" # Restarting current shell.\n'),
+	}, -- 0x03 = Ctrl-C, 0x15 = Ctrl-U.
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
 	{ key = "c", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
@@ -160,7 +170,7 @@ config.mouse_bindings = {
 		action = wezterm.action.ScrollByLine(3),
 		alt_screen = false,
 	},
-    -- Zoom.
+	-- Zoom.
 	{
 		event = { Down = { streak = 1, button = { WheelUp = 1 } } },
 		mods = "CTRL",

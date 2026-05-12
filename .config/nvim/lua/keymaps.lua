@@ -19,6 +19,7 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper win
 vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center cursor" })
 vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Removes search highlight for current search" })
+vim.keymap.set("n", "<leader>/", 'viw"-y:%s/<C-r>-/<C-r>-/g<Left><Left>')
 vim.keymap.set("n", "<leader>P", '"+P', { desc = "Paste before cursor from system clipboard" })
 vim.keymap.set("n", "<leader>cw", "g<C-g>", { desc = "Count words in buffer" })
 vim.keymap.set("n", "<leader>ef", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
@@ -31,6 +32,7 @@ vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wr
 vim.keymap.set("n", "<leader>v", "<cmd>split<cr>", { desc = "Split vertical" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Goto previous search result and center cursor" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center cursor" })
+vim.keymap.set("v", "<leader>/", '"-y:%s/<C-r>-/<C-r>-/g<Left><Left>')
 vim.keymap.set("x", "<", "<gv", { desc = "Indent left and stay in visual mode" })
 vim.keymap.set("x", "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 vim.keymap.set("x", ">", ">gv", { desc = "Indent right and stay in visual mode" })
@@ -51,11 +53,11 @@ vim.keymap.set("x", ">", ">gv", { desc = "Indent right and stay in visual mode" 
 vim.keymap.set("x", "p", '"_dP', { desc = "Paste in visual mode without overwriting the default register" })
 
 -- TODO: https://github.com/neovim/neovim/issues/38940
-vim.keymap.set('n', '<leader>r', function()
-  local session = vim.fn.stdpath('state') .. '/restart_session.vim'
-  vim.cmd('mksession! ' .. vim.fn.fnameescape(session))
-  vim.cmd('restart source ' .. vim.fn.fnameescape(session))
-end, { desc = 'Restart Neovim' })
+vim.keymap.set("n", "<leader>r", function()
+    local session = vim.fn.stdpath("state") .. "/restart_session.vim"
+    vim.cmd("mksession! " .. vim.fn.fnameescape(session))
+    vim.cmd("restart source " .. vim.fn.fnameescape(session))
+end, { desc = "Restart Neovim" })
 
 -- Custom functions
 vim.keymap.set("n", "<leader>ir", "<cmd>InsertHorizontalRule<cr>", { desc = "Insert horizontal rule" })
@@ -65,13 +67,13 @@ vim.keymap.set("n", "<leader>tt", "<cmd>ToggleBetweenLightDarkTheme<cr>", { desc
 -- Make CmdLine act like GNU Readline.
 -- C-n, C-p, C-u, C-w are already mapped correctly by default.
 -- C-k is already mapped for tiling window navigation, so we won't use it here.
-vim.keymap.set("c", "<C-a>", "<Home>", { noremap = true })   -- beginning of line
-vim.keymap.set("c", "<C-b>", "<Left>", { noremap = true })   -- back char
-vim.keymap.set("c", "<C-d>", "<Del>", { noremap = true })    -- delete char
-vim.keymap.set("c", "<C-e>", "<End>", { noremap = true })    -- end of line
-vim.keymap.set("c", "<C-f>", "<Right>", { noremap = true })  -- forward char
-vim.keymap.set("c", "<M-b>", "<S-Left>", { noremap = true })   -- back word
+vim.keymap.set("c", "<C-a>", "<Home>", { noremap = true }) -- beginning of line
+vim.keymap.set("c", "<C-b>", "<Left>", { noremap = true }) -- back char
+vim.keymap.set("c", "<C-d>", "<Del>", { noremap = true }) -- delete char
+vim.keymap.set("c", "<C-e>", "<End>", { noremap = true }) -- end of line
+vim.keymap.set("c", "<C-f>", "<Right>", { noremap = true }) -- forward char
+vim.keymap.set("c", "<M-b>", "<S-Left>", { noremap = true }) -- back word
 vim.keymap.set("c", "<M-d>", "<S-Right><Del>", { noremap = true }) -- delete word forward
-vim.keymap.set("c", "<M-f>", "<S-Right>", { noremap = true })  -- forward word
+vim.keymap.set("c", "<M-f>", "<S-Right>", { noremap = true }) -- forward word
 
 -- Plugin keymaps are specified in the plugin configuration files with the `key` key.
