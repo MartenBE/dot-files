@@ -2,7 +2,7 @@
 
 # https://github.com/marlonrichert/zsh-autocomplete
 
-zsh_autocomplete_file="/etc/profiles/per-user/${USER}/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
+zsh_autocomplete_file="$(echo /nix/store/*-zsh-autocomplete-*/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh)"
 if [ -e "${zsh_autocomplete_file}" ]
 then
     source "${zsh_autocomplete_file}"
