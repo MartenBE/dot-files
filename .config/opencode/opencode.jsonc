@@ -12,7 +12,7 @@
             "npm": "@ai-sdk/openai-compatible",
             "name": "HoGPT",
             "options": {
-                "baseURL": "https://hogpt.vichogent.be/api"
+                "baseURL": "https://hogpt.vichogent.be/ollama/v1"
             },
             "models": {
                 "gpt-oss:20b": {
