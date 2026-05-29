@@ -1,15 +1,5 @@
 #!/usr/bin/env zsh
 
-# motd
-# env
-# options
-# keymaps
-# autocompletion
-# starship
-# zoxide
-# fzf
-# EZA
-
 # https://the.exa.website/docs/colour-themes
 # https://github.com/eza-community/eza/blob/main/man/eza_colors.5.md
 # https://en.wikipedia.org/wiki/ANSI_escape_code

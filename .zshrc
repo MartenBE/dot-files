@@ -6,11 +6,7 @@ source "${HOME}/.config/zsh/options.zsh"
 source "${HOME}/.config/zsh/functions.zsh"
 source "${HOME}/.config/zsh/aliases.zsh"
 source "${HOME}/.config/zsh/keymaps.zsh"
-
-source "${HOME}/.config/zsh/autocompletion.zsh"
-# Or use the default completion system.
-# source "${HOME}/.config/zsh/completion.zsh"
-
+source "${HOME}/.config/zsh/completion.zsh"
 source "${HOME}/.config/zsh/bat.zsh"
 source "${HOME}/.config/zsh/devenv.zsh"
 source "${HOME}/.config/zsh/eza.zsh"
