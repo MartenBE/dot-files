@@ -1,5 +1,6 @@
 {
     "$schema": "https://opencode.ai/config.json",
+    // "default_agent": "plan",
     "permission": {
         "bash": {
             "git *": "deny",
@@ -18,8 +19,8 @@
                 "gpt-oss:20b": {
                     "name": "gpt-oss:20b"
                 },
-                "qwen2.5-coder:32b": {
-                    "name": "qwen2.5-coder:32b"
+                "qwen3-coder:30b": {
+                    "name": "qwen3-coder:30b"
                 }
             }
         }
