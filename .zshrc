@@ -17,4 +17,3 @@ source "${HOME}/.config/zsh/fzf.zsh"
 source "${HOME}/.config/zsh/python.zsh"
 source "${HOME}/.config/zsh/starship.zsh"
 source "${HOME}/.config/zsh/zoxide.zsh"
-
