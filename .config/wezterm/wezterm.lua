@@ -7,22 +7,37 @@ local config = wezterm.config_builder()
 -- Allow undercurl etc.
 config.term = "wezterm"
 
-local light_theme = "AtomOneLight"
-local light_colors = {
-	foreground = "#000000",
-	background = "#ffffff",
-	scrollbar_thumb = "#444444",
-}
-local dark_theme = "SpaceGray Eighties"
-local dark_colors = {
-	-- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
-	foreground = "#cccccc",
-	background = "#1f1f1f",
-	scrollbar_thumb = "#444444",
-}
+function scheme_for_appearance(appearance)
+	if appearance:find("Dark") then
+		return "SpaceGray Eighties",
+			{
+				-- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
+				foreground = "#cccccc",
+				background = "#1f1f1f",
+				scrollbar_thumb = "#444444",
+			}
+	else
+		return "AtomOneLight",
+			{
+				foreground = "#000000",
+				background = "#ffffff",
+				scrollbar_thumb = "#444444",
+			}
+	end
+end
 
-config.color_scheme = dark_theme
-config.colors = dark_colors
+wezterm.on("window-config-reloaded", function(window, pane)
+	local overrides = window:get_config_overrides() or {}
+	local appearance = window:get_appearance()
+	local color_scheme, custom_colors = scheme_for_appearance(appearance)
+
+	-- If-else necessary to prevent infinite loop of window-config-reloaded events.
+	if overrides.color_scheme ~= color_scheme then
+		overrides.color_scheme = color_scheme
+		overrides.colors = custom_colors
+		window:set_config_overrides(overrides)
+	end
+end)
 
 -- config.font_size = 12.5
 -- config.font = wezterm.font("Fira Code Nerd Font")
@@ -39,7 +54,7 @@ config.font = wezterm.font({
 	family = "Monaspace Neon",
 	stretch = "Normal",
 	style = "Normal",
-    weight = "Regular",
+	weight = "Regular",
 	harfbuzz_features = { "calt", "liga", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08" },
 })
 config.underline_position = "200%"
@@ -60,10 +75,14 @@ wezterm.on("update-status", function(window, pane)
 	local overrides = window:get_config_overrides() or {}
 	local dimensions = pane:get_dimensions()
 
-	overrides.enable_scroll_bar = dimensions.scrollback_rows > dimensions.viewport_rows
+	local should_enable_scrollbar = dimensions.scrollback_rows > dimensions.viewport_rows
 		and not pane:is_alt_screen_active()
 
-	window:set_config_overrides(overrides)
+	-- If-else necessary to prevent infinite loop of window-config-reloaded events.
+	if overrides.enable_scroll_bar ~= should_enable_scrollbar then
+		overrides.enable_scroll_bar = should_enable_scrollbar
+		window:set_config_overrides(overrides)
+	end
 end)
 
 -- local mux = wezterm.mux
@@ -82,21 +101,6 @@ config.warn_about_missing_glyphs = false
 config.ui_key_cap_rendering = "Emacs"
 
 -- # TODO: learn more about QuickSelect and how to use it. https://wezterm.org/quickselect.html.
-
--- Functions -------------------------------------------------------------------
-
--- Custom event to toggle color scheme. Fire it `config.keys`.
-wezterm.on("toggle-color-scheme", function(window, pane)
-	local overrides = window:get_config_overrides() or {}
-	if overrides.color_scheme == light_theme then
-		overrides.color_scheme = dark_theme
-		overrides.colors = dark_colors
-	else
-		overrides.color_scheme = light_theme
-		overrides.colors = light_colors
-	end
-	window:set_config_overrides(overrides)
-end)
 
 -- Smart splits (neovim) -------------------------------------------------------
 
@@ -155,7 +159,6 @@ config.keys = {
 	}, -- 0x03 = Ctrl-C, 0x15 = Ctrl-U.
 	{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 	{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
-	{ key = "c", mods = "LEADER", action = wezterm.action({ EmitEvent = "toggle-color-scheme" }) },
 	{ key = "o", mods = "LEADER", action = wezterm.action({ EmitEvent = "save-output" }) },
 }
 config.mouse_bindings = {
