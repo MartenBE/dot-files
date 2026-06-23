@@ -1,1 +1,8 @@
-{}
+{
+    (
+        modifiers: [
+            Super,
+        ],
+        key: "KP_Multiply",
+    ): Spawn("~/.dotfiles/.config/cosmic/toggle-light-dark-mode.sh"),
+}
