@@ -7,3 +7,6 @@ windows/*
 
 *.env
 secrets.sh
+
+.config/cosmic/com.system76.CosmicTheme.Light/
+.config/cosmic/com.system76.CosmicTheme.Dark/

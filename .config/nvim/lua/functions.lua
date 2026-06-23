@@ -55,26 +55,6 @@ end, {
 
 --------------------------------------------------------------------------------
 
-function toggle_light_dark_theme()
-    if vim.opt.background:get() == "dark" then
-        require("vscode").load("light")
-        vim.opt.background = "light"
-        vim.notify("Switched to light theme", vim.log.levels.INFO)
-    else
-        require("vscode").load("dark")
-        vim.opt.background = "dark"
-        vim.notify("Switched to dark theme", vim.log.levels.INFO)
-    end
-end
-
-vim.api.nvim_create_user_command(
-    "ToggleLightDarkTheme",
-    toggle_light_dark_theme,
-    { desc = "Toggle between light and dark themes" }
-)
-
---------------------------------------------------------------------------------
-
 function toggle_diagnostics()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end

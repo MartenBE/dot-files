@@ -2,7 +2,6 @@ local amount_spaces_indentation = 4
 local default_border = "rounded"
 
 vim.o.autoread = true -- Automatically reload files when changed outside of vim
-vim.o.background = "dark" -- Set dark theme
 vim.o.breakindent = true -- Every wrapped line will continue visually indented (same amount of space as the beginning of that line)
 vim.o.colorcolumn = "80,120" -- Show col for max line length
 vim.o.confirm = true -- Display confirm dialog when using :q on unsaved files

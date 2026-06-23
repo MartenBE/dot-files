@@ -16,6 +16,7 @@ vim.g.maplocalleader = " "
 require("symbols") -- First so other lua code can use them.
 require("functions") -- First so other lua code can use them.
 require("options")
+require("theme")
 require("diagnostics")
 require("autocomplete")
 require("keymaps")

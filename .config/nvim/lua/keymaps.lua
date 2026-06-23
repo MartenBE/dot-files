@@ -62,7 +62,6 @@ end, { desc = "Restart Neovim" })
 -- Custom functions
 vim.keymap.set("n", "<leader>ir", "<cmd>InsertHorizontalRule<cr>", { desc = "Insert horizontal rule" })
 vim.keymap.set("n", "<leader>td", "<cmd>ToggleDiagnostics<cr>", { desc = "Toggle diagnostics" })
-vim.keymap.set("n", "<leader>tt", "<cmd>ToggleLightDarkTheme<cr>", { desc = "Toggle between light/dark theme" })
 
 -- Make CmdLine act like GNU Readline.
 -- C-n, C-p, C-u, C-w are already mapped correctly by default.
