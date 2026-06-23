@@ -1,10 +1,8 @@
 [
     Home,
-    Documents,
+    Path("/home/martijn/Desktop"),
     Downloads,
-    Music,
     Pictures,
-    Videos,
     Path("/home/martijn/Nextcloud"),
     Path("/home/martijn/git"),
     Path("/data"),
