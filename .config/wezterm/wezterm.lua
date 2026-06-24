@@ -7,34 +7,91 @@ local config = wezterm.config_builder()
 -- Allow undercurl etc.
 config.term = "wezterm"
 
-function scheme_for_appearance(appearance)
+config.use_fancy_tab_bar = false
+-- config.hide_tab_bar_if_only_one_tab = true
+
+local function make_tab_bar_colors(p)
+	return {
+		background = p.bg,
+		active_tab = {
+            bg_color = p.active_bg, 
+            fg_color = p.active_fg
+        },
+		inactive_tab = { 
+            bg_color = p.inactive_bg, 
+            fg_color = p.inactive_fg
+        },
+		inactive_tab_hover = { 
+            bg_color = p.hover_bg, 
+            fg_color = p.hover_fg, 
+            italic = true
+        },
+		new_tab = { 
+            bg_color = p.inactive_bg,
+            fg_color = p.inactive_fg,
+        },
+		new_tab_hover = {
+            bg_color = p.hover_bg, 
+            fg_color = p.hover_fg, 
+            italic = true
+        },
+	}
+end
+
+local SCHEMES = {
+	dark = {
+		color_scheme = "SpaceGray Eighties",
+		colors = {
+			foreground = "#cccccc",
+			background = "#1f1f1f",
+			scrollbar_thumb = "#444444",
+
+			tab_bar = make_tab_bar_colors({
+				bg          = "#252526",  -- editorGroupHeader.tabsBackground
+                active_bg   = "#1e1e1e",  -- tab.activeBackground
+                active_fg   = "#ffffff",  -- tab.activeForeground
+                inactive_bg = "#2d2d2d",  -- tab.inactiveBackground
+                inactive_fg = "#969696",  -- tab.inactiveForeground (+/- == rgba(255,255,255,0.5) on #2d2d2d)
+                hover_bg    = "#383838",  -- tab.hoverBackground
+                hover_fg    = "#cccccc",  -- tab.hoverForeground
+			}),
+		},
+	},
+	light = {
+		color_scheme = "AtomOneLight",
+		colors = {
+			foreground = "#000000",
+			background = "#ffffff",
+			scrollbar_thumb = "#444444",
+
+			tab_bar = make_tab_bar_colors({
+				    bg          = "#f3f3f3",  -- editorGroupHeader.tabsBackground
+                    active_bg   = "#ffffff",  -- tab.activeBackground
+                    active_fg   = "#333333",  -- tab.activeForeground
+                    inactive_bg = "#ececec",  -- tab.inactiveBackground
+                    inactive_fg = "#6b6b6b",  -- tab.inactiveForeground (+/- == rgba(51,51,51,0.7) on #ececec)
+                    hover_bg    = "#e0e0e0",  -- tab.hoverBackground (interpolated)
+                    hover_fg    = "#333333",  -- tab.hoverForeground
+			}),
+		},
+	},
+}
+
+local function scheme_for_appearance(appearance)
 	if appearance:find("Dark") then
-		return "SpaceGray Eighties",
-			{
-				-- https://github.com/igorkulman/wezterm-vscode-theme/blob/main/vscode.toml
-				foreground = "#cccccc",
-				background = "#1f1f1f",
-				scrollbar_thumb = "#444444",
-			}
+		return SCHEMES.dark
 	else
-		return "AtomOneLight",
-			{
-				foreground = "#000000",
-				background = "#ffffff",
-				scrollbar_thumb = "#444444",
-			}
+		return SCHEMES.light
 	end
 end
 
-wezterm.on("window-config-reloaded", function(window, pane)
+wezterm.on("window-config-reloaded", function(window, _pane)
 	local overrides = window:get_config_overrides() or {}
-	local appearance = window:get_appearance()
-	local color_scheme, custom_colors = scheme_for_appearance(appearance)
+	local scheme = scheme_for_appearance(window:get_appearance())
 
-	-- If-else necessary to prevent infinite loop of window-config-reloaded events.
-	if overrides.color_scheme ~= color_scheme then
-		overrides.color_scheme = color_scheme
-		overrides.colors = custom_colors
+	if overrides.color_scheme ~= scheme.color_scheme then
+		overrides.color_scheme = scheme.color_scheme
+		overrides.colors = scheme.colors
 		window:set_config_overrides(overrides)
 	end
 end)
