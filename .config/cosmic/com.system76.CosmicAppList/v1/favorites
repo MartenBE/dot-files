@@ -3,5 +3,6 @@
     "vivaldi-stable",
     "com.system76.CosmicFiles",
     "com.system76.CosmicSettings",
+    "io.missioncenter.MissionCenter",
     "org.wezfurlong.wezterm",
 ]
