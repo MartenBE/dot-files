@@ -1,3 +1,5 @@
+-- Default keymaps: https://neovim.io/doc/user/vim_diff/#default-mappings.
+
 -- n: works in normal mode.
 -- i: works in insert mode.
 -- v: works in visual and select modes.

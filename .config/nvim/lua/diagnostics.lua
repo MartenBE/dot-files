@@ -26,11 +26,26 @@ vim.diagnostic.config({
         prefix = "",
         format = diagnostic_format,
     },
+
+
     signs = {
         text = diagnostic_signs,
     },
-    underline = true, severity_sort = true,
+
+    underline = true,
+    severity_sort = true,
     update_in_insert = true,
+
+    jump = {
+        -- Auto open the float (just like `<C-w>d`), so you can easily read the errors when jumping with `[d` and `]d`
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({
+                bufnr = bufnr,
+                scope = "cursor",
+                focus = false,
+            })
+        end,
+    },
 })
 
 do
