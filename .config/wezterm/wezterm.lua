@@ -14,27 +14,27 @@ local function make_tab_bar_colors(p)
 	return {
 		background = p.bg,
 		active_tab = {
-            bg_color = p.active_bg, 
-            fg_color = p.active_fg
-        },
-		inactive_tab = { 
-            bg_color = p.inactive_bg, 
-            fg_color = p.inactive_fg
-        },
-		inactive_tab_hover = { 
-            bg_color = p.hover_bg, 
-            fg_color = p.hover_fg, 
-            italic = true
-        },
-		new_tab = { 
-            bg_color = p.inactive_bg,
-            fg_color = p.inactive_fg,
-        },
+			bg_color = p.active_bg,
+			fg_color = p.active_fg,
+		},
+		inactive_tab = {
+			bg_color = p.inactive_bg,
+			fg_color = p.inactive_fg,
+		},
+		inactive_tab_hover = {
+			bg_color = p.hover_bg,
+			fg_color = p.hover_fg,
+			italic = true,
+		},
+		new_tab = {
+			bg_color = p.inactive_bg,
+			fg_color = p.inactive_fg,
+		},
 		new_tab_hover = {
-            bg_color = p.hover_bg, 
-            fg_color = p.hover_fg, 
-            italic = true
-        },
+			bg_color = p.hover_bg,
+			fg_color = p.hover_fg,
+			italic = true,
+		},
 	}
 end
 
@@ -44,16 +44,16 @@ local SCHEMES = {
 		colors = {
 			foreground = "#cccccc",
 			background = "#1f1f1f",
-			scrollbar_thumb = "#444444",
+			scrollbar_thumb = "#444444", -- vscSplitDark
 
 			tab_bar = make_tab_bar_colors({
-				bg          = "#252526",  -- editorGroupHeader.tabsBackground
-                active_bg   = "#1e1e1e",  -- tab.activeBackground
-                active_fg   = "#ffffff",  -- tab.activeForeground
-                inactive_bg = "#2d2d2d",  -- tab.inactiveBackground
-                inactive_fg = "#969696",  -- tab.inactiveForeground (+/- == rgba(255,255,255,0.5) on #2d2d2d)
-                hover_bg    = "#383838",  -- tab.hoverBackground
-                hover_fg    = "#cccccc",  -- tab.hoverForeground
+				bg = "#252526", -- vscTabOutside
+				active_bg = "#1f1f1f", -- background
+				active_fg = "#cccccc", -- foreground
+				inactive_bg = "#2d2d2d", -- vscTabOther
+				inactive_fg = "#808080", -- vscGray
+				hover_bg = "#343b41", -- vscPopupHighlightGray
+				hover_fg = "#bbbbbb", -- vscPopupFront
 			}),
 		},
 	},
@@ -62,16 +62,16 @@ local SCHEMES = {
 		colors = {
 			foreground = "#000000",
 			background = "#ffffff",
-			scrollbar_thumb = "#444444",
+			scrollbar_thumb = "#dddddd", -- vscSplitDark
 
 			tab_bar = make_tab_bar_colors({
-				    bg          = "#f3f3f3",  -- editorGroupHeader.tabsBackground
-                    active_bg   = "#ffffff",  -- tab.activeBackground
-                    active_fg   = "#333333",  -- tab.activeForeground
-                    inactive_bg = "#ececec",  -- tab.inactiveBackground
-                    inactive_fg = "#6b6b6b",  -- tab.inactiveForeground (+/- == rgba(51,51,51,0.7) on #ececec)
-                    hover_bg    = "#e0e0e0",  -- tab.hoverBackground (interpolated)
-                    hover_fg    = "#333333",  -- tab.hoverForeground
+				bg = "#e8e8e8", -- vscTabOutside
+				active_bg = "#ffffff", -- background
+				active_fg = "#000000", -- foreground
+				inactive_bg = "#cecece", -- vscTabOther
+				inactive_fg = "#6b6b6b", -- vscGray
+				hover_bg = "#767676", -- vscPopupHighlightGray
+				hover_fg = "#000000", -- vscPopupFront
 			}),
 		},
 	},
