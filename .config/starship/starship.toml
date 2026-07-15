@@ -1,7 +1,7 @@
 # https://github.com/starship/starship
 # https://starship.rs/config
 
-# Get editor completions based on the config schema
+# Get editor completions based on the config schema.
 "$schema" = 'https://starship.rs/config-schema.json'
 
 ################################################################################
@@ -15,7 +15,7 @@ $time\
 $username\
 $localip\
 $hostname\
-[ ](fg:prev_bg bg:#353839)\
+[ ](fg:prev_bg bg:fill)\
 $git_branch\
 $git_state\
 $git_status\
@@ -23,7 +23,7 @@ $git_metrics\
 $direnv\
 $nix_shell\
 $python\
-[ ](fg:prev_bg bg:#4d5656)\
+[ ](fg:prev_bg bg:fill2)\
 $directory\
 $status\
 [](fg:prev_bg bg:none)\
@@ -34,7 +34,23 @@ $character\
 """
 
 add_newline = true
-continuation_prompt = "[ ... ](fg:white bg:#1f618d)[](fg:#1f618d) "
+continuation_prompt = "[ ... ](fg:white bg:accent)[](fg:accent) "
+
+################################################################################
+
+palette = "vscode"
+
+# Somehow uppercase characters are not allowed?
+[palettes.vscode]
+accent = "#084671" # vscUiBlue
+error = "#6f1313" # vscDiffRedLight
+fill = "#373737" # vscLeftMid
+fill2 = "#2d2d2d" # vscTabOther
+git_added = "#81b88b" # vscGitAdded
+git_deleted = "#c74e39" # vscGitDeleted
+git_modified = "#e2c08d" # vscGitModified
+hint = "#6a6a6a" # vscSuggestion
+warning = "#ffd602" # vscDarkYellow
 
 ################################################################################
 
@@ -47,51 +63,51 @@ show_milliseconds = true
 show_notifications = false
 min_time_to_notify = 30_000
 format = "[Took $duration]($style)\n"
-style = "fg:#888888"
+style = "fg:hint"
 
 [shell]
 disabled = false
 format = "[ $indicator ]($style)"
-style = "fg:white bg:#1f618d"
+style = "fg:white bg:accent"
 
 [shlvl]
 disabled = false
 format = "[\\($symbol$shlvl\\) ]($style)"
 symbol = " "
-style = "fg:white bg:#1f618d"
+style = "fg:white bg:accent"
 
 [time]
 disabled = false
 format = "[$time ]($style)"
-style = "fg:white bg:#1f618d"
+style = "fg:white bg:accent"
 
 [username]
 disabled = false
 format = "[$user ]($style)"
 show_always = true
-style_user = "fg:white bg:#1f618d"
+style_user = "fg:white bg:accent"
 
 [localip]
 disabled = true
 format = "[@$localipv4 ]($style)"
-style = "fg:white bg:#1f618d"
+style = "fg:white bg:accent"
 ssh_only = false
 
 [hostname]
 disabled = false
 format = "[\\($ssh_symbol $hostname\\) ]($style)"
 ssh_symbol = "󰒃 󰌘"
-style = "fg:#eed202 bg:#1f618d"
+style = "fg:warning bg:accent"
 
 [git_branch]
 disabled = false
 format = "[$symbol$branch(:$remote_branch) ]($style)"
-style = "fg:white bg:#353839"
+style = "fg:white bg:fill"
 
 [git_state]
 disabled = false
 format = "[$state ($progress_current/$progress_total) ]($style)"
-style = "fg:#ffef00 bg:#353839"
+style = "fg:warning bg:fill"
 
 [git_status]
 disabled = false
@@ -101,65 +117,65 @@ deleted = "-"
 diverged = "↕"
 format = "([\\($all_status$ahead_behind\\) ]($style))"
 modified = "~"
-style = "fg:#ffef00 bg:#353839"
+style = "fg:git_modified bg:fill"
 
 [git_metrics]
 disabled = false
 format = "([+$added ]($added_style))([-$deleted ]($deleted_style))"
-added_style = "fg:green bg:#353839"
-deleted_style = "fg:red bg:#353839"
+added_style = "fg:git_added bg:fill"
+deleted_style = "fg:git_deleted bg:fill"
 
 [direnv]
 disabled = true
 format = "[$symbol ]($style)"
 symbol = "direnv"
-style = "fg:white bg:#353839"
+style = "fg:white bg:fill"
 
 [nix_shell]
 disabled = false
 format = "[$symbol$name ]($style)"
 symbol = "󱄅 "
-style = "fg:white bg:#353839"
+style = "fg:white bg:fill"
 
 [python]
 disabled = false
 detect_extensions = []
 detect_files = []
 format = "[$symbol py:$virtualenv:$version ]($style)"
-style = "fg:white bg:#353839"
+style = "fg:white bg:fill"
 symbol = ""
 
 [directory]
 disabled = false
 format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = " readonly"
-read_only_style = "fg:#ffef00 bg:#4d5656"
-style = "fg:white bg:#4d5656"
+read_only_style = "fg:warning bg:fill2"
+style = "fg:white bg:fill2"
 truncation_symbol = "... "
 truncate_to_repo = false
 
 [status]
 disabled = false
-format = "[\ue0b0](fg:prev_bg bg:#8b0000)[ \\($symbol $status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
+format = "[](fg:prev_bg bg:error)[ \\($symbol $status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
 map_symbol = true
 not_executable_symbol = ""
 not_found_symbol = "󰦀"
 sigint_symbol = ""
 signal_symbol = "󱐋"
 symbol = ""
-style = "fg:white bg:#8b0000"
+style = "fg:white bg:error"
 
 [fill]
 disabled = false
 symbol = "─"
-style = "fg:#444444 bg:none"
+style = "fg:fill2 bg:none"
 
 [line_break]
 disabled = false
 
 [character]
 disabled = false
-error_symbol = "[ ➜ ](fg:white bg:#8b0000)"
-success_symbol = "[ ➜ ](fg:white bg:#1f618d)"
-vimcmd_symbol = "[ NORMAL ➜ ](fg:white bg:#1f618d)"
+error_symbol = "[ ➜ ](fg:white bg:error)"
+success_symbol = "[ ➜ ](fg:white bg:accent)"
+vimcmd_symbol = "[ NORMAL ➜ ](fg:white bg:accent)"
 format = "[$symbol]($style)"
