@@ -9,10 +9,15 @@ compinit
 
 # Menu for completion.
 # `man zshmodules` > "THE ZSH/COMPLIST MODULE" > "menu selection"
-zstyle ':completion:*' menu yes select
+zstyle ':completion:*' menu \
+    yes \
+    select
 
 # Ctrl-Space to complete the current word.
 bindkey '^@' complete-word
+
+# Also allow Shift-Tab to reverse menu completion.
+bindkey -M menuselect '^[[Z' reverse-menu-complete
 
 # Exit menu with Escape. "^G" is the default.
 #
@@ -22,6 +27,9 @@ bindkey '^@' complete-word
 # arrive after Escape in multi-key escape sequences.
 export KEYTIMEOUT=5
 bindkey -M menuselect "^[" send-break
+
+# Exit menu with Ctrl-E, just like in NeoVim.
+bindkey -M menuselect '^E' send-break
 
 # Enable caching.
 zstyle ':completion:*' use-cache on
@@ -46,14 +54,17 @@ builtin zstyle ':completion:*' completer \
     _extensions \
     _approximate
 
+# Max errors allowed for _approximate.
+zstyle ':completion:*' max-errors 2
+
 # Set colors for completion.
 if [ -n "${LS_COLORS}" ]
 then
     zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 fi
 
-# Group entries in completion menu.
-zstyle ':completion:*' group-name '' # Without this style, all the group descriptions will be at the top and the matches at the bottom.
+# Group entries in completion menu. Without this style, all the group descriptions will be at the top and the matches at the bottom.
+zstyle ':completion:*' group-name ''
 
 # Format group headers.
 completion_color_format() {

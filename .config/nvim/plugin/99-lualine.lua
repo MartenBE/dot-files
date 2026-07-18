@@ -51,16 +51,15 @@ local function get_running_linters_for_current_buffer()
     return lint.get_running() or {}
 end
 
-local function determine_color(is_inactive)
+local function determine_format(is_inactive)
     if is_inactive then
-        return { fg = "gray", gui = "strikethrough" }
+        return { gui = "strikethrough" }
     end
-    return { fg = "gray" }
+    return {}
 end
 
 require("lualine").setup({
     options = {
-        theme = "vscode",
         section_separators = {
             left = POWERLINE_SYMBOLS.divider_left_full,
             right = POWERLINE_SYMBOLS.divider_right_full,
@@ -72,10 +71,7 @@ require("lualine").setup({
     },
     sections = {
         lualine_a = {
-            {
-                "mode",
-                { "branch", icon = { "x", color = { fg = "green" } } },
-            },
+            { "mode" },
         },
         lualine_b = {
             { "branch" },
@@ -115,15 +111,15 @@ require("lualine").setup({
 
                     local names = {}
                     for _, c in ipairs(clients) do
-                        local name = c.name
+                        local display_name = c.name
 
-                        if name == "copilot" then
-                            name = " "
-                        elseif name == "filepaths_ls" then
-                            name = "󰙅 "
+                        if display_name == "copilot" then
+                            display_name = " "
+                        elseif display_name == "filepaths_ls" then
+                            display_name = "󰙅 "
                         end
 
-                        table.insert(names, name)
+                        table.insert(names, display_name)
                     end
 
                     table.sort(names)
@@ -131,7 +127,7 @@ require("lualine").setup({
                     return LSP_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
                 color = function()
-                    return determine_color(vim.tbl_isempty(get_lsp_clients_for_current_buffer()))
+                    return determine_format(vim.tbl_isempty(get_lsp_clients_for_current_buffer()))
                 end,
                 fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, LSP_SYMBOLS.label),
             },
@@ -141,7 +137,7 @@ require("lualine").setup({
                     return TREESITTER_SYMBOLS.label
                 end,
                 color = function()
-                    return determine_color(vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] == nil)
+                    return determine_format(vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] == nil)
                 end,
                 fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, TREESITTER_SYMBOLS.label),
             },
@@ -158,6 +154,7 @@ require("lualine").setup({
                     local names = {}
                     for _, name in ipairs(configured_linters) do
                         local display_name = name
+
                         if vim.tbl_contains(running_linters, name) then
                             display_name = display_name .. " 󱥸 "
                         end
@@ -170,7 +167,7 @@ require("lualine").setup({
                     return LINTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
                 color = function()
-                    return determine_color(vim.tbl_isempty(get_configured_linters_for_current_buffer()))
+                    return determine_format(vim.tbl_isempty(get_configured_linters_for_current_buffer()))
                 end,
                 fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, LINTER_SYMBOLS.label),
             },
@@ -184,7 +181,15 @@ require("lualine").setup({
 
                     local names = {}
                     for _, f in ipairs(formatters) do
-                        table.insert(names, f.name)
+                        local display_name = f.name
+
+                        if display_name == "trim_newlines" then
+                            display_name = " "
+                        elseif display_name == "trim_whitespace" then
+                            display_name = "󱁐 "
+                        end
+
+                        table.insert(names, display_name)
                     end
 
                     table.sort(names)
@@ -192,7 +197,7 @@ require("lualine").setup({
                     return FORMATTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
                 end,
                 color = function()
-                    return determine_color(vim.tbl_isempty(get_formatters_for_current_buffer()))
+                    return determine_format(vim.tbl_isempty(get_formatters_for_current_buffer()))
                 end,
                 fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, FORMATTER_SYMBOLS.label),
             },

@@ -6,7 +6,6 @@
 
 ################################################################################
 
-# No space before `$fill`.
 format = """
 $cmd_duration\
 $shell\
@@ -15,7 +14,7 @@ $time\
 $username\
 $localip\
 $hostname\
-[ ](fg:prev_bg bg:fill)\
+[ ](fg:prev_bg bg:b_color)\
 $git_branch\
 $git_state\
 $git_status\
@@ -23,7 +22,7 @@ $git_metrics\
 $direnv\
 $nix_shell\
 $python\
-[ ](fg:prev_bg bg:fill2)\
+[ ](fg:prev_bg bg:c_color)\
 $directory\
 $status\
 [](fg:prev_bg bg:none)\
@@ -34,18 +33,20 @@ $character\
 """
 
 add_newline = true
-continuation_prompt = "[ ... ](fg:white bg:accent)[](fg:accent) "
+continuation_prompt = "[ ... ](fg:foreground bg:a_color)[](fg:a_color) "
 
 ################################################################################
 
 palette = "vscode"
 
-# Somehow uppercase characters are not allowed?
+# Based on https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua.
 [palettes.vscode]
-accent = "#084671" # vscUiBlue
+a_color = "#084671" # vscUiBlue
+b_color = "#2d2d2d" # vscTabOther
+c_color = "#252526" # vscTabOutside
+background = "#1f1f1f"
 error = "#6f1313" # vscDiffRedLight
-fill = "#373737" # vscLeftMid
-fill2 = "#2d2d2d" # vscTabOther
+foreground = "#d4d4d4"
 git_added = "#81b88b" # vscGitAdded
 git_deleted = "#c74e39" # vscGitDeleted
 git_modified = "#e2c08d" # vscGitModified
@@ -68,46 +69,46 @@ style = "fg:hint"
 [shell]
 disabled = false
 format = "[ $indicator ]($style)"
-style = "fg:white bg:accent"
+style = "fg:foreground bg:a_color"
 
 [shlvl]
 disabled = false
 format = "[\\($symbol$shlvl\\) ]($style)"
 symbol = " "
-style = "fg:white bg:accent"
+style = "fg:foreground bg:a_color"
 
 [time]
 disabled = false
 format = "[$time ]($style)"
-style = "fg:white bg:accent"
+style = "fg:foreground bg:a_color"
 
 [username]
 disabled = false
 format = "[$user ]($style)"
 show_always = true
-style_user = "fg:white bg:accent"
+style_user = "fg:foreground bg:a_color"
 
 [localip]
 disabled = true
 format = "[@$localipv4 ]($style)"
-style = "fg:white bg:accent"
+style = "fg:foreground bg:a_color"
 ssh_only = false
 
 [hostname]
 disabled = false
 format = "[\\($ssh_symbol $hostname\\) ]($style)"
 ssh_symbol = "󰒃 󰌘"
-style = "fg:warning bg:accent"
+style = "fg:warning bg:a_color"
 
 [git_branch]
 disabled = false
 format = "[$symbol$branch(:$remote_branch) ]($style)"
-style = "fg:white bg:fill"
+style = "fg:foreground bg:b_color"
 
 [git_state]
 disabled = false
 format = "[$state ($progress_current/$progress_total) ]($style)"
-style = "fg:warning bg:fill"
+style = "fg:warning bg:b_color"
 
 [git_status]
 disabled = false
@@ -117,40 +118,40 @@ deleted = "-"
 diverged = "↕"
 format = "([\\($all_status$ahead_behind\\) ]($style))"
 modified = "~"
-style = "fg:git_modified bg:fill"
+style = "fg:git_modified bg:b_color"
 
 [git_metrics]
 disabled = false
 format = "([+$added ]($added_style))([-$deleted ]($deleted_style))"
-added_style = "fg:git_added bg:fill"
-deleted_style = "fg:git_deleted bg:fill"
+added_style = "fg:git_added bg:b_color"
+deleted_style = "fg:git_deleted bg:b_color"
 
 [direnv]
 disabled = true
 format = "[$symbol ]($style)"
 symbol = "direnv"
-style = "fg:white bg:fill"
+style = "fg:foreground bg:b_color"
 
 [nix_shell]
 disabled = false
 format = "[$symbol$name ]($style)"
 symbol = "󱄅 "
-style = "fg:white bg:fill"
+style = "fg:foreground bg:b_color"
 
 [python]
 disabled = false
 detect_extensions = []
 detect_files = []
 format = "[$symbol py:$virtualenv:$version ]($style)"
-style = "fg:white bg:fill"
+style = "fg:foreground bg:b_color"
 symbol = ""
 
 [directory]
 disabled = false
 format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = " readonly"
-read_only_style = "fg:warning bg:fill2"
-style = "fg:white bg:fill2"
+read_only_style = "fg:warning bg:c_color"
+style = "fg:foreground bg:c_color"
 truncation_symbol = "... "
 truncate_to_repo = false
 
@@ -163,19 +164,19 @@ not_found_symbol = "󰦀"
 sigint_symbol = ""
 signal_symbol = "󱐋"
 symbol = ""
-style = "fg:white bg:error"
+style = "fg:foreground bg:error"
 
 [fill]
 disabled = false
 symbol = "─"
-style = "fg:fill2 bg:none"
+style = "fg:c_color bg:none"
 
 [line_break]
 disabled = false
 
 [character]
 disabled = false
-error_symbol = "[ ➜ ](fg:white bg:error)"
-success_symbol = "[ ➜ ](fg:white bg:accent)"
-vimcmd_symbol = "[ NORMAL ➜ ](fg:white bg:accent)"
+error_symbol = "[ ➜ ](fg:foreground bg:error)"
+success_symbol = "[ ➜ ](fg:foreground bg:a_color)"
+vimcmd_symbol = "[ NORMAL ➜ ](fg:foreground bg:a_color)"
 format = "[$symbol]($style)"

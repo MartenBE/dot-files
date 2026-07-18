@@ -16,38 +16,118 @@ local function blend(color, bg, alpha)
     return rgb_to_hex(r, g, b)
 end
 
--- https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults/themes
--- token colors = Dark+ (inherited by Dark Modern), workbench UI = Dark Modern with two holdovers from Dark VS
+local function set_global_color_theme()
+    local c = require("vscode.colors").get_colors()
 
-local CustomCursorLineBgColor = "#242526" -- Value from 2026-dark.json in VSCode GitHub repo.
+    if vim.o.background == "dark" then
+        require("vscode").load("dark")
+        -- vim.api.nvim_set_hl(0, "CursorLine", { bg = c.vscLeftDark })
+        vim.api.nvim_set_hl(0, "DiffDelete", { fg = c.vscGray, bg = c.vscDiffRedDark })
+        -- vim.api.nvim_set_hl(0, "Pmenu", { bg = c.vscLeftDark })
+    else
+        require("vscode").load("light")
+    end
+
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", { fg = blend(c.vscRed, c.vscBack, 0.5) })
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextHint", { fg = blend(c.vscBlue, c.vscBack, 0.5) })
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextInfo", { fg = blend(c.vscBlue, c.vscBack, 0.5) })
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextOk", { fg = blend(c.vscBlueGreen, c.vscBack, 0.5) })
+    vim.api.nvim_set_hl(0, "DiagnosticVirtualTextWarn", { fg = blend(c.vscYellow, c.vscBack, 0.5) })
+    vim.api.nvim_set_hl(0, "LightBulbVirtualText", { fg = c.vscSuggestion })
+    vim.api.nvim_set_hl(0, "SpellBad", { undercurl = true, sp = c.vscRed })
+    vim.api.nvim_set_hl(0, "SpellCap", { undercurl = true, sp = c.vscYellow })
+    vim.api.nvim_set_hl(0, "SpellLocal", { undercurl = true, sp = c.vscBlueGreen })
+    vim.api.nvim_set_hl(0, "SpellRare", { undercurl = true, sp = c.vscBlue })
+    vim.api.nvim_set_hl(0, "VirtColumn", { fg = c.vscContext })
+
+    -- Necessary so that indent-blankline.nvim updates its colors when the background changes.
+    require("ibl").update()
+end
+
+local function set_lualine_theme()
+    local c = require("vscode.colors").get_colors()
+    local new_theme = nil
+
+    if vim.o.background == "dark" then
+        new_theme = {
+            normal = {
+                a = { fg = c.vscFront, bg = c.vscUiBlue },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            insert = {
+                a = { fg = c.vscFront, bg = c.vscGreen },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            visual = {
+                a = { fg = c.vscFront, bg = c.vscOrange },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            replace = {
+                a = { fg = c.vscFront, bg = c.vscRed },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            command = {
+                a = { fg = c.vscFront, bg = c.vscPink },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            inactive = {
+                a = { fg = c.vscFront, bg = c.vscGray },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+        }
+    else
+        new_theme = {
+            normal = {
+                a = { fg = c.vscBack, bg = c.vscDarkBlue },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            insert = {
+                a = { fg = c.vscBack, bg = c.vscGreen },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            visual = {
+                a = { fg = c.vscBack, bg = c.vscOrange },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            replace = {
+                a = { fg = c.vscBack, bg = c.vscRed },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            command = {
+                a = { fg = c.vscBack, bg = c.vscPink },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+            inactive = {
+                a = { fg = c.vscBack, bg = c.vscGray },
+                b = { fg = c.vscFront, bg = c.vscTabOther },
+                c = { fg = c.vscFront, bg = c.vscTabOutside },
+            },
+        }
+
+    end
+
+    require("lualine").setup({
+        options = {
+            theme = new_theme,
+        },
+    })
+end
 
 vim.api.nvim_create_autocmd("OptionSet", {
     pattern = "background",
     callback = function()
-        local c = require("vscode.colors").get_colors()
-
-        if vim.o.background == "dark" then
-            require("vscode").load("dark")
-            vim.api.nvim_set_hl(0, "CursorLine", { bg = CustomCursorLineBgColor })
-            vim.api.nvim_set_hl(0, "DiffDelete", { fg = c.vscGray, bg = c.vscDiffRedDark })
-            vim.api.nvim_set_hl(0, "Pmenu", { bg = CustomCursorLineBgColor })
-        else
-            require("vscode").load("light")
-        end
-
-        vim.api.nvim_set_hl(0, "DiagnosticVirtualTextError", { fg = blend(c.vscRed, c.vscBack, 0.5) })
-        vim.api.nvim_set_hl(0, "DiagnosticVirtualTextHint", { fg = blend(c.vscBlue, c.vscBack, 0.5) })
-        vim.api.nvim_set_hl(0, "DiagnosticVirtualTextInfo", { fg = blend(c.vscBlue, c.vscBack, 0.5) })
-        vim.api.nvim_set_hl(0, "DiagnosticVirtualTextOk", { fg = blend(c.vscBlueGreen, c.vscBack, 0.5) })
-        vim.api.nvim_set_hl(0, "DiagnosticVirtualTextWarn", { fg = blend(c.vscYellow, c.vscBack, 0.5) })
-        vim.api.nvim_set_hl(0, "LightBulbVirtualText", { fg = c.vscSuggestion })
-        vim.api.nvim_set_hl(0, "SpellBad", { undercurl = true, sp = c.vscRed })
-        vim.api.nvim_set_hl(0, "SpellCap", { undercurl = true, sp = c.vscYellow })
-        vim.api.nvim_set_hl(0, "SpellLocal", { undercurl = true, sp = c.vscBlueGreen })
-        vim.api.nvim_set_hl(0, "SpellRare", { undercurl = true, sp = c.vscBlue })
-        vim.api.nvim_set_hl(0, "VirtColumn", { fg = c.vscContext })
-
-        -- Necessary so that indent-blankline.nvim updates its colors when the background changes.
-        require("ibl").update()
+        set_global_color_theme()
+        set_lualine_theme()
     end,
 })

@@ -8,41 +8,41 @@ local config = wezterm.config_builder()
 config.term = "wezterm"
 
 config.use_fancy_tab_bar = false
--- config.hide_tab_bar_if_only_one_tab = true
 
-local function make_tab_bar_colors(p)
+local function make_tab_bar_colors(palette)
 	return {
-		background = p.bg,
+		background = palette.bg,
 		active_tab = {
-			bg_color = p.active_bg,
-			fg_color = p.active_fg,
+			bg_color = palette.active_bg,
+			fg_color = palette.active_fg,
 		},
 		inactive_tab = {
-			bg_color = p.inactive_bg,
-			fg_color = p.inactive_fg,
+			bg_color = palette.inactive_bg,
+			fg_color = palette.inactive_fg,
 		},
 		inactive_tab_hover = {
-			bg_color = p.hover_bg,
-			fg_color = p.hover_fg,
+			bg_color = palette.hover_bg,
+			fg_color = palette.hover_fg,
 			italic = true,
 		},
 		new_tab = {
-			bg_color = p.inactive_bg,
-			fg_color = p.inactive_fg,
+			bg_color = palette.inactive_bg,
+			fg_color = palette.inactive_fg,
 		},
 		new_tab_hover = {
-			bg_color = p.hover_bg,
-			fg_color = p.hover_fg,
+			bg_color = palette.hover_bg,
+			fg_color = palette.hover_fg,
 			italic = true,
 		},
 	}
 end
 
+-- Based on https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua.
 local SCHEMES = {
 	dark = {
 		color_scheme = "SpaceGray Eighties",
 		colors = {
-			foreground = "#cccccc",
+			foreground = "#d4d4d4",
 			background = "#1f1f1f",
 			scrollbar_thumb = "#444444", -- vscSplitDark
 
@@ -52,7 +52,7 @@ local SCHEMES = {
 				active_fg = "#cccccc", -- foreground
 				inactive_bg = "#2d2d2d", -- vscTabOther
 				inactive_fg = "#808080", -- vscGray
-				hover_bg = "#343b41", -- vscPopupHighlightGray
+				hover_bg = "#373737", -- vscLeftMid
 				hover_fg = "#bbbbbb", -- vscPopupFront
 			}),
 		},
@@ -70,7 +70,7 @@ local SCHEMES = {
 				active_fg = "#000000", -- foreground
 				inactive_bg = "#cecece", -- vscTabOther
 				inactive_fg = "#6b6b6b", -- vscGray
-				hover_bg = "#767676", -- vscPopupHighlightGray
+				hover_bg = "#e5e5e5", -- vscLeftMid
 				hover_fg = "#000000", -- vscPopupFront
 			}),
 		},
@@ -85,7 +85,7 @@ local function scheme_for_appearance(appearance)
 	end
 end
 
-wezterm.on("window-config-reloaded", function(window, _pane)
+wezterm.on("window-config-reloaded", function(window)
 	local overrides = window:get_config_overrides() or {}
 	local scheme = scheme_for_appearance(window:get_appearance())
 
@@ -250,14 +250,5 @@ config.mouse_bindings = {
 		action = wezterm.action.DecreaseFontSize,
 	},
 }
-
---- wezterm-cmdpicker ----------------------------------------------------------
-
-local cmdpicker = wezterm.plugin.require("https://github.com/abidibo/wezterm-cmdpicker")
-cmdpicker.apply_to_config(config, {
-	key = "f",
-	mods = "LEADER",
-	title = "Command Palette",
-})
 
 return config
