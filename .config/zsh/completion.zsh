@@ -7,14 +7,31 @@ zmodload zsh/complist # Add support for menu-select.
 autoload -Uz compinit
 compinit
 
-# Menu for completion.
-# `man zshmodules` > "THE ZSH/COMPLIST MODULE" > "menu selection"
-zstyle ':completion:*' menu \
-    yes \
-    select
-
 # Ctrl-Space to complete the current word.
 bindkey '^@' complete-word
+
+# Put together: suppose you have `report.txt,` `report.md`, and `readme.md` and
+# type `cat r` then Tab. With stock defaults, the first Tab silently inserts the
+# common prefix `re`, a second Tab lists the three files, and further Tabs just
+# re-list. With this config, the first Tab inserts `re` and immediately lists
+# all three (that's `AUTO_LIST` plus no `LIST_AMBIGUOUS`), and the next Tab
+# drops you into the highlighted interactive menu (that's `menu select`), where
+# arrow keys move the selection and Enter accepts it.
+# Net effect: lists appear as early as possible, and once one is up you
+# arrow-key to the match instead of typing more or cycling blindly.
+
+# Automatically list choices on an ambiguous completion.
+setopt AUTO_LIST
+
+# Disabled: This option works when AUTO_LIST or BASH_AUTO_LIST is also set. If
+# there is an unambiguous prefix to insert on the command line, that is done
+# without a completion list being displayed; in other words, auto-listing
+# behaviour only takes place when nothing would be inserted.
+unsetopt LIST_AMBIGUOUS
+
+# Menu for completion.
+# `man zshmodules` > "THE ZSH/COMPLIST MODULE" > "menu selection"
+zstyle ':completion:*' menu select
 
 # Also allow Shift-Tab to reverse menu completion.
 bindkey -M menuselect '^[[Z' reverse-menu-complete

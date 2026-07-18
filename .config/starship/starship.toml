@@ -47,9 +47,9 @@ c_color = "#252526" # vscTabOutside
 background = "#1f1f1f"
 error = "#6f1313" # vscDiffRedLight
 foreground = "#d4d4d4"
-git_added = "#81b88b" # vscGitAdded
-git_deleted = "#c74e39" # vscGitDeleted
-git_modified = "#e2c08d" # vscGitModified
+git_added = "#6a9955" # vscGreen
+git_deleted = "#f44747" # vscRed
+git_modified = "#dcdcaa" # vscYellow
 hint = "#6a6a6a" # vscSuggestion
 warning = "#ffd602" # vscDarkYellow
 

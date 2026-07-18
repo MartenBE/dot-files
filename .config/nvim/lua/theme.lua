@@ -1,3 +1,5 @@
+-- vscode.nvim colors are accessible at: ~/.local/share/nvim/site/pack/core/opt/vscode.nvim/lua/vscode/colors.lua
+
 local function blend(color, bg, alpha)
     local function hex_to_rgb(hex)
         return tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16)
@@ -22,7 +24,7 @@ local function set_global_color_theme()
     if vim.o.background == "dark" then
         require("vscode").load("dark")
         -- vim.api.nvim_set_hl(0, "CursorLine", { bg = c.vscLeftDark })
-        vim.api.nvim_set_hl(0, "DiffDelete", { fg = c.vscGray, bg = c.vscDiffRedDark })
+        -- vim.api.nvim_set_hl(0, "DiffDelete", { fg = c.vscGray, bg = c.vscDiffRedDark })
         -- vim.api.nvim_set_hl(0, "Pmenu", { bg = c.vscLeftDark })
     else
         require("vscode").load("light")
@@ -56,22 +58,22 @@ local function set_lualine_theme()
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             insert = {
-                a = { fg = c.vscFront, bg = c.vscGreen },
+                a = { fg = c.vscFront, bg = c.vscGreen, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             visual = {
-                a = { fg = c.vscFront, bg = c.vscOrange },
+                a = { fg = c.vscFront, bg = c.vscOrange, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             replace = {
-                a = { fg = c.vscFront, bg = c.vscRed },
+                a = { fg = c.vscFront, bg = c.vscRed, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             command = {
-                a = { fg = c.vscFront, bg = c.vscPink },
+                a = { fg = c.vscFront, bg = c.vscViolet, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
@@ -89,22 +91,22 @@ local function set_lualine_theme()
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             insert = {
-                a = { fg = c.vscBack, bg = c.vscGreen },
+                a = { fg = c.vscBack, bg = c.vscGreen, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             visual = {
-                a = { fg = c.vscBack, bg = c.vscOrange },
+                a = { fg = c.vscBack, bg = c.vscOrange, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             replace = {
-                a = { fg = c.vscBack, bg = c.vscRed },
+                a = { fg = c.vscBack, bg = c.vscRed, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
             command = {
-                a = { fg = c.vscBack, bg = c.vscPink },
+                a = { fg = c.vscBack, bg = c.vscPink, gui = "bold" },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
@@ -114,7 +116,6 @@ local function set_lualine_theme()
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },
         }
-
     end
 
     require("lualine").setup({

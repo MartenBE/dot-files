@@ -226,10 +226,15 @@ require("lualine").setup({
         lualine_a = {
             {
                 "buffers",
+                mode = 2,
                 symbols = {
                     modified = string.format(" %s", FILE_SYMBOLS.modified),
                     alternate_file = string.format("%s ", FILE_SYMBOLS.alternate_file),
                     directory = string.format("%s", FILE_SYMBOLS.folder),
+                },
+                use_mode_colors = true,
+                buffers_color = {
+                    inactive = "lualine_b_normal",
                 },
             },
         },
@@ -237,6 +242,18 @@ require("lualine").setup({
         lualine_c = {},
         lualine_x = {},
         lualine_y = {},
-        lualine_z = { "tabs" },
+        lualine_z = {
+            -- {
+            --     "tabs",
+            --     mode = 2,
+            --     symbols = {
+            --         modified = string.format(" %s", FILE_SYMBOLS.modified),
+            --     },
+            --     use_mode_colors = true,
+            --     tabs_color = {
+            --         inactive = "lualine_b_normal",
+            --     },
+            -- },
+        },
     },
 })
