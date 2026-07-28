@@ -4,10 +4,3 @@ set tabstospaces
 set mouse
 set autoindent
 set emptyline
-
-set titlecolor black,white
-set statuscolor white,black
-set keycolor white,black
-set functioncolor white,black
-set numbercolor white,black
-
