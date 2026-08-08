@@ -147,6 +147,7 @@ local servers = {
     "nixd",
     "pyright",
     "rust_analyzer",
+    -- "sqruff",
     "terraformls",
     "texlab",
     "ts_ls",

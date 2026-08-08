@@ -53,3 +53,7 @@ if vim.fn.executable("rg") then
     vim.o.grepprg = "rg --vimgrep --hidden --smart-case" -- Use ripgrep for grepping
     vim.o.grepformat = "%f:%l:%c:%m" -- Ripgrep format: file:line:column:message
 end
+
+-- https://github.com/neovim/neovim/issues/14433
+-- Default to static completion for SQL
+-- vim.g.omni_sql_default_compl_type = 'syntax'

@@ -1,5 +1,9 @@
 {
     (
+        modifiers: [],
+        key: "Print",
+    ): Spawn("~/.nixos/scripts/screenshot.sh"),
+    (
         modifiers: [
             Super,
         ],

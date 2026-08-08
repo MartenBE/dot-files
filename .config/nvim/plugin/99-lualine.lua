@@ -1,6 +1,8 @@
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 
 local DEFAULT_MIN_WIN_WIDTH = 120
+local LIST_LABEL_SEPARATOR = ":"
+local LIST_SEPARATOR = "+"
 
 --- @param min_win_width number truncates component when screen width is less then min_win_width
 --- Return a function that can format the component accordingly.
@@ -124,7 +126,7 @@ require("lualine").setup({
 
                     table.sort(names)
 
-                    return LSP_SYMBOLS.label .. ":" .. table.concat(names, ",")
+                    return LSP_SYMBOLS.label .. LIST_LABEL_SEPARATOR .. table.concat(names, LIST_SEPARATOR)
                 end,
                 color = function()
                     return determine_format(vim.tbl_isempty(get_lsp_clients_for_current_buffer()))
@@ -164,7 +166,7 @@ require("lualine").setup({
 
                     table.sort(names)
 
-                    return LINTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
+                    return LINTER_SYMBOLS.label .. LIST_LABEL_SEPARATOR .. table.concat(names, LIST_SEPARATOR)
                 end,
                 color = function()
                     return determine_format(vim.tbl_isempty(get_configured_linters_for_current_buffer()))
@@ -194,7 +196,7 @@ require("lualine").setup({
 
                     table.sort(names)
 
-                    return FORMATTER_SYMBOLS.label .. ":" .. table.concat(names, ",")
+                    return FORMATTER_SYMBOLS.label .. LIST_LABEL_SEPARATOR .. table.concat(names, LIST_SEPARATOR)
                 end,
                 color = function()
                     return determine_format(vim.tbl_isempty(get_formatters_for_current_buffer()))

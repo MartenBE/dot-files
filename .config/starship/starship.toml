@@ -119,6 +119,7 @@ diverged = "↕"
 format = "([\\($all_status$ahead_behind\\) ]($style))"
 modified = "~"
 style = "fg:git_modified bg:b_color"
+renamed = "󱀱 "
 
 [git_metrics]
 disabled = false
