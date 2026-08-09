@@ -6,8 +6,16 @@
 --  - Do not automatically insert the first match of suggestions.
 
 vim.o.autocomplete = true
-vim.o.completeopt = "menuone,popup,noselect,noinsert"
+vim.o.completeopt = "menuone,popup,noinsert"
 vim.o.complete = "o,.,w,b,u"
+
+vim.keymap.set("i", "<Tab>", function()
+    return vim.fn.pumvisible() == 1 and "<C-e><CR>" or "<Tab>"
+end, { expr = true, desc = "Dismiss completion, else insert Tab" })
+
+vim.keymap.set("i", "<CR>", function()
+    return vim.fn.pumvisible() == 1 and "<C-e><CR>" or "<CR>"
+end, { expr = true, desc = "Dismiss completion, then newline" })
 
 -- Command mode in CmdLine.
 
