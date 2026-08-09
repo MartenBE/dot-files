@@ -42,7 +42,17 @@ local SCHEMES = {
 			scrollbar_thumb = colors.dark.vscSplitDark,
 			tab_bar = {
 				background = colors.dark.vscTabOutside,
-			},
+                inactive_tab_hover = {
+                    italic = false,
+                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                },
+                new_tab_hover = {
+                    italic = false,
+                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                },
+            },
 		},
 		-- Not part of `colors`: wezterm's TabBarColors has no `tab` field, and
 		-- the retro tab bar is drawn by `format-tab-title` anyway.
@@ -60,6 +70,16 @@ local SCHEMES = {
 			scrollbar_thumb = colors.light.vscSplitDark,
 			tab_bar = {
 				background = colors.light.vscTabOutside,
+                inactive_tab_hover = {
+                    italic = false,
+                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                },
+                new_tab_hover = {
+                    italic = false,
+                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+                },
 			},
 		},
 		tabs = {
