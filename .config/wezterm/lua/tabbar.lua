@@ -143,6 +143,7 @@ local M = {}
 
 function M.apply_to_config(config)
 	config.use_fancy_tab_bar = false
+    config.tab_and_split_indices_are_zero_based = false
 
 	-- Similar to lualine config for neovim.
 	wezterm.on("format-tab-title", function(tab, tabs, panes, _config, hover, max_width)
@@ -151,15 +152,20 @@ function M.apply_to_config(config)
 
 		local title = tab_title(tab)
 		local icon = tab_icon(title)
+        local tab_index_for_user_interaction = tab.tab_index
+        if not config.tab_and_split_indices_are_zero_based then
+            tab_index_for_user_interaction = tab_index_for_user_interaction + 1
+        end
 
 		local text = " "
 		if tab.is_last_active then
 			text = text .. FILE_SYMBOLS.alternate_file .. " "
 		end
+		text = text .. tab_index_for_user_interaction .. " "
 		if icon then
 			text = text .. icon .. " "
 		end
-		text = text .. tab.tab_index .. " " .. title .. " "
+		text = text .. title .. " "
 		-- Ensure that the titles fit in the available space,
 		-- and that we have room for the edges.
 		text = wezterm.truncate_right(text, max_width - 2)
