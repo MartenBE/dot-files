@@ -6,7 +6,7 @@ function M.apply_to_config(config)
 	config.enable_scroll_bar = true
 	config.scrollback_lines = 1000000
 
-    -- Only show the statusbar when necessary.
+	-- Only show the statusbar when necessary.
 	-- https://github.com/wezterm/wezterm/discussions/2590#discussioncomment-10330315
 	wezterm.on("update-status", function(window, pane)
 		local overrides = window:get_config_overrides() or {}

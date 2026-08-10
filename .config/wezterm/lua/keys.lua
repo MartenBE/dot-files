@@ -26,20 +26,20 @@ function M.apply_to_config(config)
 		{ key = "k", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Up") },
 		{ key = "l", mods = "CTRL", action = wezterm.action.ActivatePaneDirection("Right") },
 		{ key = "w", mods = "LEADER", action = wezterm.action.ActivatePaneDirection("Next") },
-		
-        -- Resize font
+
+		-- Resize font
 		{ key = "+", mods = "CTRL", action = wezterm.action.IncreaseFontSize },
 		{ key = "-", mods = "CTRL", action = wezterm.action.DecreaseFontSize },
 		{ key = "0", mods = "CTRL", action = wezterm.action.ResetFontSize },
-		
-        -- Scroll
+
+		-- Scroll
 		{ key = "d", mods = "LEADER", action = wezterm.action.ScrollByPage(0.5) },
 		{ key = "u", mods = "LEADER", action = wezterm.action.ScrollByPage(-0.5) },
 		{ key = "{", mods = "LEADER", action = wezterm.action.ScrollToPrompt(-1) },
 		{ key = "}", mods = "LEADER", action = wezterm.action.ScrollToPrompt(1) },
 		{ key = "l", mods = "LEADER", action = wezterm.action.ClearScrollback("ScrollbackAndViewport") },
-		
-        -- Tabs
+
+		-- Tabs
 		{ key = "t", mods = "LEADER", action = wezterm.action({ SpawnTab = "CurrentPaneDomain" }) },
 		{ key = "p", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = -1 }) },
 		{ key = "n", mods = "LEADER", action = wezterm.action({ ActivateTabRelative = 1 }) },
@@ -52,15 +52,15 @@ function M.apply_to_config(config)
 		{ key = "7", mods = "LEADER", action = wezterm.action({ ActivateTab = 6 }) },
 		{ key = "8", mods = "LEADER", action = wezterm.action({ ActivateTab = 7 }) },
 		{ key = "9", mods = "LEADER", action = wezterm.action({ ActivateTab = -1 }) },
-		
-        -- Other
+
+		-- Other
 		{ key = "F1", mods = "LEADER", action = wezterm.action.ActivateCommandPalette },
 		-- {
 		-- 	key = "r",
 		-- 	mods = "LEADER",
 		-- 	action = wezterm.action.SendString('\x03\x15exec "${SHELL}" # Restarting current shell.\n'),
 		-- }, -- 0x03 = Ctrl-C, 0x15 = Ctrl-U.
-        { key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration, },
+		{ key = "r", mods = "LEADER", action = wezterm.action.ReloadConfiguration },
 		{ key = "i", mods = "LEADER", action = wezterm.action.CharSelect },
 		{ key = "/", mods = "LEADER", action = wezterm.action.Search({ CaseInSensitiveString = "" }) },
 		{ key = "o", mods = "LEADER", action = wezterm.action({ EmitEvent = "save-output" }) },

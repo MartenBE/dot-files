@@ -5,7 +5,7 @@ local M = {}
 function M.apply_to_config(config)
 	-- Allow undercurl etc.
 	config.term = "wezterm"
-    
+
 	config.window_padding = {
 		left = 0,
 		right = "1cell", -- For scroll bar.
@@ -13,8 +13,8 @@ function M.apply_to_config(config)
 		bottom = 0,
 	}
 
-    -- Maximixe screen on startup.
-    -- https://wezterm.org/config/lua/gui-events/gui-startup.html
+	-- Maximixe screen on startup.
+	-- https://wezterm.org/config/lua/gui-events/gui-startup.html
 	local mux = wezterm.mux
 	wezterm.on("gui-startup", function(cmd)
 		local tab, pane, window = mux.spawn_window(cmd or {})

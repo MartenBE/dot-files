@@ -4,7 +4,7 @@ local M = {}
 
 function M.apply_to_config(config)
 	config.mouse_bindings = {
-        --- 3x left-click copies the semantic zone.
+		--- 3x left-click copies the semantic zone.
 		{
 			event = { Down = { streak = 3, button = "Left" } },
 			action = wezterm.action.SelectTextAtMouseCursor("SemanticZone"),

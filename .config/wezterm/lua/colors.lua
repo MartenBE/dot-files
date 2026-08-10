@@ -18,7 +18,7 @@ local colors = {
 		vscTabOther = "#2d2d2d",
 		vscPopupFront = "#bbbbbb",
 		vscLeftMid = "#373737",
-        vscUiBlue = "#084671",
+		vscUiBlue = "#084671",
 	},
 	light = {
 		foreground = "#000000",
@@ -29,7 +29,7 @@ local colors = {
 		vscTabOther = "#cecece",
 		vscPopupFront = "#000000",
 		vscLeftMid = "#e5e5e5",
-        vscUiBlue = "#084671",
+		vscUiBlue = "#084671",
 	},
 }
 
@@ -42,17 +42,17 @@ local SCHEMES = {
 			scrollbar_thumb = colors.dark.vscSplitDark,
 			tab_bar = {
 				background = colors.dark.vscTabOutside,
-                inactive_tab_hover = {
-                    italic = false,
-                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                },
-                new_tab_hover = {
-                    italic = false,
-                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                },
-            },
+				inactive_tab_hover = {
+					italic = false,
+					bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+					fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+				},
+				new_tab_hover = {
+					italic = false,
+					bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+					fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+				},
+			},
 		},
 		-- Not part of `colors`: wezterm's TabBarColors has no `tab` field, and
 		-- the retro tab bar is drawn by `format-tab-title` anyway.
@@ -70,16 +70,16 @@ local SCHEMES = {
 			scrollbar_thumb = colors.light.vscSplitDark,
 			tab_bar = {
 				background = colors.light.vscTabOutside,
-                inactive_tab_hover = {
-                    italic = false,
-                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                },
-                new_tab_hover = {
-                    italic = false,
-                    bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                    fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-                },
+				inactive_tab_hover = {
+					italic = false,
+					bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+					fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+				},
+				new_tab_hover = {
+					italic = false,
+					bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+					fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
+				},
 			},
 		},
 		tabs = {
@@ -100,8 +100,7 @@ end
 
 local function current_appearance()
 	return (
-        (wezterm.gui and wezterm.gui.get_appearance())
-		or "Dark" -- Fallback.
+		(wezterm.gui and wezterm.gui.get_appearance()) or "Dark" -- Fallback.
 	)
 end
 
@@ -119,10 +118,10 @@ function M.apply_to_config(config)
 	config.color_scheme = scheme.color_scheme
 	config.colors = scheme.colors
 
-    -- Necessary because the new `colors`/`color_scheme` only reach newly
-    -- created windows; already-open ones keep their old palette.
-    -- (The tab bar escapes this because it isn't painted from the pane palette).
-    -- This makes existing windows follow along.
+	-- Necessary because the new `colors`/`color_scheme` only reach newly
+	-- created windows; already-open ones keep their old palette.
+	-- (The tab bar escapes this because it isn't painted from the pane palette).
+	-- This makes existing windows follow along.
 	wezterm.on("window-config-reloaded", function(window)
 		local overrides = window:get_config_overrides() or {}
 		local s = scheme_for_appearance(window:get_appearance())

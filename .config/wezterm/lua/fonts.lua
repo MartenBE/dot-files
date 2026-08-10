@@ -3,20 +3,20 @@ local wezterm = require("wezterm")
 local M = {}
 
 function M.apply_to_config(config)
-    -- Fira Code ---------------------------------------------------------------
+	-- Fira Code ---------------------------------------------------------------
 
-    -- config.font_size = 12.5
+	-- config.font_size = 12.5
 	-- config.font = wezterm.font("Fira Code Nerd Font")
 	-- config.underline_position = "200%"
 	-- config.underline_thickness = "200%"
 	-- config.cell_width = 0.95
 
-    -- JetBrains Mono ----------------------------------------------------------
+	-- JetBrains Mono ----------------------------------------------------------
 
 	-- config.font_size = 12.5
 	-- config.font = wezterm.font("JetBrainsMono Nerd Font")
 
-    -- Monaspace Neon ----------------------------------------------------------
+	-- Monaspace Neon ----------------------------------------------------------
 
 	-- https://gist.github.com/ErebusBat/9744f25f3735c1e0491f6ef7f3a9ddc3
 	config.font_size = 12.25
