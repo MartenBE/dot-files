@@ -76,7 +76,6 @@ require("lualine").setup({
             { "mode" },
         },
         lualine_b = {
-            { "branch" },
             { "diff" },
             {
                 "diagnostics",
@@ -87,8 +86,6 @@ require("lualine").setup({
                     hint = string.format("%s ", DIAGNOSTIC_SYMBOLS.hint),
                 },
             },
-            { "searchcount" },
-            { "selectioncount" },
         },
         lualine_c = {
             {
@@ -203,6 +200,7 @@ require("lualine").setup({
                 end,
                 fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, FORMATTER_SYMBOLS.label),
             },
+            { "filetype" },
             {
                 "encoding",
                 show_bomb = true,
@@ -215,13 +213,31 @@ require("lualine").setup({
                     mac = string.format("%s \\r", OS_SYMBOLS.mac),
                 },
             },
-            { "filetype" },
         },
         lualine_y = {
-            { "progress" },
+            {
+                "searchcount",
+                fmt = function(str) -- Strip the brackets from the searchcount string, e.g. [1/10] -> 1/10.
+                    if not str or str == "" then
+                        return ""
+                    end
+
+                    if str:sub(1, 1) == "[" and str:sub(-1) == "]" then
+                        str = str:sub(2, -2)
+                    end
+
+                    return str
+                end,
+                icon = LUALINE_SYMBOLS.searchcount,
+            },
+            {
+                "selectioncount",
+                icon = LUALINE_SYMBOLS.selectioncount,
+            },
         },
         lualine_z = {
             { "location" },
+            { "progress" },
         },
     },
     tabline = {

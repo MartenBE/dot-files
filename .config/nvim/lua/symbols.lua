@@ -40,6 +40,11 @@ LSP_SYMBOLS = {
     code_lens = "", -- nf-fa-search
 }
 
+LUALINE_SYMBOLS = {
+    searchcount = "", -- nf-fa-search
+    selectioncount = "󰦨", -- nf-md-text
+}
+
 TREESITTER_SYMBOLS = {
     label = "TS",
 }

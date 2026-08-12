@@ -1,7 +1,7 @@
 -- EXPERIMENTAL UI2!
 
 -- vim.o.cmdheight = 1 -- Backup for original behavior.
-vim.o.shortmess = "F" -- Don't show file info when opening a file.
+vim.o.shortmess = "FS" -- F: Don't show file info when opening a file. S: Don't show search count when searching (lualine already shows this).
 
 require("vim._core.ui2").enable({
     enable = true,
