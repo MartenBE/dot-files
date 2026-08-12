@@ -41,6 +41,7 @@ LSP_SYMBOLS = {
 }
 
 LUALINE_SYMBOLS = {
+    git = "󰊢", -- nf-md-git
     searchcount = "", -- nf-fa-search
     selectioncount = "󰦨", -- nf-md-text
 }

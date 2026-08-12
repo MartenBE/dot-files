@@ -76,7 +76,10 @@ require("lualine").setup({
             { "mode" },
         },
         lualine_b = {
-            { "diff" },
+            {
+                "diff",
+                icon = LUALINE_SYMBOLS.git .. " ",
+            },
             {
                 "diagnostics",
                 symbols = {
@@ -245,14 +248,13 @@ require("lualine").setup({
             {
                 "buffers",
                 mode = 2,
+                buffers_color = {
+                    inactive = "lualine_b_normal",
+                },
                 symbols = {
                     modified = string.format(" %s", FILE_SYMBOLS.modified),
                     alternate_file = string.format("%s ", FILE_SYMBOLS.alternate_file),
                     directory = string.format("%s", FILE_SYMBOLS.folder),
-                },
-                use_mode_colors = true,
-                buffers_color = {
-                    inactive = "lualine_b_normal",
                 },
             },
         },
@@ -264,12 +266,11 @@ require("lualine").setup({
             -- {
             --     "tabs",
             --     mode = 2,
-            --     symbols = {
-            --         modified = string.format(" %s", FILE_SYMBOLS.modified),
-            --     },
-            --     use_mode_colors = true,
             --     tabs_color = {
             --         inactive = "lualine_b_normal",
+            --     },
+            --     symbols = {
+            --         modified = string.format(" %s", FILE_SYMBOLS.modified),
             --     },
             -- },
         },
