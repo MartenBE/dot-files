@@ -2,11 +2,13 @@
     (
         modifiers: [],
         key: "Print",
-    ): Spawn("~/.nixos/scripts/screenshot.sh"),
+        description: Some("Screenshot"),
+    ): Spawn("~/.nixos/modules/cosmic/screenshot.sh"),
     (
         modifiers: [
             Super,
         ],
-        key: "KP_Multiply",
-    ): Spawn("~/.dotfiles/.config/cosmic/toggle-light-dark-mode.sh"),
+        key: "grave",
+        description: Some("Toggle light/dark mode"),
+    ): Spawn("~/.nixos/modules/cosmic/toggle-light-dark-theme.sh"),
 }

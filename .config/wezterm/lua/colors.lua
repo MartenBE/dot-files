@@ -63,7 +63,7 @@ local SCHEMES = {
 		},
 	},
 	light = {
-		color_scheme = "AtomOneLight",
+		color_scheme = "Vs Code Light+ (Gogh)",
 		colors = {
 			foreground = colors.light.foreground,
 			background = colors.light.background,

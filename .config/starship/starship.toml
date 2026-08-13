@@ -169,7 +169,8 @@ style = "fg:foreground bg:error"
 
 [fill]
 disabled = false
-symbol = "─"
+symbol = "━" # U+2501
+# symbol = "─" # U+2500
 style = "fg:c_color bg:none"
 
 [line_break]
