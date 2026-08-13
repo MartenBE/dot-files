@@ -69,7 +69,7 @@ style = "fg:hint"
 [shell]
 disabled = false
 bash_indicator=' bash'
-fish_indicator=' fish'
+fish_indicator='󰈺 fish'
 zsh_indicator=' zsh'
 xonsh_indicator=' xonsh'
 nu_indicator='nu'
