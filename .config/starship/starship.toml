@@ -68,13 +68,18 @@ style = "fg:hint"
 
 [shell]
 disabled = false
+bash_indicator=' bash'
+fish_indicator=' fish'
+zsh_indicator=' zsh'
+xonsh_indicator=' xonsh'
+nu_indicator='nu'
 format = "[ $indicator ]($style)"
 style = "fg:foreground bg:a_color"
 
 [shlvl]
 disabled = false
 format = "[\\($symbol$shlvl\\) ]($style)"
-symbol = " "
+symbol = " "
 style = "fg:foreground bg:a_color"
 
 [time]
