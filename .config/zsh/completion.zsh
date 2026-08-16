@@ -93,9 +93,15 @@ completion_color_format() {
 
     reply=("%{${esc_start}%}${text}%{${esc_end}%}")
 }
-zstyle -e ':completion:*' format 'completion_color_format "${SUGGESTION}" "--- %d ---"'
-zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${ERROR}" "--- %d  (errors: %e) ---"'
-zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${ERROR}" "󰦀 No matches found."'
+if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
+    zstyle -e ':completion:*' format 'completion_color_format "${LIGHT_SUGGESTION}" "--- %d ---"'
+    zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${LIGHT_ERROR}" "--- %d  (errors: %e) ---"'
+    zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${LIGHT_ERROR}" "󰦀 No matches found."'
+else
+    zstyle -e ':completion:*' format 'completion_color_format "${DARK_SUGGESTION}" "--- %d ---"'
+    zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${DARK_ERROR}" "--- %d  (errors: %e) ---"'
+    zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${DARK_ERROR}" "󰦀 No matches found."'
+fi
 
 # Add descriptive hints to completion options.
 zstyle ':completion:*' auto-description 'specify: %d'

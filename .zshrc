@@ -7,7 +7,6 @@ source "${HOME}/.config/zsh/functions.zsh"
 source "${HOME}/.config/zsh/aliases.zsh"
 source "${HOME}/.config/zsh/keymaps.zsh"
 source "${HOME}/.config/zsh/completion.zsh"
-# source "${HOME}/.config/zsh/ghost-complete.zsh"
 source "${HOME}/.config/zsh/highlight.zsh"
 
 source "${HOME}/.config/zsh/bat.zsh"
