@@ -7,54 +7,21 @@ zmodload zsh/complist # Add support for menu-select.
 autoload -Uz compinit
 compinit
 
-# Ctrl-Space to complete the current word.
-bindkey '^@' complete-word
+### TAB behaviour ##############################################################
 
-# Put together: suppose you have `report.txt,` `report.md`, and `readme.md` and
-# type `cat r` then Tab. With stock defaults, the first Tab silently inserts the
-# common prefix `re`, a second Tab lists the three files, and further Tabs just
-# re-list. With this config, the first Tab inserts `re` and immediately lists
-# all three (that's `AUTO_LIST` plus no `LIST_AMBIGUOUS`), and the next Tab
-# drops you into the highlighted interactive menu (that's `menu select`), where
-# arrow keys move the selection and Enter accepts it.
-# Net effect: lists appear as early as possible, and once one is up you
-# arrow-key to the match instead of typing more or cycling blindly.
+# 1st TAB inserts the longest unambiguous prefix and shows the pager,
+# 2nd TAB moves into the pager and starts selecting.
 
 # Automatically list choices on an ambiguous completion.
 setopt AUTO_LIST
 
-# Disabled: This option works when AUTO_LIST or BASH_AUTO_LIST is also set. If
-# there is an unambiguous prefix to insert on the command line, that is done
-# without a completion list being displayed; in other words, auto-listing
-# behaviour only takes place when nothing would be inserted.
+# By disabling: show list of matches immediately, without requiring a second
+# tab press.
 unsetopt LIST_AMBIGUOUS
 
 # Menu for completion.
 # `man zshmodules` > "THE ZSH/COMPLIST MODULE" > "menu selection"
 zstyle ':completion:*' menu select
-
-# Also allow Shift-Tab to reverse menu completion.
-bindkey -M menuselect '^[[Z' reverse-menu-complete
-
-# Exit menu with Escape. "^G" is the default.
-#
-# KEYTIMEOUT: The time the shell waits, in hundredths of seconds, for
-# another key to be pressed when reading bound multi-character sequences.
-# Otherwise there is a small bit of delay due to waiting for the next key to
-# arrive after Escape in multi-key escape sequences.
-export KEYTIMEOUT=5
-bindkey -M menuselect "^[" send-break
-
-# Exit menu with Ctrl-E, just like in NeoVim.
-bindkey -M menuselect '^E' send-break
-
-# Enable caching.
-zstyle ':completion:*' use-cache on
-zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
-
-# Also autocomplete hidden files.
-setopt globdots
-_comp_options+=(globdots)
 
 # zstyle ':completion:<function>:<completer>:<command>:<argument>:<tag>' variable value
 #
@@ -71,19 +38,43 @@ builtin zstyle ':completion:*' completer \
     _extensions \
     _approximate
 
-# Max errors allowed for _approximate.
-zstyle ':completion:*' max-errors 2
+# Also autocomplete hidden files.
+setopt globdots
+_comp_options+=(globdots)
 
-# Set colors for completion.
+### keybindings ################################################################
+
+# Ctrl-Space to complete the current word.
+bindkey '^@' complete-word
+
+# Also allow Shift-Tab to reverse menu completion.
+bindkey -M menuselect '^[[Z' reverse-menu-complete
+
+# Exit menu with Escape. "^G" is the default.
+#
+# KEYTIMEOUT: The time the shell waits, in hundredths of seconds, for
+# another key to be pressed when reading bound multi-character sequences.
+# Otherwise there is a small bit of delay due to waiting for the next key to
+# arrive after Escape in multi-key escape sequences.
+export KEYTIMEOUT=5
+bindkey -M menuselect "^[" send-break
+
+# Exit menu with Ctrl-E, just like in NeoVim.
+bindkey -M menuselect '^E' send-break
+
+### caching ####################################################################
+
+# Enable caching.
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
+
+### colors #####################################################################
+
 if [ -n "${LS_COLORS}" ]
 then
     zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 fi
 
-# Group entries in completion menu. Without this style, all the group descriptions will be at the top and the matches at the bottom.
-zstyle ':completion:*' group-name ''
-
-# Format group headers.
 completion_color_format() {
     local hex_color="${1}"
     local text="${2}"
@@ -103,6 +94,17 @@ else
     zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${DARK_ERROR}" "󰦀 No matches found."'
 fi
 
+### additional completion options ##############################################
+
+# Group entries in completion menu. Without this style, all the group descriptions will be at the top and the matches at the bottom.
+zstyle ':completion:*' group-name ''
+
+# Max errors allowed for _approximate.
+zstyle ':completion:*' max-errors 1
+
+# Max errors allowed for _approximate.
+zstyle ':completion:*' max-errors 1
+
 # Add descriptive hints to completion options.
 zstyle ':completion:*' auto-description 'specify: %d'
 
@@ -119,7 +121,4 @@ zstyle ':completion:*' complete-options true
 zstyle ':completion:*' list-dirs-first true
 
 # Many commands show descriptions for options.
-zstyle ':completion:*' verbose true
-
-# Sort in columns, not in rows.
-zstyle ':completion:*' list-rows-first false
+zstyle ':completion:*' extra-verbose true

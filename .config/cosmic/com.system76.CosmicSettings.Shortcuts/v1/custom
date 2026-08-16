@@ -2,7 +2,6 @@
     (
         modifiers: [],
         key: "Print",
-        description: Some("Screenshot"),
     ): Spawn("~/.nixos/modules/cosmic/screenshot.sh"),
     (
         modifiers: [

@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 
-help() {
+keys() {
     cat << "EOF"
 Readline keybindings:
 
