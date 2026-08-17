@@ -9,10 +9,8 @@ vim.o.autocomplete = true
 vim.o.completeopt = "menuone,popup,noinsert"
 vim.o.complete = "o,.,w,b,u"
 
-vim.keymap.set("i", "<Tab>", function()
-    return vim.fn.pumvisible() == 1 and "<C-e><CR>" or "<Tab>"
-end, { expr = true, desc = "Dismiss completion, else insert Tab" })
-
+-- TODO: Add a keymap to dismiss the completion menu and insert a newline when pressing <CR> in insert mode.
+-- Is this working correctly?
 vim.keymap.set("i", "<CR>", function()
     return vim.fn.pumvisible() == 1 and "<C-e><CR>" or "<CR>"
 end, { expr = true, desc = "Dismiss completion, then newline" })
