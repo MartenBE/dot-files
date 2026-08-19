@@ -39,19 +39,35 @@ continuation_prompt = "[ ... ](fg:foreground bg:a_color)[](fg:a_color) "
 
 palette = "vscode"
 
-# Based on https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua.
+#  0 black
+#  1 red
+#  2 green
+#  3 yellow (orange)
+#  4 blue
+#  5 magenta
+#  6 cyan
+#  7 white (lightgrey)
+#  --- The colors below are only addressable using their number
+#  8 bright black (gray)
+#  9 bright red
+# 10 bright green
+# 11 bright yellow
+# 12 bright blue
+# 13 bright magenta
+# 14 bright cyan
+# 15 bright white
+
 [palettes.vscode]
-a_color = "#084671" # vscUiBlue
-b_color = "#2d2d2d" # vscTabOther
-c_color = "#252526" # vscTabOutside
-background = "#1f1f1f"
-error = "#6f1313" # vscDiffRedLight
-foreground = "#d4d4d4"
-git_added = "#6a9955" # vscGreen
-git_deleted = "#f44747" # vscRed
-git_modified = "#dcdcaa" # vscYellow
-hint = "#6a6a6a" # vscSuggestion
-warning = "#ffd602" # vscDarkYellow
+a_color = "24"
+b_color = "236"
+c_color = "235"
+error = "1"
+foreground = "7"
+git_added = "2"
+git_deleted = "1"
+git_modified = "11"
+hint = "8"
+warning = "11"
 
 ################################################################################
 

@@ -140,7 +140,11 @@ local SCHEMES = {
 			},
 
 			indexed = {
-				[16] = colors.dark.vscOrange,
+                -- Indexes guessed according to color conversion script
+				[174] = colors.dark.vscOrange,
+                [24] = colors.dark.vscUiBlue, -- Prompt a
+                [236] = colors.dark.vscTabOther, -- Prompt b
+                [235] = colors.dark.vscTabOutside, -- Prompt c
 			},
 
 			-- When the IME, a dead key or a leader key are being processed and
@@ -213,7 +217,7 @@ local SCHEMES = {
 
 			split = colors.light.vscSplitDark,
 
-			ansi = { -- ZSH syntax highlighting
+			ansi = {
 				"#000000", -- 0 black
 				colors.light.vscRed, -- 1 red
 				colors.light.vscGreen, -- 2 green
@@ -221,7 +225,7 @@ local SCHEMES = {
 				colors.light.vscBlue, -- 4 blue
 				colors.light.vscViolet, -- 5 magenta
 				colors.light.vscBlueGreen, -- 6 cyan
-				colors.light.vscFront, -- 7 white
+				colors.light.vscBack, -- 7 white
 			},
 
 			brights = {
@@ -236,7 +240,10 @@ local SCHEMES = {
 			},
 
 			indexed = {
-				[16] = colors.light.vscOrange,
+				[174] = colors.light.vscOrange,
+                [24] = colors.light.vscUiBlue,
+                [236] = colors.light.vscTabOther,
+                [235] = colors.light.vscTabOutside,
 			},
 
 			compose_cursor = colors.light.vscOrange,
