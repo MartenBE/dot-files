@@ -4,7 +4,7 @@
         profile: Some(Adaptive),
         speed: -0.10288643756187243,
     )),
-    click_method: Some(Clickfinger),
+    click_method: Some(ButtonAreas),
     scroll_config: Some((
         method: Some(TwoFinger),
         natural_scroll: None,

@@ -101,8 +101,8 @@ ssh_only = false
 
 [hostname]
 disabled = false
-format = "[\\($ssh_symbol $hostname\\) ]($style)"
-ssh_symbol = "󰒃 󰌘"
+format = "[\\($ssh_symbol$hostname\\) ]($style)"
+ssh_symbol = "󰒃 󰌘 "
 style = "fg:warning bg:a_color"
 
 [git_branch]
@@ -148,9 +148,9 @@ style = "fg:foreground bg:b_color"
 disabled = false
 detect_extensions = []
 detect_files = []
-format = "[$symbol py:$virtualenv:$version ]($style)"
+format = "[$symbolpy:$virtualenv:$version ]($style)"
 style = "fg:foreground bg:b_color"
-symbol = ""
+symbol = " "
 
 [directory]
 disabled = false
@@ -163,13 +163,13 @@ truncate_to_repo = false
 
 [status]
 disabled = false
-format = "[](fg:prev_bg bg:error)[ \\($symbol $status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
+format = "[](fg:prev_bg bg:error)[ \\($symbol$status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
 map_symbol = true
-not_executable_symbol = ""
-not_found_symbol = "󰦀"
-sigint_symbol = ""
-signal_symbol = "󱐋"
-symbol = ""
+not_executable_symbol = " "
+not_found_symbol = "󰦀 "
+sigint_symbol = " "
+signal_symbol = "󱐋 "
+symbol = " "
 style = "fg:foreground bg:error"
 
 [fill]
