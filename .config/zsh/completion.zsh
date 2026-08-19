@@ -75,24 +75,9 @@ then
     zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 fi
 
-completion_color_format() {
-    local hex_color="${1}"
-    local text="${2}"
-    local rgb_color=$(hex_to_xterm "${hex_color}")
-    local esc_start=$(printf '\033[38;2;%sm' "${rgb_color}")
-    local esc_end=$(printf '\033[0m')
-
-    reply=("%{${esc_start}%}${text}%{${esc_end}%}")
-}
-if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
-    zstyle -e ':completion:*' format 'completion_color_format "${LIGHT_SUGGESTION}" "--- %d ---"'
-    zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${LIGHT_ERROR}" "--- %d  (errors: %e) ---"'
-    zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${LIGHT_ERROR}" "󰦀 No matches found."'
-else
-    zstyle -e ':completion:*' format 'completion_color_format "${DARK_SUGGESTION}" "--- %d ---"'
-    zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${DARK_ERROR}" "--- %d  (errors: %e) ---"'
-    zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${DARK_ERROR}" "󰦀 No matches found."'
-fi
+zstyle ':completion:*' format '%F{8}--- %d ---%f'
+zstyle ':completion:*:*:*:*:corrections' format '%F{1}--- %d  (errors: %e) ---%f'
+zstyle ':completion:*:*:*:*:warnings' format '%F{1}󰦀 No matches found.%f'
 
 ### additional completion options ##############################################
 
