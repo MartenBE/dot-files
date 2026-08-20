@@ -1,7 +1,7 @@
 -- Colour scheme that follows the system light/dark appearance.
 -- wezterm does re-evaluate the config when the appearance changes, but the new
 -- `colors` only reach *newly created* windows; already-open ones keep their old
--- palette. Pushing the palette per window via `set_config_overrides` on 
+-- palette. Pushing the palette per window via `set_config_overrides` on
 -- `window-config-reloaded` is what makes existing windows follow along.
 
 local wezterm = require("wezterm")
@@ -140,11 +140,13 @@ local SCHEMES = {
 			},
 
 			indexed = {
-                -- Indexes guessed according to color conversion script
+				-- We use an index that compares well to the original dark color scheme, as this is my default.
+				-- The light color scheme must use the same indices, otherwise the colors will be wrong when switching between light and dark.
+				-- Indices can be seen at https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit.
 				[174] = colors.dark.vscOrange,
-                [24] = colors.dark.vscUiBlue, -- Prompt a
-                [236] = colors.dark.vscTabOther, -- Prompt b
-                [235] = colors.dark.vscTabOutside, -- Prompt c
+				[24] = colors.dark.vscUiBlue, -- Prompt a
+				[236] = colors.dark.vscTabOther, -- Prompt b
+				[235] = colors.dark.vscTabOutside, -- Prompt c
 			},
 
 			-- When the IME, a dead key or a leader key are being processed and
@@ -152,32 +154,6 @@ local SCHEMES = {
 			-- composition, change the cursor to this color to give a visual cue
 			-- about the compose state.
 			compose_cursor = colors.dark.vscOrange,
-
-			-- TODO
-			-- -- Colors for copy_mode and quick_select
-			-- -- available since: 20220807-113146-c2fee766
-			-- -- In copy_mode, the color of the active text is:
-			-- -- 1. copy_mode_active_highlight_* if additional text was selected using the mouse
-			-- -- 2. selection_* otherwise
-			-- copy_mode_active_highlight_bg = { Color = "#000000" },
-			-- -- use `AnsiColor` to specify one of the ansi color palette values
-			-- -- (index 0-15) using one of the names "Black", "Maroon", "Green",
-			-- --  "Olive", "Navy", "Purple", "Teal", "Silver", "Grey", "Red", "Lime",
-			-- -- "Yellow", "Blue", "Fuchsia", "Aqua" or "White".
-			-- copy_mode_active_highlight_fg = { AnsiColor = "Black" },
-			-- copy_mode_inactive_highlight_bg = { Color = "#52ad70" },
-			-- copy_mode_inactive_highlight_fg = { AnsiColor = "White" },
-			--
-			-- quick_select_label_bg = { Color = "peru" },
-			-- quick_select_label_fg = { Color = "#ffffff" },
-			-- quick_select_match_bg = { AnsiColor = "Navy" },
-			-- quick_select_match_fg = { Color = "#ffffff" },
-			--
-			-- input_selector_label_bg = { AnsiColor = "Black" }, -- (*Since: Nightly Builds Only*)
-			-- input_selector_label_fg = { Color = "#ffffff" }, -- (*Since: Nightly Builds Only*)
-			--
-			-- launcher_label_bg = { AnsiColor = "Black" }, -- (*Since: Nightly Builds Only*)
-			-- launcher_label_fg = { Color = "#ffffff" }, -- (*Since: Nightly Builds Only*)
 
 			tab_bar = {
 				background = colors.dark.vscTabOutside,
@@ -241,9 +217,9 @@ local SCHEMES = {
 
 			indexed = {
 				[174] = colors.light.vscOrange,
-                [24] = colors.light.vscUiBlue,
-                [236] = colors.light.vscTabOther,
-                [235] = colors.light.vscTabOutside,
+				[24] = colors.light.vscUiBlue,
+				[236] = colors.light.vscTabOther,
+				[235] = colors.light.vscTabOutside,
 			},
 
 			compose_cursor = colors.light.vscOrange,
@@ -298,15 +274,15 @@ function M.apply_to_config(config)
 	config.colors = scheme.colors
 
 	-- Necessary because the new `colors` only reach newly created windows;
-    -- already-open ones keep their old palette. (The tab bar escapes this 
-    -- because it isn't painted from the pane palette). This makes existing
-    -- windows follow along.
+	-- already-open ones keep their old palette. (The tab bar escapes this
+	-- because it isn't painted from the pane palette). This makes existing
+	-- windows follow along.
 	wezterm.on("window-config-reloaded", function(window)
 		local overrides = window:get_config_overrides() or {}
 		local s = scheme_for_appearance(window:get_appearance())
 
 		if overrides.colors == nil or overrides.colors.background ~= s.colors.background then
-            overrides.colors = s.colors
+			overrides.colors = s.colors
 			window:set_config_overrides(overrides)
 		end
 	end)

@@ -35,7 +35,7 @@ ZSH_HIGHLIGHT_STYLES[command]="fg=11" # Commands.
 ZSH_HIGHLIGHT_STYLES[comment]="fg=2" # Comments.
 ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=12" # Parameter expansion inside double quotes ($foo inside "").
 ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=4" # Double-hyphen options (--option).
-ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=16" # Double-quoted arguments ("foo").
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=174" # Double-quoted arguments ("foo").
 ZSH_HIGHLIGHT_STYLES[function]="fg=11" # Functions.
 ZSH_HIGHLIGHT_STYLES[globbing]="fg=4" # Globbing expressions (*.txt).
 ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=4,underline" # Prefixes of existing filenames.
@@ -44,7 +44,7 @@ ZSH_HIGHLIGHT_STYLES[precommand]="fg=11" # Precommand modifiers (e.g., noglob, b
 ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=13" # Process substitution delimiters (<( and )).
 ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=13" # Shell reserved words (if, for).
 ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=4" # Single-hyphen options (-o).
-ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=16" # Single-quoted arguments ('foo').
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=174" # Single-quoted arguments ('foo').
 ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=1" # Everything else.
 
 # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
