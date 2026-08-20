@@ -18,7 +18,36 @@
 # 14 bright cyan
 # 15 bright white
 
-# for c in {0..15}; do print -Pn "%F{$c}▉ $c%f "; done; print
+### ls colors ##################################################################
+
+# dircolors --print-ls-colors
+
+DIRCOLORS_FILE="${HOME}/.dircolors"
+
+if [ -r "${DIRCOLORS_FILE}" ] && command -v dircolors &> /dev/null
+then
+    eval "$(dircolors -b "${DIRCOLORS_FILE}")"
+else
+    eval "$(dircolors -b)"   # fall back to the built-in database
+fi
+
+# # Make folders darker on GUI, but keep the default in ctrl-alt-f1 terminal.
+# if [ -n "${DISPLAY}" ]; then
+#     export LS_COLORS="${LS_COLORS}di=34:"
+# fi
+
+### completion #################################################################
+
+if [ -n "${LS_COLORS}" ]
+then
+    zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+fi
+
+zstyle ':completion:*' format '%F{8}--- %d ---%f'
+zstyle ':completion:*:*:*:*:corrections' format '%F{1}--- %d  (errors: %e) ---%f'
+zstyle ':completion:*:*:*:*:warnings' format '%F{1}󰦀 No matches found.%f'
+
+### highlighting ###############################################################
 
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main regexp)
 

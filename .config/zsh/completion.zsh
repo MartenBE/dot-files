@@ -68,17 +68,6 @@ bindkey -M menuselect '^E' send-break
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path "${XDG_CACHE_HOME}/zsh/.zcompcache"
 
-### colors #####################################################################
-
-if [ -n "${LS_COLORS}" ]
-then
-    zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-fi
-
-zstyle ':completion:*' format '%F{8}--- %d ---%f'
-zstyle ':completion:*:*:*:*:corrections' format '%F{1}--- %d  (errors: %e) ---%f'
-zstyle ':completion:*:*:*:*:warnings' format '%F{1}󰦀 No matches found.%f'
-
 ### additional completion options ##############################################
 
 # Group entries in completion menu. Without this style, all the group descriptions will be at the top and the matches at the bottom.

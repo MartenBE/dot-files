@@ -1,29 +1,82 @@
 #!/usr/bin/env bash
 
-# https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/tools/screenshotTable.sh
-# This file echoes a bunch of color codes to the
-# terminal to demonstrate what's available.  Each
-# line is the color code of one forground color,
-# out of 17 (default + 16 escapes), followed by a
-# test use of that color on all nine background
-# colors (default + 8 escapes).
-#
-# Copied from http://tldp.org/HOWTO/Bash-Prompt-HOWTO/x329.html
+set -u
 
-T='gYw' # The test text
+readonly SAMPLE='gYw' # test text shown inside each cell
+readonly RESET=$'\033[0m'
 
-printf "\n         def     40m     41m     42m     43m     44m     45m     46m     47m\n"
-printf "\n         def    black    red    green  yellow   blue   magenta  cyan    white\n"
+# ---------------------------------------------------------------------------
+# The 16 palette colours, as two rows of eight (normal, then bright).
+# ---------------------------------------------------------------------------
 
-for FGs in '    m' '   1m' '  30m' '1;30m' '  31m' '1;31m' '  32m' \
-    '1;32m' '  33m' '1;33m' '  34m' '1;34m' '  35m' '1;35m' \
-    '  36m' '1;36m' '  37m' '1;37m'; do
-    FG=${FGs// /}
-    printf " $FGs \033[$FG  $T  "
+print_palette() {
+    local row start colour
 
-    for BG in 40m 41m 42m 43m 44m 45m 46m 47m; do
-        printf "$EINS \033[$FG\033[$BG  $T  \033[0m"
+    for row in 0 1; do
+        start=$((row * 8))
+        for ((colour = start; colour < start + 8; colour++)); do
+            printf '  \033[38;5;%dm███ %2d%s' "${colour}" "${colour}" "${RESET}"
+        done
+        echo
+    done
+}
+
+# ---------------------------------------------------------------------------
+# Foreground codes down the side: default, bold, then 30-37 plain and bold.
+# ---------------------------------------------------------------------------
+
+foreground_codes() {
+    local colour
+
+    printf '%s\n' '' '1'
+    for colour in {30..37}; do
+        printf '%s\n' "${colour}" "1;${colour}"
+    done
+}
+
+print_header() {
+    local background
+    local -r names=(black red green yellow blue magenta cyan white)
+
+    printf '%12s  ' 'def'
+    for background in {40..47}; do
+        printf '%10s' "${background}m"
     done
     echo
-done
-echo
+
+    printf '%14s' ' '
+    for name in "${names[@]}"; do
+        printf '%10s' "${name}"
+    done
+    echo
+}
+
+print_table() {
+    local foreground background
+
+    print_header
+
+    while IFS= read -r foreground; do
+        # Row label, e.g. "1;31m" — right-aligned so the codes line up.
+        printf ' %5s ' "${foreground}m"
+
+        # First column: this foreground on the default background.
+        printf '\033[%sm  %s  %s' "${foreground}" "${SAMPLE}" "${RESET}"
+
+        # Then the same foreground over each background in turn.
+        for background in {40..47}; do
+            printf ' \033[%sm\033[%dm   %s   %s' \
+                "${foreground}" "${background}" "${SAMPLE}" "${RESET}"
+        done
+        echo
+    done < <(foreground_codes)
+}
+
+main() {
+    echo
+    print_palette
+    echo
+    print_table
+}
+
+main "$@"

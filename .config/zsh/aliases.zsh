@@ -2,6 +2,7 @@
 
 alias ..='up'
 alias clean='~/.nixos/scripts/clean.sh'
+alias colors='~/.config/zsh/color-test.sh'
 alias dd='dd status=progress'
 alias df='duf --hide special --hide-mp /nix/store'
 alias disks='ls -l /dev/disk/by-id'

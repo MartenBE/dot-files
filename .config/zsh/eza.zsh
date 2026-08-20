@@ -1,5 +1,7 @@
 #!/usr/bin/env zsh
 
+# dircolors --print-ls-colors
+
 # https://the.exa.website/docs/colour-themes
 # https://github.com/eza-community/eza/blob/main/man/eza_colors.5.md
 # https://en.wikipedia.org/wiki/ANSI_escape_code
