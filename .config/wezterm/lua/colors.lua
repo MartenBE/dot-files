@@ -215,13 +215,6 @@ local SCHEMES = {
 				"#ffffff", -- 15 bright white
 			},
 
-			indexed = {
-				[174] = colors.light.vscOrange,
-				[24] = colors.light.vscUiBlue,
-				[236] = colors.light.vscTabOther,
-				[235] = colors.light.vscTabOutside,
-			},
-
 			compose_cursor = colors.light.vscOrange,
 
 			tab_bar = {

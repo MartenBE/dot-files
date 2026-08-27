@@ -14,7 +14,7 @@ $time\
 $username\
 $localip\
 $hostname\
-[ ](fg:prev_bg bg:b_color)\
+[ ](fg:prev_bg bg:b_color_background)\
 $git_branch\
 $git_state\
 $git_status\
@@ -22,7 +22,7 @@ $git_metrics\
 $direnv\
 $nix_shell\
 $python\
-[ ](fg:prev_bg bg:c_color)\
+[ ](fg:prev_bg bg:c_color_background)\
 $directory\
 $status\
 [](fg:prev_bg bg:none)\
@@ -37,37 +37,38 @@ continuation_prompt = "[ ... ](fg:foreground bg:a_color)[](fg:a_color) "
 
 ################################################################################
 
-palette = "vscode"
+palette = "vscode-dark"
 
-#  0 black
-#  1 red
-#  2 green
-#  3 yellow (orange)
-#  4 blue
-#  5 magenta
-#  6 cyan
-#  7 white (lightgrey)
-#  --- The colors below are only addressable using their number
-#  8 bright black (gray)
-#  9 bright red
-# 10 bright green
-# 11 bright yellow
-# 12 bright blue
-# 13 bright magenta
-# 14 bright cyan
-# 15 bright white
+# Based on https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua .
+# TODO: https://github.com/starship/starship/issues/6991
 
-[palettes.vscode]
-a_color = "24"
-b_color = "236"
-c_color = "235"
-error = "1"
-foreground = "7"
-git_added = "2"
-git_deleted = "1"
-git_modified = "11"
-hint = "8"
-warning = "11"
+[palettes.vscode-light]
+a_color_background = "#084671" # vscUiBlue
+a_color_foreground = "#ffffff" # background
+b_color_background = "#cecece" # vscTabOther
+b_color_foreground = "#343434" # foreground
+c_color_background = "#e8e8e8" # vscTabOutside
+c_color_foreground = "#343434" # foreground
+error = "#ffa3a3" # vscDiffRedLight
+git_added = "#008000" # vscGreen
+git_deleted = "#ff0000" # vscRed
+git_modified = "#795e26" # vscYellow
+hint = "#868686" # vscSuggestion
+warning = "#795e26" # vscYellow
+
+[palettes.vscode-dark]
+a_color_background = "#084671" # vscUiBlue
+a_color_foreground = "#d4d4d4" # foreground
+b_color_background = "#2d2d2d" # vscTabOther
+b_color_foreground = "#d4d4d4" # foreground
+c_color_background = "#252526" # vscTabOutside
+c_color_foreground = "#d4d4d4" # foreground
+error = "#6f1313" # vscDiffRedLight
+git_added = "#6a9955" # vscGreen
+git_deleted = "#f44747" # vscRed
+git_modified = "#dcdcaa" # vscYellow
+hint = "#6a6a6a" # vscSuggestion
+warning = "#dcdcaa" # vscYellow
 
 ################################################################################
 
@@ -90,46 +91,46 @@ zsh_indicator=' zsh'
 xonsh_indicator=' xonsh'
 nu_indicator='nu'
 format = "[ $indicator ]($style)"
-style = "fg:foreground bg:a_color"
+style = "fg:a_color_foreground bg:a_color_background"
 
 [shlvl]
 disabled = false
 format = "[\\($symbol$shlvl\\) ]($style)"
 symbol = " "
-style = "fg:foreground bg:a_color"
+style = "fg:a_color_foreground bg:a_color_background"
 
 [time]
 disabled = false
 format = "[$time ]($style)"
-style = "fg:foreground bg:a_color"
+style = "fg:a_color_foreground bg:a_color_background"
 
 [username]
 disabled = false
 format = "[$user ]($style)"
 show_always = true
-style_user = "fg:foreground bg:a_color"
+style_user = "fg:a_color_foreground bg:a_color_background"
 
 [localip]
 disabled = true
 format = "[@$localipv4 ]($style)"
-style = "fg:foreground bg:a_color"
+style = "fg:a_color_foreground bg:a_color_background"
 ssh_only = false
 
 [hostname]
 disabled = false
 format = "[\\($ssh_symbol$hostname\\) ]($style)"
 ssh_symbol = "󰒃 󰌘 "
-style = "fg:warning bg:a_color"
+style = "fg:warning bg:a_color_background"
 
 [git_branch]
 disabled = false
 format = "[$symbol$branch(:$remote_branch) ]($style)"
-style = "fg:foreground bg:b_color"
+style = "fg:b_color_foreground bg:b_color_background"
 
 [git_state]
 disabled = false
 format = "[$state ($progress_current/$progress_total) ]($style)"
-style = "fg:warning bg:b_color"
+style = "fg:warning bg:b_color_background"
 
 [git_status]
 disabled = false
@@ -139,41 +140,41 @@ deleted = "-"
 diverged = "↕"
 format = "([\\($all_status$ahead_behind\\) ]($style))"
 modified = "~"
-style = "fg:git_modified bg:b_color"
+style = "fg:git_modified bg:b_color_background"
 renamed = "󱀱 "
 
 [git_metrics]
 disabled = false
 format = "([+$added ]($added_style))([-$deleted ]($deleted_style))"
-added_style = "fg:git_added bg:b_color"
-deleted_style = "fg:git_deleted bg:b_color"
+added_style = "fg:git_added bg:b_color_background"
+deleted_style = "fg:git_deleted bg:b_color_background"
 
 [direnv]
 disabled = true
 format = "[$symbol ]($style)"
 symbol = "direnv"
-style = "fg:foreground bg:b_color"
+style = "fg:b_color_foreground bg:b_color_background"
 
 [nix_shell]
 disabled = false
 format = "[$symbol$name ]($style)"
 symbol = "󱄅 "
-style = "fg:foreground bg:b_color"
+style = "fg:b_color_foreground bg:b_color_background"
 
 [python]
 disabled = false
 detect_extensions = []
 detect_files = []
 format = "[$symbolpy:$virtualenv:$version ]($style)"
-style = "fg:foreground bg:b_color"
+style = "fg:b_color_foreground bg:b_color_background"
 symbol = " "
 
 [directory]
 disabled = false
 format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
 read_only = " readonly"
-read_only_style = "fg:warning bg:c_color"
-style = "fg:foreground bg:c_color"
+read_only_style = "fg:warning bg:c_color_background"
+style = "fg:c_color_foreground bg:c_color_background"
 truncation_symbol = "... "
 truncate_to_repo = false
 
@@ -192,14 +193,14 @@ style = "fg:foreground bg:error"
 disabled = false
 symbol = "━" # U+2501
 # symbol = "─" # U+2500
-style = "fg:c_color bg:none"
+style = "fg:c_color_background bg:none"
 
 [line_break]
 disabled = false
 
 [character]
 disabled = false
-error_symbol = "[ ➜ ](fg:foreground bg:error)"
-success_symbol = "[ ➜ ](fg:foreground bg:a_color)"
-vimcmd_symbol = "[ NORMAL ➜ ](fg:foreground bg:a_color)"
+error_symbol = "[ ➜ ](fg:a_color_foreground bg:error)"
+success_symbol = "[ ➜ ](fg:a_color_foreground bg:a_color_background)"
+vimcmd_symbol = "[ NORMAL ➜ ](fg:a_color_foreground bg:a_color_background)"
 format = "[$symbol]($style)"

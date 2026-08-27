@@ -1,5 +1,9 @@
 #!/usr/bin/env zsh
 
+# Reload using following commands for a clean reload:
+#   `exec zsh`    # Replace current shell, re-reads .zshenv + .zshrc.
+#   `exec zsh -l` # Login shell, also re-reads .zprofile/.zlogin.
+
 # source "${HOME}/.config/zsh/motd.zsh"
 source "${HOME}/.config/zsh/env.zsh"
 source "${HOME}/.config/zsh/options.zsh"

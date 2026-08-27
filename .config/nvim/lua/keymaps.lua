@@ -54,13 +54,6 @@ vim.keymap.set("x", ">", ">gv", { desc = "Indent right and stay in visual mode" 
 -- This can also be done using `ciw <C-r>0` (e.g. to replace a word) in normal mode without this keymap, but this is more intuitive in visual mode.
 vim.keymap.set("x", "p", '"_dP', { desc = "Paste in visual mode without overwriting the default register" })
 
--- TODO: https://github.com/neovim/neovim/issues/38940
-vim.keymap.set("n", "<leader>r", function()
-    local session = vim.fn.stdpath("state") .. "/restart_session.vim"
-    vim.cmd("mksession! " .. vim.fn.fnameescape(session))
-    vim.cmd("restart source " .. vim.fn.fnameescape(session))
-end, { desc = "Restart Neovim" })
-
 -- Custom functions
 vim.keymap.set("n", "<leader>ir", "<cmd>InsertHorizontalRule<cr>", { desc = "Insert horizontal rule" })
 vim.keymap.set("n", "<leader>td", "<cmd>ToggleDiagnostics<cr>", { desc = "Toggle diagnostics" })

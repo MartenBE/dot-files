@@ -27,7 +27,6 @@ vim.diagnostic.config({
         format = diagnostic_format,
     },
 
-
     signs = {
         text = diagnostic_signs,
     },

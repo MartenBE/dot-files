@@ -12,3 +12,9 @@ fi
 
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml" # https://github.com/starship/starship/issues/896
 eval "$(starship init zsh)"
+
+if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
+    starship config palette vscode-light
+else
+    starship config palette vscode-dark
+fi
