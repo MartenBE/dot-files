@@ -33,7 +33,7 @@ $character\
 """
 
 add_newline = true
-continuation_prompt = "[ ... ](fg:foreground bg:a_color)[](fg:a_color) "
+continuation_prompt = "[ ... ](fg:a_color_foreground bg:prev_bg)[](fg:prev_bg) "
 
 ################################################################################
 
@@ -49,7 +49,8 @@ b_color_background = "#cecece" # vscTabOther
 b_color_foreground = "#343434" # foreground
 c_color_background = "#e8e8e8" # vscTabOutside
 c_color_foreground = "#343434" # foreground
-error = "#ffa3a3" # vscDiffRedLight
+error_background = "#ffa3a3" # vscDiffRedLight
+error_foreground = "#343434" # foreground
 git_added = "#008000" # vscGreen
 git_deleted = "#ff0000" # vscRed
 git_modified = "#795e26" # vscYellow
@@ -63,7 +64,8 @@ b_color_background = "#2d2d2d" # vscTabOther
 b_color_foreground = "#d4d4d4" # foreground
 c_color_background = "#252526" # vscTabOutside
 c_color_foreground = "#d4d4d4" # foreground
-error = "#6f1313" # vscDiffRedLight
+error_background = "#6f1313" # vscDiffRedLight
+error_foreground = "#d4d4d4" # foreground
 git_added = "#6a9955" # vscGreen
 git_deleted = "#f44747" # vscRed
 git_modified = "#dcdcaa" # vscYellow
@@ -180,14 +182,14 @@ truncate_to_repo = false
 
 [status]
 disabled = false
-format = "[](fg:prev_bg bg:error)[ \\($symbol$status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
+format = "[](fg:prev_bg bg:error_background)[ \\($symbol$status( sig:$signal_number:$signal_name)( $common_meaning)\\) ]($style)"
 map_symbol = true
 not_executable_symbol = " "
 not_found_symbol = "󰦀 "
 sigint_symbol = " "
 signal_symbol = "󱐋 "
 symbol = " "
-style = "fg:foreground bg:error"
+style = "fg:error_foreground bg:error_background"
 
 [fill]
 disabled = false
@@ -200,7 +202,7 @@ disabled = false
 
 [character]
 disabled = false
-error_symbol = "[ ➜ ](fg:a_color_foreground bg:error)"
+error_symbol = "[ ➜ ](fg:error_foreground bg:error_background)"
 success_symbol = "[ ➜ ](fg:a_color_foreground bg:a_color_background)"
 vimcmd_symbol = "[ NORMAL ➜ ](fg:a_color_foreground bg:a_color_background)"
 format = "[$symbol]($style)"

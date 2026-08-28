@@ -139,16 +139,6 @@ local SCHEMES = {
 				"#ffffff", -- 15 bright white
 			},
 
-			indexed = {
-				-- We use an index that compares well to the original dark color scheme, as this is my default.
-				-- The light color scheme must use the same indices, otherwise the colors will be wrong when switching between light and dark.
-				-- Indices can be seen at https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit.
-				[174] = colors.dark.vscOrange,
-				[24] = colors.dark.vscUiBlue, -- Prompt a
-				[236] = colors.dark.vscTabOther, -- Prompt b
-				[235] = colors.dark.vscTabOutside, -- Prompt c
-			},
-
 			-- When the IME, a dead key or a leader key are being processed and
 			-- are effectively holding input pending the result of input
 			-- composition, change the cursor to this color to give a visual cue
@@ -270,7 +260,7 @@ function M.apply_to_config(config)
 	-- already-open ones keep their old palette. (The tab bar escapes this
 	-- because it isn't painted from the pane palette). This makes existing
 	-- windows follow along.
-	wezterm.on("window-config-reloaded", function(window)
+	wezterm.on("window-config-reloaded", function(window, pane)
 		local overrides = window:get_config_overrides() or {}
 		local s = scheme_for_appearance(window:get_appearance())
 
