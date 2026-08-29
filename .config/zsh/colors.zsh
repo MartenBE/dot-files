@@ -41,6 +41,11 @@ DARK_VSC_LEFT_MID="#373737"
 
 DARK_VSC_UI_BLUE="#084671"
 
+# https://github.com/sharkdp/bat/commit/25083232640dfe06334c929cb16333a9bd873195
+# Mentioned here for reference, so it is easily found when I want to customize
+# the colors of other tools as well to match.
+# BAT_GRID_COLOR="#444444"
+
 ### light ######################################################################
 
 LIGHT_VSC_FRONT="#343434"
@@ -215,7 +220,7 @@ update_starship_color_theme() {
 
 ### logic ######################################################################
 
-typeset -gx TERMINAL_COLOR_THEME
+typeset -g TERMINAL_COLOR_THEME
 
 read_system_color_theme() {
     local raw
