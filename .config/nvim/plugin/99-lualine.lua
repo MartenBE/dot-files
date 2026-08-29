@@ -203,7 +203,10 @@ require("lualine").setup({
                 end,
                 fmt = shorthand_below_width(DEFAULT_MIN_WIN_WIDTH, FORMATTER_SYMBOLS.label),
             },
-            { "filetype" },
+            {
+                "filetype",
+                colored = false,
+            },
             {
                 "encoding",
                 show_bomb = true,
