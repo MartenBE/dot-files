@@ -89,7 +89,7 @@ if [ -r "${DIRCOLORS_FILE}" ] && command -v dircolors &> /dev/null
 then
     eval "$(dircolors -b "${DIRCOLORS_FILE}")"
 else
-    eval "$(dircolors -b)"   # fall back to the built-in database
+    eval "$(dircolors -b)" # Fall back to the built-in database.
 fi
 
 # # Make folders darker on GUI, but keep the default in ctrl-alt-f1 terminal.
@@ -114,122 +114,155 @@ completion_color_format() {
     reply=("%{${esc_start}%}${text}%{${esc_end}%}")
 }
 
-
-if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
-    zstyle -e ':completion:*' format 'completion_color_format "${LIGHT_VSC_SUGGESTION}" "--- %d ---"'
-    zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${LIGHT_VSC_RED}" "--- %d  (errors: %e) ---"'
-    zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${LIGHT_VSC_RED}" "󰦀 No matches found."'
-else
-    zstyle -e ':completion:*' format 'completion_color_format "${DARK_VSC_SUGGESTION}" "--- %d ---"'
-    zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${DARK_VSC_RED}" "--- %d  (errors: %e) ---"'
-    zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${DARK_VSC_RED}" "󰦀 No matches found."'
-fi
+update_completion_color_theme() {
+    if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
+        zstyle -e ':completion:*' format 'completion_color_format "${LIGHT_VSC_SUGGESTION}" "--- %d ---"'
+        zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${LIGHT_VSC_RED}" "--- %d  (errors: %e) ---"'
+        zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${LIGHT_VSC_RED}" "󰦀 No matches found."'
+    else
+        zstyle -e ':completion:*' format 'completion_color_format "${DARK_VSC_SUGGESTION}" "--- %d ---"'
+        zstyle -e ':completion:*:*:*:*:corrections' format 'completion_color_format "${DARK_VSC_RED}" "--- %d  (errors: %e) ---"'
+        zstyle -e ':completion:*:*:*:*:warnings' format 'completion_color_format "${DARK_VSC_RED}" "󰦀 No matches found."'
+    fi
+}
 
 ### highlighting ###############################################################
 
+typeset -gA ZSH_HIGHLIGHT_STYLES
+typeset -gA ZSH_HIGHLIGHT_REGEXP
+
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main regexp)
 
-# https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
-typeset -gA ZSH_HIGHLIGHT_STYLES
-ZSH_HIGHLIGHT_STYLES[alias]="fg=11" # Aliases.
-ZSH_HIGHLIGHT_STYLES[arg0]="fg=11" # A command word other than one of those enumerated above (other than a command, precommand, alias, function, or shell builtin command)..
-ZSH_HIGHLIGHT_STYLES[assign]="fg=12" # Assign - parameter assignments (x=foo and x=( )).
-ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=3" #  Backslash escape sequences inside double-quoted arguments (\" in "foo\"bar").
-ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=13" # Backtick command substitution delimiters (`).
-ZSH_HIGHLIGHT_STYLES[builtin]="fg=11" # Shell builtin commands (shift, pwd, zstyle).
-ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=13" # Command substitution delimiters ($( and )).
-ZSH_HIGHLIGHT_STYLES[command]="fg=11" # Commands.
-ZSH_HIGHLIGHT_STYLES[comment]="fg=2" # Comments.
-ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=12" # Parameter expansion inside double quotes ($foo inside "").
-ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=4" # Double-hyphen options (--option).
-ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=174" # Double-quoted arguments ("foo").
-ZSH_HIGHLIGHT_STYLES[function]="fg=11" # Functions.
-ZSH_HIGHLIGHT_STYLES[globbing]="fg=4" # Globbing expressions (*.txt).
-ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=4,underline" # Prefixes of existing filenames.
-ZSH_HIGHLIGHT_STYLES[path]="fg=4" # Existing filenames.
-ZSH_HIGHLIGHT_STYLES[precommand]="fg=11" # Precommand modifiers (e.g., noglob, builtin).
-ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=13" # Process substitution delimiters (<( and )).
-ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=13" # Shell reserved words (if, for).
-ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=4" # Single-hyphen options (-o).
-ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=174" # Single-quoted arguments ('foo').
-ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=1" # Everything else.
+update_syntax_highlighting_color_theme() {
+    if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
+        # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
+        ZSH_HIGHLIGHT_STYLES[alias]="fg=${LIGHT_VSC_YELLOW}" # Aliases.
+        ZSH_HIGHLIGHT_STYLES[arg0]="fg=${LIGHT_VSC_LIGHT_GREEN}" # A command word other than one of those enumerated above (other than a command, precommand, alias, function, or shell builtin command)..
+        ZSH_HIGHLIGHT_STYLES[assign]="fg=${LIGHT_VSC_LIGHT_BLUE}" # Assign - parameter assignments (x=foo and x=( )).
+        ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=${LIGHT_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside dollar-quoted arguments (\x in $'\x48').
+        ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=${LIGHT_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside double-quoted arguments (\" in "foo\"bar").
+        ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=${LIGHT_VSC_PINK}" # Backtick command substitution delimiters (`).
+        ZSH_HIGHLIGHT_STYLES[builtin]="fg=${LIGHT_VSC_YELLOW}" # Shell builtin commands (shift, pwd, zstyle).
+        ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${LIGHT_VSC_PINK}" # Command substitution delimiters ($( and )).
+        ZSH_HIGHLIGHT_STYLES[command]="fg=${LIGHT_VSC_YELLOW}" # Commands.
+        ZSH_HIGHLIGHT_STYLES[comment]="fg=${LIGHT_VSC_GREEN}" # Comments.
+        ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${LIGHT_VSC_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
+        ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${LIGHT_VSC_BLUE}" # Double-hyphen options (--option).
+        ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${LIGHT_VSC_ORANGE}" # Double-quoted arguments ("foo").
+        ZSH_HIGHLIGHT_STYLES[function]="fg=${LIGHT_VSC_YELLOW}" # Functions.
+        ZSH_HIGHLIGHT_STYLES[globbing]="fg=${LIGHT_VSC_BLUE}" # Globbing expressions (*.txt).
+        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${LIGHT_VSC_BLUE},underline" # Prefixes of existing filenames.
+        ZSH_HIGHLIGHT_STYLES[path]="fg=${LIGHT_VSC_BLUE}" # Existing filenames.
+        ZSH_HIGHLIGHT_STYLES[precommand]="fg=${LIGHT_VSC_YELLOW}" # Precommand modifiers (e.g., noglob, builtin).
+        ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${LIGHT_VSC_PINK}" # Process substitution delimiters (<( and )).
+        ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${LIGHT_VSC_PINK}" # Shell reserved words (if, for).
+        ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=${LIGHT_VSC_BLUE}" # Single-hyphen options (-o).
+        ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${LIGHT_VSC_ORANGE}" # Single-quoted arguments ('foo').
+        ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${LIGHT_VSC_RED}" # Everything else.
 
-# https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
-typeset -gA ZSH_HIGHLIGHT_REGEXP
-# Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes).
-ZSH_HIGHLIGHT_REGEXP+=('\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=12")
+        # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
+        ZSH_HIGHLIGHT_REGEXP=(
+            '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${LIGHT_VSC_BLUE}" # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
+        )
 
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
+        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${LIGHT_VSC_SUGGESTION}"
+    else
+        # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
+        ZSH_HIGHLIGHT_STYLES[alias]="fg=${DARK_VSC_YELLOW}" # Aliases.
+        ZSH_HIGHLIGHT_STYLES[arg0]="fg=${DARK_VSC_LIGHT_GREEN}" # A command word other than one of those enumerated above (other than a command, precommand, alias, function, or shell builtin command)..
+        ZSH_HIGHLIGHT_STYLES[assign]="fg=${DARK_VSC_LIGHT_BLUE}" # Assign - parameter assignments (x=foo and x=( )).
+        ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside dollar-quoted arguments (\x in $'\x48').
+        ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside double-quoted arguments (\" in "foo\"bar").
+        ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=${DARK_VSC_PINK}" # Backtick command substitution delimiters (`).
+        ZSH_HIGHLIGHT_STYLES[builtin]="fg=${DARK_VSC_YELLOW}" # Shell builtin commands (shift, pwd, zstyle).
+        ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${DARK_VSC_PINK}" # Command substitution delimiters ($( and )).
+        ZSH_HIGHLIGHT_STYLES[command]="fg=${DARK_VSC_YELLOW}" # Commands.
+        ZSH_HIGHLIGHT_STYLES[comment]="fg=${DARK_VSC_GREEN}" # Comments.
+        ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${DARK_VSC_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
+        ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${DARK_VSC_BLUE}" # Double-hyphen options (--option).
+        ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${DARK_VSC_ORANGE}" # Double-quoted arguments ("foo").
+        ZSH_HIGHLIGHT_STYLES[function]="fg=${DARK_VSC_YELLOW}" # Functions.
+        ZSH_HIGHLIGHT_STYLES[globbing]="fg=${DARK_VSC_BLUE}" # Globbing expressions (*.txt).
+        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${DARK_VSC_BLUE},underline" # Prefixes of existing filenames.
+        ZSH_HIGHLIGHT_STYLES[path]="fg=${DARK_VSC_BLUE}" # Existing filenames.
+        ZSH_HIGHLIGHT_STYLES[precommand]="fg=${DARK_VSC_YELLOW}" # Precommand modifiers (e.g., noglob, builtin).
+        ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${DARK_VSC_PINK}" # Process substitution delimiters (<( and )).
+        ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${DARK_VSC_PINK}" # Shell reserved words (if, for).
+        ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=${DARK_VSC_BLUE}" # Single-hyphen options (-o).
+        ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${DARK_VSC_ORANGE}" # Single-quoted arguments ('foo').
+        ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${DARK_VSC_RED}" # Everything else.
 
+        # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
+        ZSH_HIGHLIGHT_REGEXP=(
+            '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${DARK_VSC_BLUE}" # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
+        )
 
-typeset -gA ZSH_HIGHLIGHT_STYLES
-typeset -gA ZSH_HIGHLIGHT_REGEXP
-
-if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
-    # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
-    ZSH_HIGHLIGHT_STYLES[alias]="fg=${LIGHT_VSC_YELLOW}" # Aliases.
-    ZSH_HIGHLIGHT_STYLES[arg0]="fg=${LIGHT_VSC_LIGHT_GREEN}" # A command word other than one of those enumerated above (other than a command, precommand, alias, function, or shell builtin command)..
-    ZSH_HIGHLIGHT_STYLES[assign]="fg=${LIGHT_VSC_LIGHTBLUE}" # Assign - parameter assignments (x=foo and x=( )).
-    ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=${LIGHT_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside dollar-quoted arguments (\x in $'\x48').
-    ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=${LIGHT_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside double-quoted arguments (\" in "foo\"bar").
-    ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=${LIGHT_VSC_PINK}" # Backtick command substitution delimiters (`).
-    ZSH_HIGHLIGHT_STYLES[builtin]="fg=${LIGHT_VSC_YELLOW}" # Shell builtin commands (shift, pwd, zstyle).
-    ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${LIGHT_VSC_PINK}" # Command substitution delimiters ($( and )).
-    ZSH_HIGHLIGHT_STYLES[command]="fg=${LIGHT_VSC_YELLOW}" # Commands.
-    ZSH_HIGHLIGHT_STYLES[comment]="fg=${LIGHT_VSC_GREEN}" # Comments.
-    ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${LIGHT_VSC_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
-    ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${LIGHT_VSC_BLUE}" # Double-hyphen options (--option).
-    ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${LIGHT_VSC_ORANGE}" # Double-quoted arguments ("foo").
-    ZSH_HIGHLIGHT_STYLES[function]="fg=${LIGHT_VSC_YELLOW}" # Functions.
-    ZSH_HIGHLIGHT_STYLES[globbing]="fg=${LIGHT_VSC_BLUE}" # Globbing expressions (*.txt).
-    ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${LIGHT_VSC_BLUE},underline" # Prefixes of existing filenames.
-    ZSH_HIGHLIGHT_STYLES[path]="fg=${LIGHT_VSC_BLUE}" # Existing filenames.
-    ZSH_HIGHLIGHT_STYLES[precommand]="fg=${LIGHT_VSC_YELLOW}" # Precommand modifiers (e.g., noglob, builtin).
-    ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${LIGHT_VSC_PINK}" # Process substitution delimiters (<( and )).
-    ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${LIGHT_VSC_PINK}" # Shell reserved words (if, for).
-    ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=${LIGHT_VSC_BLUE}" # Single-hyphen options (-o).
-    ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${LIGHT_VSC_ORANGE}" # Single-quoted arguments ('foo').
-    ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${LIGHT_VSC_RED}" # Everything else.
-
-    # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
-    ZSH_HIGHLIGHT_REGEXP=(
-        '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${LIGHT_VSC_BLUE}" # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
-    )
-
-    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${LIGHT_VSC_SUGGESTION}"
-else
-    # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
-    ZSH_HIGHLIGHT_STYLES[alias]="fg=${DARK_VSC_YELLOW}" # Aliases.
-    ZSH_HIGHLIGHT_STYLES[arg0]="fg=${DARK_VSC_LIGHT_GREEN}" # A command word other than one of those enumerated above (other than a command, precommand, alias, function, or shell builtin command)..
-    ZSH_HIGHLIGHT_STYLES[assign]="fg=${DARK_VSC_LIGHTBLUE}" # Assign - parameter assignments (x=foo and x=( )).
-    ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside dollar-quoted arguments (\x in $'\x48').
-    ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside double-quoted arguments (\" in "foo\"bar").
-    ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=${DARK_VSC_PINK}" # Backtick command substitution delimiters (`).
-    ZSH_HIGHLIGHT_STYLES[builtin]="fg=${DARK_VSC_YELLOW}" # Shell builtin commands (shift, pwd, zstyle).
-    ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${DARK_VSC_PINK}" # Command substitution delimiters ($( and )).
-    ZSH_HIGHLIGHT_STYLES[command]="fg=${DARK_VSC_YELLOW}" # Commands.
-    ZSH_HIGHLIGHT_STYLES[comment]="fg=${DARK_VSC_GREEN}" # Comments.
-    ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${DARK_VSC_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
-    ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${DARK_VSC_BLUE}" # Double-hyphen options (--option).
-    ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${DARK_VSC_ORANGE}" # Double-quoted arguments ("foo").
-    ZSH_HIGHLIGHT_STYLES[function]="fg=${DARK_VSC_YELLOW}" # Functions.
-    ZSH_HIGHLIGHT_STYLES[globbing]="fg=${DARK_VSC_BLUE}" # Globbing expressions (*.txt).
-    ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${DARK_VSC_BLUE},underline" # Prefixes of existing filenames.
-    ZSH_HIGHLIGHT_STYLES[path]="fg=${DARK_VSC_BLUE}" # Existing filenames.
-    ZSH_HIGHLIGHT_STYLES[precommand]="fg=${DARK_VSC_YELLOW}" # Precommand modifiers (e.g., noglob, builtin).
-    ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${DARK_VSC_PINK}" # Process substitution delimiters (<( and )).
-    ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${DARK_VSC_PINK}" # Shell reserved words (if, for).
-    ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=${DARK_VSC_BLUE}" # Single-hyphen options (-o).
-    ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${DARK_VSC_ORANGE}" # Single-quoted arguments ('foo').
-    ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${DARK_VSC_RED}" # Everything else.
-
-    # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
-    ZSH_HIGHLIGHT_REGEXP=(
-        '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${DARK_VSC_BLUE}" # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
-    )
-
-    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${DARK_VSC_SUGGESTION}"
-fi
+        ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${DARK_VSC_SUGGESTION}"
+    fi
+}
 
 # for k in ${(k)ZSH_HIGHLIGHT_STYLES}; do print "$k -> $ZSH_HIGHLIGHT_STYLES[$k]"; done | sort
 
+### starship ###################################################################
+
+update_starship_color_theme() {
+    if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
+        starship config palette vscode-light
+    else
+        starship config palette vscode-dark
+    fi
+}
+
+### logic ######################################################################
+
+typeset -gx TERMINAL_COLOR_THEME
+
+read_system_color_theme() {
+    local raw
+
+    raw=$(gdbus call --session \
+        --dest org.freedesktop.portal.Desktop \
+        --object-path /org/freedesktop/portal/desktop \
+        --method org.freedesktop.portal.Settings.ReadOne \
+            org.freedesktop.appearance color-scheme \
+        2>/dev/null) || return 1
+
+    if [[ -z "${raw}" ]]; then
+        return
+    fi
+
+
+    if [[ "${raw}" =~ 'uint32 ([0-9]+)' ]]; then
+        raw=$match[1]
+    else
+        return
+    fi
+
+    case "${raw}" in
+        2) print -r -- "light" ;;
+        *) print -r -- "dark" ;;   # 1 = dark, 0 = no preference.
+    esac
+}
+
+update_terminal_color_theme() {
+    local detected_theme
+
+    detected_theme=$(read_system_color_theme)
+
+    if [[ -z "${detected_theme}" ]]; then
+            return
+    fi
+
+    if [[ "${TERMINAL_COLOR_THEME}" == "${detected_theme}" ]]; then
+        return
+    fi
+
+    TERMINAL_COLOR_THEME="${detected_theme}"
+
+    update_completion_color_theme
+    update_syntax_highlighting_color_theme
+    update_starship_color_theme
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd update_terminal_color_theme
