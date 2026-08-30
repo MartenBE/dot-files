@@ -1,8 +1,16 @@
 
-# You can always call this with `vim $(bat --config-file)`
+# You can always call this with `vi $(bat --config-file)`
 
 # Run `bat --list-themes` for a list of all available themes.
---theme="Visual Studio Dark+"
+# We had to add themes manually because of https://github.com/sharkdp/bat/issues/2986
+# Original (Dark only): https://github.com/vidann1/visual-studio-dark-plus.git
+# Light and Dark themes: https://github.com/vbasky/sublime-vscode-plus/tree/238f6558f65b5074b0ce55db783718968fe30ec3
+# --theme="Visual Studio Dark+"
+# Don't forget to run `bat cache --build` after adding new themes to the
+# `~/.config/bat/themes` folder.
+
+--theme-dark="Dark+"
+--theme-light="Light+"
 
 # Uncomment the following line to disable automatic paging:
 #--paging=never

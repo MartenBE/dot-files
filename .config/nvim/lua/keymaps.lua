@@ -31,6 +31,7 @@ vim.keymap.set("n", "<leader>s", "<cmd>vsplit<cr>", { desc = "Split horizontal" 
 vim.keymap.set("n", "<leader>tl", "<cmd>set cursorcolumn!<cr>", { desc = "Toggle cursorcolumn" })
 vim.keymap.set("n", "<leader>ts", "<cmd>set list!<cr>", { desc = "Toggle view whitespace" })
 vim.keymap.set("n", "<leader>tw", "<cmd>set wrap!<cr>", { desc = "Toggle word wrap" })
+vim.keymap.set("n", "<leader>ts", "<cmd>set spell!<cr>", { desc = "Toggle spell check" })
 vim.keymap.set("n", "<leader>v", "<cmd>split<cr>", { desc = "Split vertical" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Goto previous search result and center cursor" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Goto next search result and center cursor" })

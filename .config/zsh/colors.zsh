@@ -245,7 +245,7 @@ read_system_color_theme() {
 
     case "${raw}" in
         2) print -r -- "light" ;;
-        *) print -r -- "dark" ;;   # 1 = dark, 0 = no preference.
+        *) print -r -- "dark" ;; # 1 = dark, 0 = no preference.
     esac
 }
 
