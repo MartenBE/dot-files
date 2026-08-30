@@ -220,54 +220,189 @@ update_starship_color_theme() {
 
 ### logic ######################################################################
 
-typeset -g TERMINAL_COLOR_THEME
+# on_theme_change() {
+#     local fd=$1
+#     local err=$2
+#     local line
 
-read_system_color_theme() {
-    local raw
+#     if [[ -n $err ]] || ! read -r -u $fd line; then
+#         zle -F $fd
+#         exec {fd} > &-
+#         terminal_color_theme_fd=0
+#         return
+#     fi
 
-    raw=$(gdbus call --session \
-        --dest org.freedesktop.portal.Desktop \
-        --object-path /org/freedesktop/portal/desktop \
-        --method org.freedesktop.portal.Settings.ReadOne \
-            org.freedesktop.appearance color-scheme \
-        2>/dev/null) || return 1
+#     if [[ $line == *"uint32 2"* ]]; then
+#         TERMINAL_COLOR_THEME="light"
+#     else
+#         TERMINAL_COLOR_THEME="dark"
+#     fi
 
-    if [[ -z "${raw}" ]]; then
-        return
-    fi
+#     # If a program can handle toggling between light/dark theme itself, let it
+#     # handle it themself. Otherwise, add a function here.
+#     update_completion_color_theme
+#     update_syntax_highlighting_color_theme
+#     update_starship_color_theme
 
+#     zle reset-prompt
+# }
 
-    if [[ "${raw}" =~ 'uint32 ([0-9]+)' ]]; then
-        raw=$match[1]
-    else
-        return
-    fi
+# start_theme_watch() {
+#     if (( terminal_color_theme_fd != 0 )); then
+#         return
+#     fi
 
-    case "${raw}" in
-        2) print -r -- "light" ;;
-        *) print -r -- "dark" ;; # 1 = dark, 0 = no preference.
-    esac
-}
+#     exec {terminal_color_theme_fd} < <(gdbus monitor --session \
+#         --dest org.freedesktop.portal.Desktop \
+#         --object-path /org/freedesktop/portal/desktop \
+#         | grep --line-buffered "org.freedesktop.appearance.*color-scheme")
 
-update_terminal_color_theme() {
-    local detected_theme
+#     zle -F $terminal_color_theme_fd on_theme_change
+# }
 
-    detected_theme=$(read_system_color_theme)
+# if ! command -v gdbus &> /dev/null; then
+#     echo "gdbus not found. Light/dark theme toggling disabled. Defaulting to dark."
+#     TERMINAL_COLOR_THEME="dark"
+# else
+#     TERMINAL_COLOR_THEME="dark"
 
-    if [[ -z "${detected_theme}" ]]; then
-            return
-    fi
+#     # Ask gdbus for the current setting, rather than waiting for the first switch.
+#     if gdbus call \
+#             --session \
+#             --dest org.freedesktop.portal.Desktop \
+#             --object-path /org/freedesktop/portal/desktop \
+#             --method org.freedesktop.portal.Settings.ReadOne org.freedesktop.appearance color-scheme \
+#             2>/dev/null \
+#             | grep --quiet "uint32 2"; then
+#         TERMINAL_COLOR_THEME="light"
+#     fi
 
-    if [[ "${TERMINAL_COLOR_THEME}" == "${detected_theme}" ]]; then
-        return
-    fi
+#     # Only reset this if it does not already hold a pipe number, so that re-sourcing
+#     # this file does not start a second monitor. Why -z and not != 0. On the very
+#     # first source the variable doesn't exist yet, and -z treats "unset" and "empty"
+#     # alike.
+#     if [[ -z $terminal_color_theme_fd ]]; then
+#         terminal_color_theme_fd=0
+#     fi
 
-    TERMINAL_COLOR_THEME="${detected_theme}"
+#     autoload -Uz add-zsh-hook
+#     add-zsh-hook precmd start_theme_watch
+# fi
+
+apply_color_theme() {
+    # If a program can handle toggling between light/dark theme itself, let it
+    # handle it themself. Otherwise, add a function here.
 
     update_completion_color_theme
     update_syntax_highlighting_color_theme
     update_starship_color_theme
 }
 
-autoload -Uz add-zsh-hook
-add-zsh-hook precmd update_terminal_color_theme
+on_theme_change() {
+    local fd=$1 
+    local reason=${2-} 
+    local line
+    local new_theme
+
+    # EOF or error: tear the watch down so the precmd hook can start a fresh one.
+    # Without this the fd stays registered forever, and on some zsh versions an
+    # fd sitting at EOF is permanently "readable", so this handler spins.
+    if [[ -n $reason ]] || ! read -r -u $fd line; then
+        zle -F $fd
+        exec {terminal_color_theme_fd}>&-
+        terminal_color_theme_fd=
+        terminal_color_theme_pid=
+        return
+    fi
+
+    # The portal also emits org.gnome.desktop.interface color-scheme as a string
+    # ('prefer-light'), which contains no "uint32 2" and would wrongly fall
+    # through to dark. Only the appearance namespace is authoritative here.
+    if [[ $line != *"org.freedesktop.appearance"*"color-scheme"* ]]; then
+        return
+    fi
+
+    if [[ $line == *"uint32 2"* ]]; then
+        new_theme="light"
+    else
+        new_theme="dark"
+    fi
+
+    if [[ $new_theme == "${TERMINAL_COLOR_THEME}" ]]; then
+        return
+    fi
+
+    TERMINAL_COLOR_THEME=$new_theme
+
+    apply_color_theme
+
+    zle reset-prompt
+}
+
+start_theme_watch() {
+    if [[ -n $terminal_color_theme_fd ]]; then
+        return
+    fi
+
+    # stdbuf: gdbus prints via glib's g_print, which is fully buffered when
+    # stdout is a pipe. exec: so $! is gdbus itself and stop_theme_watch can
+    # kill exactly the right process.
+    exec {terminal_color_theme_fd}< <(exec stdbuf -oL gdbus monitor --session \
+        --dest org.freedesktop.portal.Desktop \
+        --object-path /org/freedesktop/portal/desktop)
+
+    terminal_color_theme_pid=$!
+
+    zle -F $terminal_color_theme_fd on_theme_change
+}
+
+stop_theme_watch() {
+    # Otherwise every closed terminal leaves a gdbus behind.
+    if [[ -n $terminal_color_theme_pid ]]; then
+        kill $terminal_color_theme_pid 2>/dev/null
+    fi
+
+    if [[ -n $terminal_color_theme_fd ]]; then
+        exec {terminal_color_theme_fd}>&-
+    fi
+}
+
+if ! command -v gdbus &> /dev/null || ! command -v stdbuf &> /dev/null; then
+    if [[ -o interactive ]]; then
+        print -u2 "gdbus/stdbuf not found. Light/dark theme toggling disabled. Defaulting to dark."
+    fi
+
+    typeset -g TERMINAL_COLOR_THEME="dark"
+
+    apply_color_theme
+else
+    # Empty means "watch not running". The ${var-} form preserves any existing
+    # value, so re-sourcing this file does not start a second monitor.
+    typeset -g TERMINAL_COLOR_THEME="${TERMINAL_COLOR_THEME:-dark}"
+    typeset -g terminal_color_theme_fd="${terminal_color_theme_fd-}"
+    typeset -g terminal_color_theme_pid="${terminal_color_theme_pid-}"
+
+    # Ask gdbus for the current setting, rather than waiting for the first
+    # switch. Skipped when a watch is already live, since the cached value is
+    # then known-good. --timeout stops a wedged portal hanging shell startup.
+    if [[ -z $terminal_color_theme_fd ]]; then
+        if gdbus call \
+                --session \
+                --timeout 2 \
+                --dest org.freedesktop.portal.Desktop \
+                --object-path /org/freedesktop/portal/desktop \
+                --method org.freedesktop.portal.Settings.ReadOne org.freedesktop.appearance color-scheme \
+                2>/dev/null \
+                | grep --quiet "uint32 2"; then
+            TERMINAL_COLOR_THEME="light"
+        else
+            TERMINAL_COLOR_THEME="dark"
+        fi
+    fi
+
+    apply_color_theme
+
+    autoload -Uz add-zsh-hook
+    add-zsh-hook precmd start_theme_watch
+    add-zsh-hook zshexit stop_theme_watch
+fi
