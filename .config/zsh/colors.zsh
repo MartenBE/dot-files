@@ -153,7 +153,7 @@ update_syntax_highlighting_color_theme() {
         ZSH_HIGHLIGHT_STYLES[comment]="fg=${LIGHT_VSC_GREEN}" # Comments.
         ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${LIGHT_VSC_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
         ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${LIGHT_VSC_BLUE}" # Double-hyphen options (--option).
-        ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${LIGHT_VSC_ORANGE}" # Double-quoted arguments ("foo").
+        ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${LIGHT_VSC_LIGHT_RED}" # Double-quoted arguments ("foo").
         ZSH_HIGHLIGHT_STYLES[function]="fg=${LIGHT_VSC_YELLOW}" # Functions.
         ZSH_HIGHLIGHT_STYLES[globbing]="fg=${LIGHT_VSC_BLUE}" # Globbing expressions (*.txt).
         ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${LIGHT_VSC_BLUE},underline" # Prefixes of existing filenames.
@@ -162,7 +162,7 @@ update_syntax_highlighting_color_theme() {
         ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${LIGHT_VSC_PINK}" # Process substitution delimiters (<( and )).
         ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${LIGHT_VSC_PINK}" # Shell reserved words (if, for).
         ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=${LIGHT_VSC_BLUE}" # Single-hyphen options (-o).
-        ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${LIGHT_VSC_ORANGE}" # Single-quoted arguments ('foo').
+        ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${LIGHT_VSC_LIGHT_RED}" # Single-quoted arguments ('foo').
         ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${LIGHT_VSC_RED}" # Everything else.
 
         # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
@@ -230,8 +230,8 @@ apply_color_theme() {
 }
 
 on_theme_change() {
-    local fd=$1 
-    local reason=${2-} 
+    local fd=$1
+    local reason=${2-}
     local line
     local new_theme
 
