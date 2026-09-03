@@ -21,7 +21,7 @@ require("conform").setup({
         javascript = { "prettier" },
         json = { "prettier" },
         lua = { "stylua" },
-        markdown = { "prettier", "markdownlint-cli2" },
+        markdown = { "prettier", "markdownlint-cli" },
         python = { "ruff_format", "ruff_organize_imports" },
         rust = { "rustfmt" },
         typescript = { "prettier" },
