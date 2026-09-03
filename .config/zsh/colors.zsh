@@ -136,7 +136,7 @@ update_completion_color_theme() {
 typeset -gA ZSH_HIGHLIGHT_STYLES
 typeset -gA ZSH_HIGHLIGHT_REGEXP
 
-ZSH_HIGHLIGHT_HIGHLIGHTERS=(main regexp)
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(regexp main) # Regexp first, so main's context-aware styles (e.g. dollar-double-quoted-argument) win on overlap.
 
 update_syntax_highlighting_color_theme() {
     if [[ "${TERMINAL_COLOR_THEME}" == "light" ]]; then
@@ -151,7 +151,7 @@ update_syntax_highlighting_color_theme() {
         ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${LIGHT_VSC_PINK}" # Command substitution delimiters ($( and )).
         ZSH_HIGHLIGHT_STYLES[command]="fg=${LIGHT_VSC_YELLOW}" # Commands.
         ZSH_HIGHLIGHT_STYLES[comment]="fg=${LIGHT_VSC_GREEN}" # Comments.
-        ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${LIGHT_VSC_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
+        ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${LIGHT_VSC_LIGHT_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
         ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${LIGHT_VSC_BLUE}" # Double-hyphen options (--option).
         ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${LIGHT_VSC_LIGHT_RED}" # Double-quoted arguments ("foo").
         ZSH_HIGHLIGHT_STYLES[function]="fg=${LIGHT_VSC_YELLOW}" # Functions.
@@ -167,39 +167,37 @@ update_syntax_highlighting_color_theme() {
 
         # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
         ZSH_HIGHLIGHT_REGEXP=(
-            '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${LIGHT_VSC_BLUE}" # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
+            '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${LIGHT_VSC_LIGHT_BLUE}" # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
         )
 
         ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${LIGHT_VSC_SUGGESTION}"
     else
-        # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
-        ZSH_HIGHLIGHT_STYLES[alias]="fg=${DARK_VSC_YELLOW}" # Aliases.
-        ZSH_HIGHLIGHT_STYLES[arg0]="fg=${DARK_VSC_LIGHT_GREEN}" # A command word other than one of those enumerated above (other than a command, precommand, alias, function, or shell builtin command)..
-        ZSH_HIGHLIGHT_STYLES[assign]="fg=${DARK_VSC_LIGHT_BLUE}" # Assign - parameter assignments (x=foo and x=( )).
-        ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside dollar-quoted arguments (\x in $'\x48').
-        ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}" #  Backslash escape sequences inside double-quoted arguments (\" in "foo\"bar").
-        ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=${DARK_VSC_PINK}" # Backtick command substitution delimiters (`).
-        ZSH_HIGHLIGHT_STYLES[builtin]="fg=${DARK_VSC_YELLOW}" # Shell builtin commands (shift, pwd, zstyle).
-        ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${DARK_VSC_PINK}" # Command substitution delimiters ($( and )).
-        ZSH_HIGHLIGHT_STYLES[command]="fg=${DARK_VSC_YELLOW}" # Commands.
-        ZSH_HIGHLIGHT_STYLES[comment]="fg=${DARK_VSC_GREEN}" # Comments.
-        ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${DARK_VSC_BLUE}" # Parameter expansion inside double quotes ($foo inside "").
-        ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${DARK_VSC_BLUE}" # Double-hyphen options (--option).
-        ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${DARK_VSC_ORANGE}" # Double-quoted arguments ("foo").
-        ZSH_HIGHLIGHT_STYLES[function]="fg=${DARK_VSC_YELLOW}" # Functions.
-        ZSH_HIGHLIGHT_STYLES[globbing]="fg=${DARK_VSC_BLUE}" # Globbing expressions (*.txt).
-        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${DARK_VSC_LIGHT_BLUE},underline" # Prefixes of existing filenames.
-        ZSH_HIGHLIGHT_STYLES[path]="fg=${DARK_VSC_LIGHT_BLUE}" # Existing filenames.
-        ZSH_HIGHLIGHT_STYLES[precommand]="fg=${DARK_VSC_YELLOW}" # Precommand modifiers (e.g., noglob, builtin).
-        ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${DARK_VSC_PINK}" # Process substitution delimiters (<( and )).
-        ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${DARK_VSC_PINK}" # Shell reserved words (if, for).
-        ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=${DARK_VSC_BLUE}" # Single-hyphen options (-o).
-        ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${DARK_VSC_ORANGE}" # Single-quoted arguments ('foo').
-        ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${DARK_VSC_RED}" # Everything else.
+        ZSH_HIGHLIGHT_STYLES[alias]="fg=${DARK_VSC_YELLOW}"
+        ZSH_HIGHLIGHT_STYLES[arg0]="fg=${DARK_VSC_LIGHT_GREEN}"
+        ZSH_HIGHLIGHT_STYLES[assign]="fg=${DARK_VSC_LIGHT_BLUE}"
+        ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}"
+        ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]="fg=${DARK_VSC_YELLOW_ORANGE}"
+        ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]="fg=${DARK_VSC_PINK}"
+        ZSH_HIGHLIGHT_STYLES[builtin]="fg=${DARK_VSC_YELLOW}"
+        ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]="fg=${DARK_VSC_PINK}"
+        ZSH_HIGHLIGHT_STYLES[command]="fg=${DARK_VSC_YELLOW}"
+        ZSH_HIGHLIGHT_STYLES[comment]="fg=${DARK_VSC_GREEN}"
+        ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=${DARK_VSC_LIGHT_BLUE}"
+        ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=${DARK_VSC_BLUE}"
+        ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${DARK_VSC_ORANGE}"
+        ZSH_HIGHLIGHT_STYLES[function]="fg=${DARK_VSC_YELLOW}"
+        ZSH_HIGHLIGHT_STYLES[globbing]="fg=${DARK_VSC_BLUE}"
+        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${DARK_VSC_LIGHT_BLUE},underline"
+        ZSH_HIGHLIGHT_STYLES[path]="fg=${DARK_VSC_LIGHT_BLUE}"
+        ZSH_HIGHLIGHT_STYLES[precommand]="fg=${DARK_VSC_YELLOW}"
+        ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${DARK_VSC_PINK}"
+        ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${DARK_VSC_PINK}"
+        ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=${DARK_VSC_BLUE}"
+        ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=${DARK_VSC_ORANGE}"
+        ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=${DARK_VSC_RED}"
 
-        # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/regexp.md
         ZSH_HIGHLIGHT_REGEXP=(
-            '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${DARK_VSC_BLUE}" # Unquoted dollar variables (e.g. `$foo`, `${foo}` not in double quotes)
+            '\$([[:alnum:]_]+|\{[[:alnum:]_]+\})' "fg=${DARK_VSC_LIGHT_BLUE}"
         )
 
         ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${DARK_VSC_SUGGESTION}"
