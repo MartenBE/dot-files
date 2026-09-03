@@ -37,7 +37,7 @@ continuation_prompt = "[ ... ](fg:a_color_foreground bg:prev_bg)[](fg:prev_bg
 
 ################################################################################
 
-palette = "vscode-light"
+palette = "vscode-dark"
 
 # Based on https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua .
 # TODO: https://github.com/starship/starship/issues/6991
