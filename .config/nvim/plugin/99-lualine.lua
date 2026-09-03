@@ -1,5 +1,8 @@
 vim.pack.add({ "https://github.com/nvim-lualine/lualine.nvim" })
 
+vim.o.showcmd = false
+vim.o.showmode = false
+
 local DEFAULT_MIN_WIN_WIDTH = 120
 local LIST_LABEL_SEPARATOR = ":"
 local LIST_SEPARATOR = "+"
