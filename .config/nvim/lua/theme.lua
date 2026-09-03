@@ -86,7 +86,7 @@ local function set_lualine_theme()
     else
         new_theme = {
             normal = {
-                a = { fg = c.vscBack, bg = c.vscDarkBlue },
+                a = { fg = c.vscBack, bg = c.vscUiBlue },
                 b = { fg = c.vscFront, bg = c.vscTabOther },
                 c = { fg = c.vscFront, bg = c.vscTabOutside },
             },

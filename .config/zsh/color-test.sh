@@ -5,10 +5,6 @@ set -u
 readonly SAMPLE='gYw' # test text shown inside each cell
 readonly RESET=$'\033[0m'
 
-# ---------------------------------------------------------------------------
-# The 16 palette colours, as two rows of eight (normal, then bright).
-# ---------------------------------------------------------------------------
-
 print_palette() {
     local row start colour
 
@@ -20,10 +16,6 @@ print_palette() {
         echo
     done
 }
-
-# ---------------------------------------------------------------------------
-# Foreground codes down the side: default, bold, then 30-37 plain and bold.
-# ---------------------------------------------------------------------------
 
 foreground_codes() {
     local colour
@@ -77,6 +69,7 @@ main() {
     print_palette
     echo
     print_table
+    echo
 }
 
 main "$@"

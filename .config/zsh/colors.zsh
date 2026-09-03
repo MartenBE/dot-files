@@ -10,11 +10,11 @@ DARK_VSC_BACK="#1f1f1f"
 DARK_VSC_GRAY="#808080"
 DARK_VSC_VIOLET="#646695"
 DARK_VSC_BLUE="#569cd6"
-DARK_VSC_ACCENT_BLUE="#4fc1ff"
+DARK_VSC_ACCENT_BLUE="#267f99"
 DARK_VSC_DARK_BLUE="#223e55"
 DARK_VSC_MEDIUM_BLUE="#18a2fe"
 DARK_VSC_DISABLED_BLUE="#729db3"
-DARK_VSC_LIGHT_BLUE="#9cdcfe"
+DARK_VSC_LIGHT_BLUE="#001080"
 DARK_VSC_GREEN="#6a9955"
 DARK_VSC_BLUE_GREEN="#4ec9b0"
 DARK_VSC_LIGHT_GREEN="#b5cea8"
@@ -156,8 +156,8 @@ update_syntax_highlighting_color_theme() {
         ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${LIGHT_VSC_LIGHT_RED}" # Double-quoted arguments ("foo").
         ZSH_HIGHLIGHT_STYLES[function]="fg=${LIGHT_VSC_YELLOW}" # Functions.
         ZSH_HIGHLIGHT_STYLES[globbing]="fg=${LIGHT_VSC_BLUE}" # Globbing expressions (*.txt).
-        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${LIGHT_VSC_BLUE},underline" # Prefixes of existing filenames.
-        ZSH_HIGHLIGHT_STYLES[path]="fg=${LIGHT_VSC_BLUE}" # Existing filenames.
+        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${LIGHT_VSC_LIGHT_BLUE},underline" # Prefixes of existing filenames.
+        ZSH_HIGHLIGHT_STYLES[path]="fg=${LIGHT_VSC_LIGHT_BLUE}" # Existing filenames.
         ZSH_HIGHLIGHT_STYLES[precommand]="fg=${LIGHT_VSC_YELLOW}" # Precommand modifiers (e.g., noglob, builtin).
         ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${LIGHT_VSC_PINK}" # Process substitution delimiters (<( and )).
         ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${LIGHT_VSC_PINK}" # Shell reserved words (if, for).
@@ -188,8 +188,8 @@ update_syntax_highlighting_color_theme() {
         ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=${DARK_VSC_ORANGE}" # Double-quoted arguments ("foo").
         ZSH_HIGHLIGHT_STYLES[function]="fg=${DARK_VSC_YELLOW}" # Functions.
         ZSH_HIGHLIGHT_STYLES[globbing]="fg=${DARK_VSC_BLUE}" # Globbing expressions (*.txt).
-        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${DARK_VSC_BLUE},underline" # Prefixes of existing filenames.
-        ZSH_HIGHLIGHT_STYLES[path]="fg=${DARK_VSC_BLUE}" # Existing filenames.
+        ZSH_HIGHLIGHT_STYLES[path_prefix]="fg=${DARK_VSC_LIGHT_BLUE},underline" # Prefixes of existing filenames.
+        ZSH_HIGHLIGHT_STYLES[path]="fg=${DARK_VSC_LIGHT_BLUE}" # Existing filenames.
         ZSH_HIGHLIGHT_STYLES[precommand]="fg=${DARK_VSC_YELLOW}" # Precommand modifiers (e.g., noglob, builtin).
         ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]="fg=${DARK_VSC_PINK}" # Process substitution delimiters (<( and )).
         ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=${DARK_VSC_PINK}" # Shell reserved words (if, for).
