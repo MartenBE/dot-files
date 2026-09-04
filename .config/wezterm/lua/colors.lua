@@ -118,7 +118,7 @@ local SCHEMES = {
 			split = colors.dark.vscSplitDark,
 
 			ansi = {
-				"#000000", --  0 black
+				colors.dark.vscBack, --  0 black
 				colors.dark.vscRed, --  1 red
 				colors.dark.vscGreen, --  2 green
 				colors.dark.vscYellowOrange, --  3 yellow
@@ -184,7 +184,7 @@ local SCHEMES = {
 			split = colors.light.vscSplitDark,
 
 			ansi = {
-				"#000000", -- 0 black
+                colors.light.vscFront, -- 0 black
 				colors.light.vscRed, -- 1 red
 				colors.light.vscGreen, -- 2 green
 				colors.light.vscYellowOrange, -- 3 yellow
