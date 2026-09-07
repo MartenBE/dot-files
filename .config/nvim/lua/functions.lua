@@ -82,3 +82,10 @@ vim.api.nvim_create_user_command(
     copy_current_file_path_with_line_number,
     { desc = "Copy file path and line number to clipboard" }
 )
+
+-- https://www.reddit.com/r/neovim/comments/1w4f06p/comment/p79stao/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
+local function clear_multicursors()
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end
+
+vim.api.nvim_create_user_command("ClearMulticursors", clear_multicursors, { desc = "Clear multicursors" })
