@@ -12,16 +12,6 @@ vim.api.nvim_create_autocmd("VimResized", {
     command = "wincmd =",
 })
 
--- Check if we need to reload the file when it changed.
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave", "VimResume" }, {
-    group = vim.api.nvim_create_augroup("CheckTime", { clear = true }),
-    callback = function()
-        if vim.o.buftype ~= "nofile" then
-            vim.cmd("checktime")
-        end
-    end,
-})
-
 -- Notification after file change.
 -- https://vi.stackexchange.com/questions/13091/autocmd-event-for-autoread
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
@@ -38,17 +28,13 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = vim.api.nvim_create_augroup("HighlightYankText", { clear = true }),
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op()
     end,
 })
-
--- Delete trailing whitespace on save.
-vim.api.nvim_create_autocmd("BufWritePre", {
-    group = vim.api.nvim_create_augroup("DeleteTrailingWhitespace", { clear = true }),
+vim.api.nvim_create_autocmd("TextPutPost", {
+    group = vim.api.nvim_create_augroup("HighlightYankText", { clear = true }),
     callback = function()
-        local view = vim.fn.winsaveview()
-        vim.cmd([[keepjumps keeppatterns %s/\s\+$//e]])
-        vim.fn.winrestview(view)
+        vim.hl.hl_op()
     end,
 })
 
@@ -66,6 +52,8 @@ vim.api.nvim_create_autocmd("BufWritePre", {
             return
         end
 
-        vim.fn.mkdir(dir, "p")
+        vim.fs.mkdir(dir, {
+            parents = true,
+        })
     end,
 })

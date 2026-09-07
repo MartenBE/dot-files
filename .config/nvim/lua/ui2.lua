@@ -6,7 +6,6 @@ vim.o.shortmess = "FS" -- F: Don't show file info when opening a file. S: Don't 
 require("vim._core.ui2").enable({
     enable = true,
     msg = {
-        msg = { timeout = 5000 },
         targets = {
             -- "cmd" → command line (floating input area)
             -- "cmd" → small message area (like notifications)

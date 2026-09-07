@@ -1,7 +1,3 @@
--- TODO `:cfdo %s/old/new/g | update | bd`
-
---------------------------------------------------------------------------------
-
 function insert_horizontal_rule(char, endcolumn)
     local row, column = unpack(vim.api.nvim_win_get_cursor(0))
     local line = vim.api.nvim_get_current_line()
@@ -86,34 +82,3 @@ vim.api.nvim_create_user_command(
     copy_current_file_path_with_line_number,
     { desc = "Copy file path and line number to clipboard" }
 )
-
---------------------------------------------------------------------------------
-
--- https://github.com/neovim/neovim/issues/35303
-local function pack_clean()
-    local all_plugins = vim.pack.get()
-    local unused_plugins = {}
-
-    for _, plugin in ipairs(all_plugins) do
-        if not plugin.active then
-            table.insert(unused_plugins, plugin.spec.name)
-        end
-    end
-
-    if #unused_plugins == 0 then
-        print("No unused plugins.")
-        return
-    end
-
-    print("The following plugins are unused:")
-    for _, plugin_name in ipairs(unused_plugins) do
-        print("- " .. plugin_name)
-    end
-
-    local choice = vim.fn.confirm("Remove unused plugins?", "&Yes\n&No", 2)
-    if choice == 1 then
-        vim.pack.del(unused_plugins)
-    end
-end
-
-vim.api.nvim_create_user_command("PackClean", pack_clean, { desc = "Remove unused plugins" })
