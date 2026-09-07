@@ -58,7 +58,7 @@ vim.keymap.set("x", "p", '"_dP', { desc = "Paste in visual mode without overwrit
 -- Custom functions
 vim.keymap.set("n", "<leader>ir", "<cmd>InsertHorizontalRule<cr>", { desc = "Insert horizontal rule" })
 vim.keymap.set("n", "<leader>td", "<cmd>ToggleDiagnostics<cr>", { desc = "Toggle diagnostics" })
-vim.keymap.set("n", "dQ", "<cmd>ClearMulticursors<cr>", { desc = "clear all (multi)cursors" })
+vim.keymap.set("n", "qd", "<cmd>ClearMulticursors<cr>", { desc = "clear all (multi)cursors" })
 
 -- Make CmdLine act like GNU Readline.
 -- C-n, C-p, C-u, C-w are already mapped correctly by default.
