@@ -6,7 +6,7 @@ local lsp_attach_group = vim.api.nvim_create_augroup("lsp-attach", { clear = tru
 -- If you used clear = true here: opening a second buffer would delete autocmds from the first buffer classic bug
 local lsp_highlight_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
 local lsp_detach_group = vim.api.nvim_create_augroup("lsp-detach", { clear = false })
--- local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = false })
+local lsp_codelens_group = vim.api.nvim_create_augroup("lsp-codelens", { clear = false })
 
 vim.api.nvim_create_autocmd("LspAttach", {
     group = lsp_attach_group,
@@ -22,13 +22,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "grD", vim.lsp.buf.declaration, { buffer = bufnr, desc = "Declaration" })
         vim.keymap.set("n", "grs", vim.lsp.buf.signature_help, { buffer = bufnr, desc = "Signature Help" })
 
-        -- if client:supports_method("textDocument/codeLens") then
-        --     vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
-        --         group = lsp_codelens_group,
-        --         buffer = bufnr,
-        --         callback = vim.lsp.codelens.refresh,
-        --     })
-        -- end
+        if client:supports_method("textDocument/codeLens") then
+            vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
+                group = lsp_codelens_group,
+                buffer = bufnr,
+                callback = vim.lsp.codelens.refresh,
+            })
+        end
 
         if client:supports_method("textDocument/completion") then
             -- Already enabled with `vim.o.complete`.

@@ -208,6 +208,7 @@ function M.apply_to_config(config)
 	end)
 
 	config.tab_bar_style = make_tab_bar_style(colors.current_scheme())
+    config.tab_max_width = 32
 end
 
 return M

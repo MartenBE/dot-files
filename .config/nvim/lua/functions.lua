@@ -1,5 +1,5 @@
-function insert_horizontal_rule(char, endcolumn)
-    local row, column = unpack(vim.api.nvim_win_get_cursor(0))
+local function insert_horizontal_rule(char, endcolumn)
+    local _, column = unpack(vim.api.nvim_win_get_cursor(0))
     local line = vim.api.nvim_get_current_line()
 
     -- Determine char to draw the line with
@@ -35,7 +35,7 @@ function insert_horizontal_rule(char, endcolumn)
         vim.notify("INFO: Selected " .. endcolumn .. " from colorcolumn values as endcolumn", vim.log.levels.INFO)
     end
 
-    amount_char = (endcolumn - string.len(line))
+    local amount_char = (endcolumn - string.len(line))
     vim.api.nvim_set_current_line(line .. string.rep(char, amount_char))
 end
 
@@ -51,7 +51,7 @@ end, {
 
 --------------------------------------------------------------------------------
 
-function toggle_diagnostics()
+local function toggle_diagnostics()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end
 
@@ -64,14 +64,14 @@ local function copy_to_clipboard(value)
     vim.notify(('Copied: "%s"'):format(value), vim.log.levels.INFO)
 end
 
-function copy_current_file_path()
+local function copy_current_file_path()
     local path = vim.fn.expand("%:p")
     copy_to_clipboard(path)
 end
 
 vim.api.nvim_create_user_command("CopyLinePath", copy_current_file_path, { desc = "Copy file path to clipboard" })
 
-function copy_current_file_path_with_line_number()
+local function copy_current_file_path_with_line_number()
     local path = vim.fn.expand("%:p")
     local line_number = vim.fn.line(".")
     copy_to_clipboard(path .. ":" .. line_number)
