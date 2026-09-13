@@ -46,34 +46,38 @@ require("nvim-treesitter-textobjects").setup({
     },
 })
 
+-- https://github.com/nvim-treesitter/nvim-treesitter-textobjects/blob/main/BUILTIN_TEXTOBJECTS.md
+
 local tsto_select = require("nvim-treesitter-textobjects.select")
 vim.keymap.set({ "x", "o" }, "acc", function()
     tsto_select.select_textobject("@comment.outer", "textobjects")
-end, { desc = "comment" })
+end, { desc = "Comment" })
 vim.keymap.set({ "x", "o" }, "icc", function()
     tsto_select.select_textobject("@comment.inner", "textobjects")
-end, { desc = "comment" })
+end, { desc = "Comment" })
 vim.keymap.set({ "x", "o" }, "am", function()
     tsto_select.select_textobject("@function.outer", "textobjects")
-end, { desc = "method" })
+end, { desc = "Method" })
 vim.keymap.set({ "x", "o" }, "im", function()
     tsto_select.select_textobject("@function.inner", "textobjects")
-end, { desc = "method" })
+end, { desc = "Method" })
 vim.keymap.set({ "x", "o" }, "acl", function()
     tsto_select.select_textobject("@class.outer", "textobjects")
-end, { desc = "class" })
+end, { desc = "Class" })
 vim.keymap.set({ "x", "o" }, "icl", function()
     tsto_select.select_textobject("@class.inner", "textobjects")
-end, { desc = "class" })
-vim.keymap.set({ "x", "o" }, "al", function()
+end, { desc = "Class" })
+vim.keymap.set({ "x", "o" }, "as", function()
     tsto_select.select_textobject("@local.scope", "locals")
-end, { desc = "local scope" })
+end, { desc = "Local scope" })
 
 --------------------------------------------------------------------------------
 
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter-context" })
 
-require("treesitter-context").setup({})
+require("treesitter-context").setup({
+    separator = "─",
+})
 
 vim.keymap.set("n", "grc", function()
     require("treesitter-context").go_to_context()
