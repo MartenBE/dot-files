@@ -42,6 +42,7 @@ local function set_global_color_theme()
     vim.api.nvim_set_hl(0, "SpellRare", { undercurl = true, sp = c.vscBlue })
     vim.api.nvim_set_hl(0, "VirtColumn", { fg = c.vscContext })
     vim.api.nvim_set_hl(0, "TreesitterContextSeparator", { fg = c.vscSplitDark })
+    vim.api.nvim_set_hl(0, "NonAscii", { bg = blend("#ffff00", c.vscBack, 0.25) })
 
     -- Necessary so that indent-blankline.nvim updates its colors when the background changes.
     require("ibl").update()

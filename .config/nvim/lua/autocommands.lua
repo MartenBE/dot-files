@@ -6,6 +6,22 @@
 -- config-defined autocmds, because augroups let you clear and redefine them
 -- safely when you re-source your config.
 
+vim.api.nvim_create_autocmd({ "BufWinEnter", "WinEnter" }, {
+    group = vim.api.nvim_create_augroup("HighlightNonAscii", { clear = true }),
+    callback = function()
+        for _, m in ipairs(vim.fn.getmatches()) do
+            if m.group == "NonAscii" then
+                return -- Already set for this window.
+            end
+        end
+
+        -- Vim regex has no [:ascii:] character class, so match on the byte range
+        -- instead. The priority of 200 keeps it above Treesitter's highlights,
+        -- which sit at 100.
+        vim.fn.matchadd("NonAscii", "[^\\x00-\\x7F]", 200)
+    end,
+})
+
 -- Auto resize splits when the terminal's window is resized.
 vim.api.nvim_create_autocmd("VimResized", {
     group = vim.api.nvim_create_augroup("ResizeSplitOnTerminalResize", { clear = true }),
