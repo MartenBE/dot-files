@@ -4,7 +4,7 @@ alias ..='up'
 alias clean='~/.nixos/scripts/clean.sh'
 alias colors='~/.config/zsh/color-test.sh'
 alias dd='dd status=progress'
-alias df="dysk --units binary --all --filter 'disk<>\"\" & mount_point<>/nix/store' --bar-width 20 --cols mount_point+size+used+free+use+type+disk+filesystem --sort mount_point"
+alias df='dysk --units binary --bar-width 18 --cols mount_point+size+used+free+use+type+disk+filesystem --sort mount_point'
 alias du='dua'
 alias gitd='git diff | delta'
 alias gitds='git diff | delta --side-by-side'
