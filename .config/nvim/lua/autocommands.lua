@@ -8,17 +8,29 @@
 
 vim.api.nvim_create_autocmd({ "BufWinEnter", "WinEnter" }, {
     group = vim.api.nvim_create_augroup("HighlightNonAscii", { clear = true }),
-    callback = function()
+    callback = function(event)
+        local buftype = vim.bo[event.buf].buftype
+        local existing
         for _, m in ipairs(vim.fn.getmatches()) do
             if m.group == "NonAscii" then
-                return -- Already set for this window.
+                existing = m.id
+                break
             end
         end
 
-        -- Vim regex has no [:ascii:] character class, so match on the byte range
-        -- instead. The priority of 200 keeps it above Treesitter's highlights,
-        -- which sit at 100.
-        vim.fn.matchadd("NonAscii", "[^\\x00-\\x7F]", 200)
+        -- matchadd() is window-local, not buffer-local, so a match added for a
+        -- normal buffer lingers when that window's buffer is swapped for a
+        -- special one (e.g. Fyler reusing the window). Clear it in that case.
+        if buftype ~= nil and buftype ~= "" then
+            if existing then
+                vim.fn.matchdelete(existing)
+            end
+            return
+        end
+
+        if not existing then
+            vim.fn.matchadd("NonAscii", "[^\\x00-\\x7F]", 200)
+        end
     end,
 })
 
