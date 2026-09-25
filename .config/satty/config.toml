@@ -1,0 +1,11 @@
+[color-palette]
+palette = [
+    # RRGGBBAA format, where AA is the alpha channel 
+    # (00 is fully transparent, ff is fully opaque)
+    "#ff0000ff",
+    "#eb4d4bff",
+    "#f0932bff",
+    "#6ab04cff",
+    "#22a6b3ff",
+    "#130f40FF",
+]
