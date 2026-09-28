@@ -6,10 +6,11 @@ export FZF_DEFAULT_OPTS="--no-height --reverse"
 
 # https://github.com/junegunn/fzf/issues/1839
 #
-# 5x definition of command:
+# Multiple definitions of command:
 # - Using it as a command
-# - Ctrl+T # files or directories
-# - Alt+C # change directory
+# - Ctrl+R # search command history.
+# - Ctrl+T # drop a file path into your command.
+# - Alt+C # jump into any folder below.
 # - cat **<Tab> # files and directories
 # - cd **<Tab> # directories
 
