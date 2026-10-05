@@ -27,3 +27,23 @@
 # For day-to-day terminal customizations like aliases and prompt settings,
 # `~/.bashrc` is the correct file to edit. For variables and commands that only
 # need to be set once at login, use `~/.bash_profile` or `~/.profile`.
+
+################################################################################
+
+# Reload using `exec bash`
+
+source "${HOME}/.config/bash/env.sh"
+source "${HOME}/.config/bash/functions.sh"
+source "${HOME}/.config/bash/aliases.sh"
+
+source "${HOME}/.config/bash/bat.sh"
+source "${HOME}/.config/bash/devenv.sh"
+source "${HOME}/.config/bash/eza.sh"
+source "${HOME}/.config/bash/fzf.sh"
+source "${HOME}/.config/bash/python.sh"
+source "${HOME}/.config/bash/starship.sh"
+source "${HOME}/.config/bash/zoxide.sh"
+
+# # Must be last as it overrides some of the above settings.
+source "${HOME}/.config/bash/colors.sh"
+source "${HOME}/.config/bash/flyline.sh"
