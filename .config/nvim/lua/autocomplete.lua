@@ -19,10 +19,9 @@ end, { expr = true, desc = "Dismiss completion, then newline" })
 
 vim.o.wildmenu = true
 vim.o.wildoptions = "pum"
+vim.o.wildmode = "noselect:lastused,full"
 
--- First Tab (longest:full): complete as far as the longest common prefix shared
--- by all matches, and simultaneously open the wildmenu showing the candidates.
--- It does not jump straight into selecting a single match — it just fills in
--- what's unambiguous and shows you your options.
--- Second Tab and beyond (full): cycle through the full matches one at a time.
-vim.o.wildmode = "longest:full,full"
+vim.api.nvim_create_autocmd("CmdlineChanged", {
+  pattern = { ":", "/", "?" },
+  callback = function() vim.fn.wildtrigger() end,
+})
