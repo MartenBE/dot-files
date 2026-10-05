@@ -11,4 +11,4 @@ require("fyler").setup({
     },
 })
 
-vim.keymap.set("n", "<leader>o", "<cmd>Fyler<cr>", { desc = "Open file explorer" })
+vim.keymap.set("n", "<leader>o", "<cmd>Fyler kind=floating<cr>", { desc = "Open file explorer" })
