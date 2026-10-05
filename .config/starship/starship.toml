@@ -10,7 +10,6 @@ format = """
 $cmd_duration\
 $shell\
 $shlvl\
-$time\
 $username\
 $localip\
 $hostname\
@@ -99,11 +98,6 @@ style = "fg:a_color_foreground bg:a_color_background"
 disabled = false
 format = "[\\($symbol$shlvl\\) ]($style)"
 symbol = " "
-style = "fg:a_color_foreground bg:a_color_background"
-
-[time]
-disabled = false
-format = "[$time ]($style)"
 style = "fg:a_color_foreground bg:a_color_background"
 
 [username]
