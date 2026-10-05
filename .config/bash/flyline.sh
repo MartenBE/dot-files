@@ -28,4 +28,6 @@ flyline set-cursor --backend terminal
 
 flyline key remap Ctrl+p Up
 flyline key remap Ctrl+n Down
+flyline key remap Alt+h Left
+flyline key remap Alt+l Right
 flyline key bind Ctrl+y tabCompletionEntrySelected=tabCompletionAcceptEntry
