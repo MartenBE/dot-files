@@ -29,8 +29,12 @@ _fzf_compgen_dir() {
 
 export FZF_CTRL_R_OPTS="--no-sort"
 
-################################################################################
+# flyline key bind Ctrl+r 'always=runBashCommand(__fzf_history__)' # or runBashCommand(__fzf_history__)+submitOrNewline
+# flyline key bind Ctrl+t 'always=runBashCommand(fzf-file-widget)'
+# flyline key bind Alt+c  'always=runBashCommand(flyline_fzf_cd)+submitOrNewline'
 
-flyline key bind Ctrl+r 'always=runBashCommand(__fzf_history__)' # or runBashCommand(__fzf_history__)+submitOrNewline
-flyline key bind Ctrl+t 'always=runBashCommand(fzf-file-widget)'
-flyline key bind Alt+c  'always=runBashCommand(flyline_fzf_cd)+submitOrNewline'
+# Do not take over keybinds from atuin.
+export FZF_CTRL_R_COMMAND=""
+export FZF_CTRL_T_COMMAND=""
+export FZF_ALT_C_COMMAND=""
+

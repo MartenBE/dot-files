@@ -1,0 +1,8 @@
+invert = true
+show_numeric_shortcuts = false
+
+[ui]
+columns = [{type="datetime", width=18}, "command"]
+
+[theme]
+name = "none"

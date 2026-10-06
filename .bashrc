@@ -36,6 +36,7 @@ source "${HOME}/.config/bash/env.sh"
 source "${HOME}/.config/bash/functions.sh"
 source "${HOME}/.config/bash/aliases.sh"
 
+source "${HOME}/.config/bash/atuin.sh"
 source "${HOME}/.config/bash/bat.sh"
 source "${HOME}/.config/bash/devenv.sh"
 source "${HOME}/.config/bash/eza.sh"
