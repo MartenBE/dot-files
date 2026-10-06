@@ -3,6 +3,7 @@ local config = wezterm.config_builder()
 
 -- Start shell as non-login shell instead of a login shell (wezterm default behavior).
 -- Necessary to read e.g. `~/.bashrc`, ... .
+-- https://github.com/wezterm/wezterm/issues/4914
 -- https://github.com/wezterm/wezterm/issues/6072
 config.default_prog = { os.getenv("SHELL") }
 
