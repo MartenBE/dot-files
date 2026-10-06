@@ -1,7 +1,10 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
--- `setup()` if config not required, otherwise `apply_to_config()`.
+-- Start shell as non-login shell instead of a login shell (wezterm default behavior).
+-- Necessary to read e.g. `~/.bashrc`, ... .
+-- https://github.com/wezterm/wezterm/issues/6072
+config.default_prog = { os.getenv("SHELL") }
 
 -- config
 front_end = "Software"
