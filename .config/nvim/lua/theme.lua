@@ -47,6 +47,10 @@ local function set_global_color_theme()
     vim.api.nvim_set_hl(0, "VirtColumn", { fg = c.vscContext })
     vim.api.nvim_set_hl(0, "TreesitterContextSeparator", { fg = c.vscSplitDark })
     vim.api.nvim_set_hl(0, "ScrollView", { bg = c.vscSplitThumb })
+    vim.api.nvim_set_hl(0, "ScrollViewFolds", { fg = c.vscBlue })
+    vim.api.nvim_set_hl(0, "ScrollViewConflictsTop", { fg = c.vscRed })
+    vim.api.nvim_set_hl(0, "ScrollViewConflictsMiddle", { fg = c.vscRed })
+    vim.api.nvim_set_hl(0, "ScrollViewConflictsBottom", { fg = c.vscRed })
     vim.api.nvim_set_hl(0, "EndOfBuffer", { fg = c.vscLineNumber })
 
     -- Necessary so that indent-blankline.nvim updates its colors when the background changes.

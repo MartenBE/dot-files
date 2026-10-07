@@ -69,3 +69,13 @@ GIT_SYMBOLS = {
     staged = "", -- nf-fa-plus_square_o
     conflict = "", -- nf-dev-git_pull_request
 }
+
+CHARS = {
+    diff = "╱",
+    tab = "» ",
+    space = "•",
+    eol = "↲",
+    nbsp = "␣",
+    extends = "⟩",
+    precedes = "⟨",
+}

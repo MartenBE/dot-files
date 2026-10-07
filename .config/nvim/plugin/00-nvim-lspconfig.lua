@@ -30,6 +30,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
         --     })
         -- end
 
+        if client:supports_method("textDocument/foldingRange") then
+            local win = vim.api.nvim_get_current_win()
+            vim.wo[win][0].foldexpr = vim.lsp.foldexpr
+        end
+
         if client:supports_method("textDocument/completion") then
             -- Already enabled with `vim.o.complete`.
             -- See: https://www.reddit.com/r/neovim/comments/1t4sfiz/comment/okawsc7/

@@ -18,8 +18,8 @@ vim.api.nvim_create_autocmd("FileType", {
         local bufnr = event.buf
 
         vim.treesitter.start(bufnr, language)
-        -- vim.wo.foldmethod = "expr"
-        -- vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        vim.wo.foldmethod = "expr"
+        vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
         vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
         -- TODO install only treesitters I use?

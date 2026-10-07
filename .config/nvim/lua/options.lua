@@ -34,19 +34,20 @@ vim.o.termguicolors = true -- If term supports true color then enable
 vim.o.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 vim.o.winborder = default_border -- Default border style of floating windows
 vim.o.wrap = false -- Don't wrap lines
+vim.o.foldlevelstart = 99 -- Open all folds by default, otherwise all folds are closed by default
 
 vim.opt.fillchars = {
-    diff = "╱", -- Don't use `-------------...` to display lines deleted in local compared to remote in git diff. Note: this is not a regular slash!
+    diff = CHARS.diff, -- Don't use `-------------...` to display lines deleted in local compared to remote in git diff. Note: this is not a regular slash!
 }
 vim.opt.listchars = { -- TODO: Change to `vim.o.listchars` when https://github.com/neovim/neovim/issues/20107
-    tab = "» ",
-    lead = "•",
-    space = "•",
-    trail = "•",
-    eol = "↲",
-    nbsp = "␣",
-    extends = "⟩",
-    precedes = "⟨",
+    tab = CHARS.tab,
+    lead = CHARS.space,
+    space = CHARS.space,
+    trail = CHARS.space,
+    eol = CHARS.eol,
+    nbsp = CHARS.nbsp,
+    extends = CHARS.extends,
+    precedes = CHARS.precedes,
 } -- Symbols to show instead of whitespace characters
 
 if vim.fn.executable("rg") then
