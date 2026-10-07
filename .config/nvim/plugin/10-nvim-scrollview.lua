@@ -11,7 +11,7 @@ require("scrollview").setup({
         "diagnostics", -- errors, warnings, info, and hints via |vim.diagnostic|
         "folds",        -- closed folds
         -- "indent",       -- unexpected indentation characters (e.g., tabs when |expandtab| is set)
-        "latestchange", -- latest change
+        -- "latestchange", -- latest change
         -- "keywords",     -- FIX, FIXME, HACK, TODO, WARN, WARNING, and XXX (see |scrollview-signs-keywords| for customization info)
         -- "loclist",      -- items on the location list
         -- "marks",
@@ -25,15 +25,12 @@ require("scrollview").setup({
     conflicts_bottom_symbol = "⋙",
     conflicts_middle_symbol = "┄",
     conflicts_top_symbol = "⋘",
-    cursor_symbol = "I",
     diagnostics_error_symbol = DIAGNOSTIC_SYMBOLS.error,
     diagnostics_hint_symbol = DIAGNOSTIC_SYMBOLS.hint,
     diagnostics_info_symbol = DIAGNOSTIC_SYMBOLS.info,
     diagnostics_warn_symbol = DIAGNOSTIC_SYMBOLS.warning,
     folds_symbol = "",
-    latestchange_symbol = "Δ",
     search_symbol = "/",
-    spell_symbol = "~",
     trail_symbol = CHARS.nbsp,
 })
 
