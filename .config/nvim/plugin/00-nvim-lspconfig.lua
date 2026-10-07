@@ -30,11 +30,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         --     })
         -- end
 
-        if client:supports_method("textDocument/foldingRange") then
-            local win = vim.api.nvim_get_current_win()
-            vim.wo[win][0].foldexpr = vim.lsp.foldexpr
-        end
-
         if client:supports_method("textDocument/completion") then
             -- Already enabled with `vim.o.complete`.
             -- See: https://www.reddit.com/r/neovim/comments/1t4sfiz/comment/okawsc7/
@@ -43,10 +38,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
             --     autotrigger = true,
             -- })
 
-            vim.keymap.set("i", "<C-space>", vim.lsp.completion.get, { desc = "Trigger autocompletion" })
+            vim.keymap.set(
+                "i",
+                "<C-space>",
+                vim.lsp.completion.get,
+                { buffer = bufnr, desc = "Trigger autocompletion" }
+            )
         end
 
         if client:supports_method("textDocument/documentHighlight") then
+            -- Prevent duplicate autocmds when multiple clients attach or a client restarts.
+            vim.api.nvim_clear_autocmds({ group = lsp_highlight_group, buffer = bufnr })
+            vim.api.nvim_clear_autocmds({ group = lsp_detach_group, buffer = bufnr })
+
             vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
                 group = lsp_highlight_group,
                 buffer = bufnr,
@@ -62,6 +66,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.api.nvim_create_autocmd("LspDetach", {
                 group = lsp_detach_group,
                 buffer = bufnr,
+                once = true,
                 callback = function(args2)
                     vim.lsp.buf.clear_references()
                     vim.api.nvim_clear_autocmds({
@@ -86,11 +91,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 if not vim.lsp.inline_completion.get() then
                     return "<Esc><Right>"
                 end
-            end, { expr = true, desc = "Accept the current inline completion" })
-
-            vim.keymap.set("i", "<C-e>", function()
-                vim.lsp.inline_completion.get()
-            end, { expr = true, desc = "Accept the current inline completion" })
+            end, { buffer = bufnr, expr = true, desc = "Accept the current inline completion" })
 
             vim.lsp.inline_completion.enable(true, { bufnr = bufnr })
         end
@@ -102,6 +103,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 vim.api.nvim_create_autocmd("LspProgress", {
+    group = vim.api.nvim_create_augroup("lsp-progress", { clear = true }),
     callback = function(args)
         local client_id = args.data.client_id
         local client = vim.lsp.get_client_by_id(client_id)

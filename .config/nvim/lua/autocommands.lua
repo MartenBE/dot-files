@@ -52,14 +52,8 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
     end,
 })
 
--- Highlight when yanking (copying) text.
-vim.api.nvim_create_autocmd("TextYankPost", {
-    group = vim.api.nvim_create_augroup("HighlightYankText", { clear = true }),
-    callback = function()
-        vim.hl.hl_op()
-    end,
-})
-vim.api.nvim_create_autocmd("TextPutPost", {
+-- Highlight when yanking (copying) or putting (pasting) text.
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
     group = vim.api.nvim_create_augroup("HighlightYankText", { clear = true }),
     callback = function()
         vim.hl.hl_op()

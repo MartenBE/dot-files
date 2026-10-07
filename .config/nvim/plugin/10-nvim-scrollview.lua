@@ -29,7 +29,7 @@ require("scrollview").setup({
     diagnostics_error_symbol = DIAGNOSTIC_SYMBOLS.error,
     diagnostics_hint_symbol = DIAGNOSTIC_SYMBOLS.hint,
     diagnostics_info_symbol = DIAGNOSTIC_SYMBOLS.info,
-    diagnostics_warn_symbol = DIAGNOSTIC_SYMBOLS.warn,
+    diagnostics_warn_symbol = DIAGNOSTIC_SYMBOLS.warning,
     folds_symbol = "",
     latestchange_symbol = "Δ",
     search_symbol = "/",

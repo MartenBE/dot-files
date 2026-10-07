@@ -22,7 +22,6 @@ local function insert_horizontal_rule(char, endcolumn)
 
         local i = 1
         while i <= #colorcolumn and column > tonumber(colorcolumn[i]) do
-            vim.notify(colorcolumn[i], vim.log.levels.INFO)
             i = i + 1
         end
 
@@ -69,7 +68,7 @@ local function copy_current_file_path()
     copy_to_clipboard(path)
 end
 
-vim.api.nvim_create_user_command("CopyLinePath", copy_current_file_path, { desc = "Copy file path to clipboard" })
+vim.api.nvim_create_user_command("CopyFilePath", copy_current_file_path, { desc = "Copy file path to clipboard" })
 
 local function copy_current_file_path_with_line_number()
     local path = vim.fn.expand("%:p")

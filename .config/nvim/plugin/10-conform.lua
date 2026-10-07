@@ -32,7 +32,7 @@ require("conform").setup({
     },
 })
 
-function format_using_conform()
+local function format_using_conform()
     local conform = require("conform")
     local bufnr = vim.api.nvim_get_current_buf()
 
@@ -68,7 +68,7 @@ function format_using_conform()
             lsp_format = "prefer",
         })
 
-        vim.notify("Formatted by LSP using " .. table.concat(lsp_names) .. ".", vim.log.levels.INFO)
+        vim.notify("Formatted by LSP using " .. table.concat(lsp_names, ", ") .. ".", vim.log.levels.INFO)
         return
     end
 

@@ -1,17 +1,14 @@
 local amount_spaces_indentation = 4
 local default_border = "rounded"
 
-vim.o.autoread = true -- Automatically reload files when changed outside of vim
 vim.o.breakindent = true -- Every wrapped line will continue visually indented (same amount of space as the beginning of that line)
 vim.o.colorcolumn = "80,120" -- Show col for max line length
 vim.o.confirm = true -- Display confirm dialog when using :q on unsaved files
 vim.o.cursorline = true -- Highlight cursorline
 vim.o.expandtab = true -- Hitting Tab in insert mode will produce the appropriate number of spaces
-vim.o.fileencoding = "utf8" -- File encoding to use
 vim.o.ignorecase = true -- Ignore case by default
 vim.o.inccommand = "split" -- Show live preview of substitution
 vim.o.list = false -- Do not show whitespace characters by default
-vim.o.mouse = nil -- Disable mouse
 vim.o.number = true -- Enable line numbers
 vim.o.nrformats = "blank,hex,bin" -- Better incrementing/decrementing of dec/hex/bin numbers with Ctrl-a/Ctrl-x
 vim.o.pumborder = default_border -- Default border style of popup windows
@@ -28,7 +25,6 @@ vim.o.spelllang = "en_us,nl"
 vim.o.splitbelow = true -- Open new split panes to bottom
 vim.o.splitright = true -- Open new split panes to right
 vim.o.swapfile = false -- Don"t use swapfiles
-vim.o.syntax = "on" -- Allow syntax highlighting
 vim.o.tabstop = amount_spaces_indentation -- Tell vim how many columns a tab counts for
 vim.o.termguicolors = true -- If term supports true color then enable
 vim.o.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
@@ -50,7 +46,7 @@ vim.opt.listchars = { -- TODO: Change to `vim.o.listchars` when https://github.c
     precedes = CHARS.precedes,
 } -- Symbols to show instead of whitespace characters
 
-if vim.fn.executable("rg") then
+if vim.fn.executable("rg") == 1 then
     vim.o.grepprg = "rg --vimgrep --hidden --smart-case" -- Use ripgrep for grepping
     vim.o.grepformat = "%f:%l:%c:%m" -- Ripgrep format: file:line:column:message
 end

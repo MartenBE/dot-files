@@ -1,3 +1,20 @@
+-- See "vim.pack-events".
+-- Must be defined before vim.pack.add() so it also runs on the first install.
+vim.api.nvim_create_autocmd("PackChanged", {
+    group = vim.api.nvim_create_augroup("UpdateTreesitterParsers", { clear = true }),
+    callback = function(args)
+        local name, kind = args.data.spec.name, args.data.kind
+
+        -- `kind == "install"` not needed here as `:TSUpdate` only updates parsers that are already installed.
+        if name == "nvim-treesitter" and kind == "update" then
+            if not args.data.active then
+                vim.cmd.packadd("nvim-treesitter")
+            end
+            vim.cmd("TSUpdate")
+        end
+    end,
+})
+
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 
 local ts = require("nvim-treesitter")
@@ -18,21 +35,9 @@ vim.api.nvim_create_autocmd("FileType", {
         local bufnr = event.buf
 
         vim.treesitter.start(bufnr, language)
-        vim.wo.foldmethod = "expr"
-        vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.wo[0][0].foldmethod = 'expr'
         vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-
-        -- TODO install only treesitters I use?
-        -- https://www.reddit.com/r/neovim/comments/1pndf9e/my_new_nvimtreesitter_configuration_for_the_main/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
-    end,
-})
-
-vim.api.nvim_create_autocmd("PackChanged", {
-    callback = function(args)
-        local name, kind = args.data.spec.name, args.data.kind
-        if name == "vim-dirtytalk" and (kind == "install" or kind == "update") then
-            vim.cmd("TSUpdate")
-        end
     end,
 })
 

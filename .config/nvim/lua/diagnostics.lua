@@ -11,13 +11,17 @@ local shorter_source_names = {
 }
 
 local function diagnostic_format(diagnostic)
-    return string.format(
-        "%s %s (%s): %s",
-        diagnostic_signs[diagnostic.severity],
-        shorter_source_names[diagnostic.source] or diagnostic.source,
-        diagnostic.code,
-        diagnostic.message
-    )
+    local parts = { diagnostic_signs[diagnostic.severity] }
+
+    if diagnostic.source then
+        table.insert(parts, shorter_source_names[diagnostic.source] or diagnostic.source)
+    end
+
+    if diagnostic.code then
+        table.insert(parts, string.format("(%s)", diagnostic.code))
+    end
+
+    return string.format("%s: %s", table.concat(parts, " "), diagnostic.message)
 end
 
 vim.diagnostic.config({
