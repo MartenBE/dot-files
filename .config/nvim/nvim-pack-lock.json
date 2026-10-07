@@ -61,12 +61,16 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "ac9d2f7c4757db6320cab6697fe73e5e8adb2457",
+      "rev": "33497f4930d40f28a465d38a763a00fc6902c658",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-numbertoggle": {
       "rev": "704e098c7f056f0dae9407d8651edd3d183f3fff",
       "src": "https://github.com/sitiom/nvim-numbertoggle"
+    },
+    "nvim-scrollview": {
+      "rev": "b9e6ee00e9e20330b426fbec47812c2213d371ca",
+      "src": "https://github.com/dstein64/nvim-scrollview"
     },
     "nvim-surround": {
       "rev": "8b47db616ef658b8fc27e61db2896aa2f40134de",
