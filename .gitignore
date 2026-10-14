@@ -12,3 +12,5 @@ secrets.sh
 .config/cosmic/com.system76.CosmicTheme.Dark/
 
 .config/zellij/config.kdl.bak*
+
+.ssh/*

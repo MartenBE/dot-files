@@ -40,6 +40,20 @@ prompt = false
 [difftool "vimdiff"]
 cmd = nvim -d "$LOCAL" "$REMOTE"
 
+[filter "lfs"]
+clean = git-lfs clean -- %f
+process = git-lfs filter-process
+required = true
+smudge = git-lfs smudge -- %f
+
+[include]
+path = config.d/personal
+
+# Order is important here, because the `includeIf` sections will override the 
+# `[include]` section above if the conditions are met.
+[includeIf "gitdir:~/git/hogent/"]
+path = config.d/hogent
+
 [help]
 autocorrect = prompt
 
@@ -63,12 +77,8 @@ rebase = false
 [push]
 autoSetupRemote = true
 
-[user]
-email = martijn.saelens@protonmail.com
-name = Martijn Saelens
-
-[filter "lfs"]
-clean = git-lfs clean -- %f
-process = git-lfs filter-process
-required = true
-smudge = git-lfs smudge -- %f
+# No [user] sections here! See the [includeIf] sections above for user configuration.
+#
+# [user]
+# email = martijn.saelens@protonmail.com
+# name = Martijn Saelens
