@@ -25,6 +25,7 @@ flyline editor --show-inline-history-metadata false
 flyline history --backend bash
 flyline mouse --mode disabled
 flyline set-cursor --backend terminal
+flyline suggestions set-fuzzy-mode none
 
 flyline key remap Ctrl+p Up
 flyline key remap Ctrl+n Down

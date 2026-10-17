@@ -9,6 +9,11 @@ require("fyler").setup({
             default_explorer = true,
         },
     },
+    ui = {
+        hidden_items = {
+            switches = {}, -- Don't hide .-files.
+        },
+    },
 })
 
 vim.keymap.set("n", "<leader>o", "<cmd>Fyler kind=floating<cr>", { desc = "Open file explorer" })
