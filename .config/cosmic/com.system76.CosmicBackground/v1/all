@@ -1,6 +1,6 @@
 (
     output: "all",
-    source: Color(Single((0.068359375, 0.06658289, 0.06658289))),
+    source: Path("/home/martijn/.nixos/wallpapers/nixos-smoke.png"),
     filter_by_theme: false,
     rotation_frequency: 900,
     filter_method: Lanczos,
