@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 keys() {
-    cat << "EOF"
+    cat <<"EOF"
 Readline keybindings:
 
 movement:                           deletion
@@ -25,34 +25,33 @@ up() {
     local up_path=""
 
     local i
-    for ((i = 0; i < count; i++))
-    do
+    for ((i = 0; i < count; i++)); do
         up_path="../${up_path}"
     done
 
     cd "${up_path}"
 }
 
-cat() {
-    if [[ ! -t 1 || $# -ne 1 || ! -f ${1} ]]; then
-        command cat "$@" # Use command to avoid recursion (cat calling cat() instead of the system cat command).
-        return
-    fi
-    
-    # For CSV and TSV files we use `mlr` piped directly to `less` as they are both streaming and thus can handle large 
-    # files efficiently. There is also no need for syntax highlighting or line numbers for these file types, so we don't
-    # have to use `bat` (which is also not streaming).
-    # For JSON, YAML, and TOML files the whole file must be read into memory for pretty printing, thus it doesn't matter
-    # if we pipe directly to a pager or `bat`. We prefer to pipe `jaq` to `bat` for syntax highlighting and line 
-    # numbers.
-    case ${1} in
-        *.csv|*.CSV) mlr --icsv --opprint --barred-unicode --always-color cat "${1}" | less -RS --header=4 ;;
-        *.tsv|*.TSV) mlr --itsv --opprint --barred-unicode --always-color cat "${1}" | less -RS --header=4 ;;
-        *.json|*.JSON) jaq --indent 4 . "${1}" | bat -l json --file-name "${1}" ;;
-        *.yaml|*.YAML|*.yml|*.YML) jaq --indent 4 --to yaml . "${1}" | bat -l yaml --file-name "${1}" ;;
-        *.toml|*.TOML) jaq --to toml . "${1}" | bat -l toml --file-name "${1}" ;;
-        *) bat "${1}" ;;
-    esac
+csv() {
+    mlr --icsv --opprint --barred-unicode --always-color cat "${1}" \
+    | less --RAW-CONTROL-CHARS --chop-long-lines --header=4
+}
+
+tsv() {
+    mlr --itsv --opprint --barred-unicode --always-color cat "${1}" \
+    | less --RAW-CONTROL-CHARS --chop-long-lines --header=4
+}
+
+json() {
+    jaq --indent 4 . "${1}" | bat --language json --file-name "${1}"
+}
+
+yaml() {
+    jaq --indent 4 --to yaml . "${1}" | bat --language yaml --file-name "${1}"
+}
+
+toml() {
+    jaq --to toml . "${1}" | bat --language toml --file-name "${1}"
 }
 
 hash_folder() {
@@ -76,10 +75,9 @@ hex_to_xterm() {
     hex="${hex#\#}"
 
     # Validate length
-    if [[ "${#hex}" -ne "6" ]]
-    then
-      echo "Invalid hex color: ${1}"
-      return 1
+    if [[ "${#hex}" -ne "6" ]]; then
+        echo "Invalid hex color: ${1}"
+        return 1
     fi
 
     # Extract RGB components
@@ -91,10 +89,10 @@ hex_to_xterm() {
     printf "%d;%d;%d" "0x$r" "0x$g" "0x$b"
 }
 
-
 # Some aliases use the above functions, so declare them after the functions
 #
 alias ..='up'
+alias cat='bat'
 alias clean='~/.nixos/scripts/clean.sh'
 alias colors='~/.config/zsh/color-test.sh'
 alias dd='dd status=progress'
