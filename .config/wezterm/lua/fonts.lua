@@ -28,8 +28,8 @@ function M.apply_to_config(config)
 		harfbuzz_features = { "calt", "liga", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08" },
 	})
 	config.underline_position = "200%"
-	config.cell_width = 0.95
-	config.line_height = 1.05
+	-- config.cell_width = 0.95
+	-- config.line_height = 1.05
 end
 
 return M
