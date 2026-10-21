@@ -33,7 +33,7 @@
 # Reload using `exec bash`
 
 source "${HOME}/.config/bash/env.sh"
-source "${HOME}/.config/bash/aliases-and-functions.sh"
+source "${HOME}/.config/bash/functions-and-aliases.sh"
 
 source "${HOME}/.config/bash/atuin.sh"
 source "${HOME}/.config/bash/devenv.sh"
