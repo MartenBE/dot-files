@@ -78,4 +78,5 @@ CHARS = {
     nbsp = "␣",
     extends = "⟩",
     precedes = "⟨",
+    showbreak = "↪",
 }

@@ -10,6 +10,7 @@ secrets.sh
 
 .config/cosmic/com.system76.CosmicTheme.Light/
 .config/cosmic/com.system76.CosmicTheme.Dark/
+.config/cosmic/com.system76.CosmicBackground/v1/output.*
 
 .config/zellij/config.kdl.bak*
 

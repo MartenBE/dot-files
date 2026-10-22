@@ -33,13 +33,7 @@ up() {
 }
 
 csv() {
-    mlr --icsv --opprint --barred-unicode --always-color cat "${1}" \
-    | less --RAW-CONTROL-CHARS --chop-long-lines --header=4
-}
-
-tsv() {
-    mlr --itsv --opprint --barred-unicode --always-color cat "${1}" \
-    | less --RAW-CONTROL-CHARS --chop-long-lines --header=4
+    ov --quit-if-one-screen --view-mode csv "${1}"
 }
 
 json() {
@@ -48,10 +42,6 @@ json() {
 
 yaml() {
     jaq --indent 4 --to yaml . "${1}" | bat --language yaml --file-name "${1}"
-}
-
-toml() {
-    jaq --to toml . "${1}" | bat --language toml --file-name "${1}"
 }
 
 hash_folder() {
