@@ -10,25 +10,34 @@ gpgsign = false
 
 [delta]
 # https://github.com/dandavison/delta/discussions/2134
+# Theme-dependent options live in the `vscode-dark`/`vscode-light` features below,
+# because options in this section would override those of any feature.
+features = vscode-dark
 file-added-label = "+ Added"
 file-copied-label = "+ Copied"
 file-decoration-style = "#444444 ol ul"
 file-modified-label = "~ Modified"
 file-removed-label = "- Removed"
 file-renamed-label = "→ Renamed"
-file-style = "normal"
-hunk-header-decoration-style = "#444444 ul"
-hunk-header-file-style = "#444444"
-hunk-header-line-number-style = "#444444"
-hunk-header-style = "#444444 file line-number omit-code-fragment"
-hunk-label = " Hunk"
-hyperlinks = true
+file-style = "normal bold"
+hunk-header-style = "omit"
 line-numbers = true
 line-numbers-left-style = "#444444"
 line-numbers-right-style = "#444444"
+line-numbers-left-format = "{nm:>4} │"
+line-numbers-right-format = "{np:>4} │"
 navigate = true
-syntax-theme = "Visual Studio Dark+" # `#444444` is the bat color for grid.
 tabs = 4
+
+# `#444444` is the bat color for grid.
+[delta "vscode-dark"]
+dark = true
+syntax-theme = "Dark+"
+
+# `#dddddd` is the light counterpart of `#444444`.
+[delta "vscode-light"]
+light = true
+syntax-theme = "Light+"
 
 [diff]
 algorithm = histogram

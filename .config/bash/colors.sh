@@ -167,10 +167,12 @@ __flyline_sync_theme() {
             TERMINAL_COLOR_THEME="light"
             __flyline_apply_light
             starship config palette vscode-light
+            export DELTA_FEATURES="vscode-light"
         else
             TERMINAL_COLOR_THEME="dark"
             __flyline_apply_dark
             starship config palette vscode-dark
+            export DELTA_FEATURES="vscode-dark"
         fi
     fi
     return "${status}"
