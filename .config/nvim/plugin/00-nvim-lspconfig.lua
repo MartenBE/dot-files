@@ -109,6 +109,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
+local frame_index = 0
 vim.api.nvim_create_autocmd("LspProgress", {
     group = vim.api.nvim_create_augroup("lsp-progress", { clear = true }),
     callback = function(args)
@@ -122,13 +123,14 @@ vim.api.nvim_create_autocmd("LspProgress", {
         local msg_id = ("progress-lsp-%s"):format(client_id)
         local title = ("[%s] %s"):format(client.name or client_id, value.title)
         local msg = value.message or "finished"
+        frame_index = frame_index % #LSP_SYMBOLS.indicator_frames + 1
 
         if value.kind == "end" then
             vim.api.nvim_echo({ { msg } }, false, {
                 id = msg_id,
                 kind = "progress",
                 source = "vim.lsp",
-                title = title,
+                title = LSP_SYMBOLS.done .. " " .. title,
                 status = "success",
             })
         else -- "begin" or "report"
@@ -136,7 +138,7 @@ vim.api.nvim_create_autocmd("LspProgress", {
                 id = msg_id,
                 kind = "progress",
                 source = "vim.lsp",
-                title = title,
+                title = LSP_SYMBOLS.indicator_frames[frame_index] .. " " .. title,
                 status = "running",
                 percent = value.percentage,
             })

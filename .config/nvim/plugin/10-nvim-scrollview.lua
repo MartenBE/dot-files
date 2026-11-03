@@ -34,5 +34,5 @@ require("scrollview").setup({
     trail_symbol = CHARS.nbsp,
 })
 
-require('scrollview.contrib.gitsigns').setup({
-})
+-- require('scrollview.contrib.gitsigns').setup({
+-- })

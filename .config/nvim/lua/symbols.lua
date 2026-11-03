@@ -38,6 +38,12 @@ LSP_SYMBOLS = {
     label = "LSP",
     action = "", -- nf-oct-light_bulb
     code_lens = "", -- nf-fa-search
+    indicator_frames = { "|", "/", "-", "\\" },
+    -- indicator_frames = { ".  ", ".. ", "..." },
+    -- indicator_frames = { "◜", "◝", "◞", "◟" },
+    -- indicator_frames = { '⠋', '⠙', '⠹', '⠸', '⠼','⠴', '⠦', '⠧', '⠇', '⠏' },
+    -- indicator_frames = { "🌘", "🌗","🌖","🌕","🌔", "🌓", "🌒", "🌑", },
+    done = "✓",
 }
 
 LUALINE_SYMBOLS = {
