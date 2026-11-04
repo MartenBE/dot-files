@@ -35,8 +35,8 @@ function M.apply_to_config(config)
 		-- Scroll
 		{ key = "d", mods = "LEADER", action = wezterm.action.ScrollByPage(0.5) },
 		{ key = "u", mods = "LEADER", action = wezterm.action.ScrollByPage(-0.5) },
-		{ key = "{", mods = "LEADER", action = wezterm.action.ScrollToPrompt(-1) },
-		{ key = "}", mods = "LEADER", action = wezterm.action.ScrollToPrompt(1) },
+		{ key = "[", mods = "LEADER", action = wezterm.action.ScrollToPrompt(-1) },
+		{ key = "]", mods = "LEADER", action = wezterm.action.ScrollToPrompt(1) },
 		{ key = "l", mods = "LEADER", action = wezterm.action.ClearScrollback("ScrollbackAndViewport") },
 
 		-- Tabs

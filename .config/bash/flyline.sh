@@ -26,6 +26,7 @@ flyline history --backend bash
 flyline mouse --mode disabled
 flyline set-cursor --backend terminal
 flyline suggestions set-fuzzy-mode none
+flyline --send-shell-integration-codes full
 
 flyline key remap Ctrl+p Up
 flyline key remap Ctrl+n Down
