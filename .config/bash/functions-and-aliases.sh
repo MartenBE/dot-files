@@ -59,7 +59,7 @@ hash_folder() {
 }
 
 hex_to_xterm() {
-    local hex="$1"
+    local hex="${1}"
 
     # Remove leading #
     hex="${hex#\#}"
@@ -79,6 +79,37 @@ hex_to_xterm() {
     printf "%d;%d;%d" "0x$r" "0x$g" "0x$b"
 }
 
+dig_short() {
+    local name="${1}"
+    shift
+
+    local output
+    local type 
+    local records=""
+    local servers=""
+
+    for type in "A" "AAAA"; do
+        # `command` bypasses the dig alias, so this doesn't call itself recursively.
+        output=$(command dig +noall +answer +identify "${@}" -q "${name}" -t "${type}")
+
+        records+=$(grep --invert-match '^;;' <<< "${output}")$'\n'
+        servers+=$(sed --quiet "s/^;; Received .* from /${type} records from /p" <<< "${output}")$'\n'
+    done
+
+    column --table \
+        --table-columns NAME,TTL,CLASS,TYPE,DATA \
+        --table-columns-limit 5 \
+        --output-separator '    ' \
+        <<< "${records}"
+
+    echo
+
+    column --table \
+        --table-columns-limit 2 \
+        --output-separator ' ' \
+        <<< "${servers}"
+}
+
 # Some aliases use the above functions, so declare them after the functions
 #
 alias ..='up'
@@ -87,6 +118,7 @@ alias clean='~/.nixos/scripts/clean.sh'
 alias colors='~/.config/zsh/color-test.sh'
 alias dd='dd status=progress'
 alias df='dysk --units binary --bar-width 18 --cols mount_point+size+used+free+use+type+disk+filesystem --sort mount_point'
+alias dig="dig_short"
 alias du='dua'
 alias gitd='git diff | delta'
 alias gitds='git diff | delta --side-by-side'
@@ -103,3 +135,4 @@ alias update='~/.nixos/scripts/update.sh'
 alias vi='nvim'
 alias vim='nvim'
 alias yt-dlp='yt-dlp --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --write-subs --sub-format srt --sub-langs en,nl'
+
