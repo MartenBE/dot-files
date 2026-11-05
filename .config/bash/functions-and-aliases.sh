@@ -84,7 +84,8 @@ dig_short() {
     shift
 
     local output
-    local type 
+    local type
+
     local records=""
     local servers=""
 
@@ -96,11 +97,15 @@ dig_short() {
         servers+=$(sed --quiet "s/^;; Received .* from /${type} records from /p" <<< "${output}")$'\n'
     done
 
-    column --table \
-        --table-columns NAME,TTL,CLASS,TYPE,DATA \
-        --table-columns-limit 5 \
-        --output-separator '    ' \
-        <<< "${records}"
+    if [[ -z "${records//$'\n'/}" ]]; then
+        echo "No records found for ${name}"
+    else
+        column --table \
+            --table-columns NAME,TTL,CLASS,TYPE,DATA \
+            --table-columns-limit 5 \
+            --output-separator '    ' \
+            <<< "${records}"
+    fi
 
     echo
 
@@ -135,4 +140,3 @@ alias update='~/.nixos/scripts/update.sh'
 alias vi='nvim'
 alias vim='nvim'
 alias yt-dlp='yt-dlp --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --write-subs --sub-format srt --sub-langs en,nl'
-
