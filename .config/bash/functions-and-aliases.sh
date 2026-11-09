@@ -1,87 +1,69 @@
 #!/usr/bin/env bash
 
-keys() {
-    cat <<"EOF"
-Readline keybindings:
+# "For almost every purpose, shell functions are preferable to aliases."
+# ~ https://www.gnu.org/software/bash/manual/html_node/Aliases.html
 
-movement:                           deletion
+# Use `command` and `builtin` to prevent recursion when a function has the same name as a command.
 
-cp myfolder dir/                    cp myfolder dir/
-<------|            C-a (line)      -------|            C-u (line)
-   <---|            M-b (word)         ----|            C-w (word)
-      <|            C-b (char)             |---         M-d
-       |>           C-f (char)             |---         M-backspace (word boundary)
-       |-->         M-f (word)             |--------    C-k (line)
-       |------->    C-e (line)             |            C-d (char)
-EOF
+# NixOS's `/etc/bashrc` defines these aliases. Aliases take priority over functions, so we need to remove them.
+unalias l ll ls 2>/dev/null
+
+# TODO:
+#
+#   environment.shellAliases = {
+#     l = null;
+#     ll = null;
+#     ls = null;
+#   };
+#
+
+# https://github.com/eza-community/eza?tab=readme-ov-file#display-options
+EZA_COMMON_DISPLAY=(--hyperlink --icons)
+# https://github.com/eza-community/eza?tab=readme-ov-file#filtering-options
+EZA_COMMON_FILTERING=(--group-directories-first)
+# https://github.com/eza-community/eza?tab=readme-ov-file#long-view-options
+EZA_COMMON_LONG=(--binary --extended --git --git-repos --group --header --links --time-style "+%a %_d %b %Y %R")
+
+function ..() { 
+    up "${@}"
 }
 
-mkcd() {
-    mkdir -p "${1}" && cd "./${1}" # `./` to prevent expansion from zoxide.
+function cat() { 
+    bat "${@}"
 }
 
-up() {
-    local count=${1:-1}
-    local up_path=""
-
-    local i
-    for ((i = 0; i < count; i++)); do
-        up_path="../${up_path}"
-    done
-
-    cd "${up_path}"
+function cd() {
+    z "${@}"
 }
 
-csv() {
+function clean() { 
+    ~/.nixos/scripts/clean.sh
+}
+
+function colors() { 
+    ~/.config/bash/color-test.sh
+}
+
+function csv() {
     ov --quit-if-one-screen --view-mode csv "${1}"
 }
 
-json() {
-    jaq --indent 4 . "${1}" | bat --language json --file-name "${1}"
+function dd() {
+     command dd status=progress "${@}"
 }
 
-yaml() {
-    jaq --indent 4 --to yaml . "${1}" | bat --language yaml --file-name "${1}"
+function df() {
+    dysk --units binary --bar-width 18 --cols mount_point+size+used+free+use+type+disk+filesystem --sort mount_point
 }
 
-hash_folder() {
-    local input_folder="$1"
-    local hash_command="${2:-sha256sum}"
-
-    echo "Hashing folder: \"${input_folder}\" using \"${hash_command}\""
-
-    (
-        # Cd to the input folder to ensure the relative paths outputted by find
-        # are consistent and not affected by the current working directory.
-        cd "${input_folder}"
-        find . -type f -exec "${hash_command}" {} \; | sort | "${hash_command}"
-    )
-}
-
-hex_to_xterm() {
-    local hex="${1}"
-
-    # Remove leading #
-    hex="${hex#\#}"
-
-    # Validate length
-    if [[ "${#hex}" -ne "6" ]]; then
-        echo "Invalid hex color: ${1}"
-        return 1
-    fi
-
-    # Extract RGB components
-    local r="${hex:0:2}"
-    local g="${hex:2:2}"
-    local b="${hex:4:2}"
-
-    # Convert to decimal
-    printf "%d;%d;%d" "0x$r" "0x$g" "0x$b"
-}
-
-dig_short() {
+function dig() {
     local name="${1}"
     shift
+
+    if [[ -z "${name}" ]]; then
+        echo "Usage: dig <name> [dig options]"
+        return 1
+    fi
 
     local output
     local type
@@ -90,7 +72,6 @@ dig_short() {
     local servers=""
 
     for type in "A" "AAAA"; do
-        # `command` bypasses the dig alias, so this doesn't call itself recursively.
         output=$(command dig +noall +answer +identify "${@}" -q "${name}" -t "${type}")
 
         records+=$(grep --invert-match '^;;' <<< "${output}")$'\n'
@@ -115,28 +96,144 @@ dig_short() {
         <<< "${servers}"
 }
 
-# Some aliases use the above functions, so declare them after the functions
-#
-alias ..='up'
-alias cat='bat'
-alias clean='~/.nixos/scripts/clean.sh'
-alias colors='~/.config/zsh/color-test.sh'
-alias dd='dd status=progress'
-alias df='dysk --units binary --bar-width 18 --cols mount_point+size+used+free+use+type+disk+filesystem --sort mount_point'
-alias dig="dig_short"
-alias du='dua'
-alias gitd='git diff | delta'
-alias gitds='git diff | delta --side-by-side'
-alias gitg='git-graph --color always | bat'
-alias gits='git status'
-alias help='~/.config/zsh/help.zsh'
-alias hexyl='hexyl --no-squeezing --character-table ascii'
-alias less='less --RAW-CONTROL-CHARS'
-alias ping='ping -t 88' # People seeing my pings won't be able to guess my OS
-alias pubip='curl icanhazip.com'
-alias rebuild='(cd ~/.nixos && nix flake update && sudo nixos-rebuild switch --flake "${HOME}/.nixos#$(hostname)")'
-alias sshnk='ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no"'
-alias update='~/.nixos/scripts/update.sh'
-alias vi='nvim'
-alias vim='nvim'
-alias yt-dlp='yt-dlp --format "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --write-subs --sub-format srt --sub-langs en,nl'
+function du() { 
+    dua
+}
+
+function gitd() { 
+    git diff | delta
+}
+
+function gitds() { 
+    git diff | delta --side-by-side
+}
+
+function gitg() { 
+    git-graph --color always | bat
+}
+
+function gits() { 
+    git status
+}
+
+function hexyl() { 
+    command hexyl --no-squeezing --character-table ascii "${@}" | ov --quit-if-one-screen
+}
+
+function hex_to_xterm() {
+    local hex="${1}"
+
+    # Remove leading #
+    hex="${hex#\#}"
+
+    # Validate length
+    if [[ "${#hex}" -ne "6" ]]; then
+        echo "Invalid hex color: ${1}"
+        return 1
+    fi
+
+    # Extract RGB components
+    local r="${hex:0:2}"
+    local g="${hex:2:2}"
+    local b="${hex:4:2}"
+
+    # Convert to decimal
+    printf "%d;%d;%d" "0x$r" "0x$g" "0x$b"
+}
+
+function json() {
+    jaq --indent 4 . "${1}" | bat --language json --file-name "${1}"
+}
+
+function keys() {
+
+    command cat <<"EOF"
+
+Readline keybindings:
+
+movement:                           deletion
+
+cp myfolder dir/                    cp myfolder dir/
+<------|            C-a (line)      -------|            C-u (line)
+   <---|            M-b (word)         ----|            C-w (word)
+      <|            C-b (char)             |---         M-d
+       |>           C-f (char)             |---         M-backspace (word boundary)
+       |-->         M-f (word)             |--------    C-k (line)
+       |------->    C-e (line)             |            C-d (char)
+EOF
+}
+
+function less() { 
+    command less --RAW-CONTROL-CHARS "${@}"
+}
+
+function ll {
+    eza "${EZA_COMMON_DISPLAY[@]}" "${EZA_COMMON_FILTERING[@]}" "${EZA_COMMON_LONG[@]}" --long --all "${@}"
+}
+ 
+function ls {
+    eza "${EZA_COMMON_DISPLAY[@]}" "${EZA_COMMON_FILTERING[@]}" "${@}"
+}
+ 
+function lt {
+    eza "${EZA_COMMON_DISPLAY[@]}" "${EZA_COMMON_LONG[@]}" --long --all --tree "${@}"
+}
+
+function mkcd() {
+    # shellcheck disable=SC2164
+    mkdir -p "${1}" && builtin cd "${1}" # `builtin` to prevent expansion from zoxide.
+}
+
+# People seeing my pings won't be able to guess my OS.
+function ping() { 
+    command ping -t 88 "${@}"
+}  
+
+function pubip() { 
+    curl icanhazip.com
+}
+
+function up() {
+    local count=${1:-1}
+    local up_path=""
+
+    local i
+    for ((i = 0; i < count; i++)); do
+        up_path="../${up_path}"
+    done
+
+    # shellcheck disable=SC2164
+    builtin cd "${up_path}"
+}
+
+function rebuild() {
+    (
+        builtin cd ~/.nixos \
+        && nix flake update \
+        && sudo nixos-rebuild switch --flake "${HOME}/.nixos#$(hostname)"
+    )
+}
+
+function sshnk() { 
+    ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no" "${@}"
+}
+
+function tree {
+    eza "${EZA_COMMON_DISPLAY[@]}" --tree "${@}"
+}
+
+function update() {
+    ~/.nixos/scripts/update.sh
+}
+
+function vi() { 
+    nvim "${@}"
+}
+
+function vim() { 
+    nvim "${@}"
+}
+
+function yaml() {
+    jaq --indent 4 --to yaml . "${1}" | bat --language yaml --file-name "${1}"
+}

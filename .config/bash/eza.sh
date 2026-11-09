@@ -34,15 +34,3 @@ export EZA_COLORS
 # - https://github.com/eza-community/eza/issues/315
 # - https://github.com/eza-community/eza/issues/509
 # - https://github.com/eza-community/eza/pull/575
-
-# https://github.com/eza-community/eza?tab=readme-ov-file#display-options
-EZA_COMMON_DISPLAY="--hyperlink --icons"
-# https://github.com/eza-community/eza?tab=readme-ov-file#filtering-options
-EZA_COMMON_FILTERING="--group-directories-first"
-# https://github.com/eza-community/eza?tab=readme-ov-file#long-view-options
-EZA_COMMON_LONG="--binary --extended --git --git-repos --group --header --links --time-style \"+%a %_d %b %Y %R\""
-
-alias ll="eza ${EZA_COMMON_DISPLAY} ${EZA_COMMON_FILTERING} ${EZA_COMMON_LONG} --long --all"
-alias ls="eza ${EZA_COMMON_DISPLAY} ${EZA_COMMON_FILTERING}"
-alias lt="eza ${EZA_COMMON_DISPLAY} ${EZA_COMMON_LONG} --long --all --tree"
-alias tree="eza ${EZA_COMMON_DISPLAY} --tree"
