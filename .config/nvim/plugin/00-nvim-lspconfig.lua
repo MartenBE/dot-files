@@ -87,17 +87,22 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         if client:supports_method("textDocument/inlineCompletion") then
+            -- Close the completion menu after accepting, otherwise a later <CR> sends a pum <C-e>
+            -- which restores the originally typed text and wipes the accepted suggestion.
+            -- See the <CR> mapping in autocomplete.lua for more information.
             vim.keymap.set("i", "<M-l>", function()
                 if not vim.lsp.inline_completion.get() then
                     -- return "<Esc><Right>"
                     return "<M-l>"
                 end
+                return vim.fn.pumvisible() == 1 and "<C-e>" or ""
             end, { buffer = bufnr, expr = true, desc = "Accept the current inline completion" })
 
             vim.keymap.set("i", "<C-e>", function()
                 if not vim.lsp.inline_completion.get() then
                     return "<C-e>"
                 end
+                return vim.fn.pumvisible() == 1 and "<C-e>" or ""
             end, { buffer = bufnr, expr = true, desc = "Accept the current inline completion" })
 
             vim.lsp.inline_completion.enable(true, { bufnr = bufnr })
