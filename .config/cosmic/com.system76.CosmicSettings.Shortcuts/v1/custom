@@ -2,7 +2,8 @@
     (
         modifiers: [],
         key: "Print",
-    ): Spawn("~/.nixos/modules/cosmic/screenshot.sh"),
+        description: Some("Take screenshot"),
+    ): Spawn("systemd-run --user --scope --unit=app-org.flameshot.Flameshot-$$ flameshot gui"),
     (
         modifiers: [
             Super,
