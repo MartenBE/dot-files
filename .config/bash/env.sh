@@ -2,7 +2,11 @@
 
 export VISUAL="nvim"
 export EDITOR="${VISUAL}"
-export MANPAGER="nvim -c 'Man!'"
+
+# OV uses 20% of the terminal width for the sidebar by default,
+# so we set MANWIDTH to 80% of the terminal width.
+export MANWIDTH=$(( $(tput cols) * 80 / 100 )) 
+export MANPAGER="ov --view-mode man --sidebar-mode sections"
 
 # https://specifications.freedesktop.org/basedir/latest/
 export XDG_CONFIG_HOME="${HOME}/.config"
