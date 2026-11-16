@@ -10,12 +10,14 @@ General:
     SearchHighlight:
       Background: "#fce094" # NeoVimYellow from CurSearch highlight group
       Foreground: "#1F1F1F" # Black
-    SectionLine:
-      Foreground: "#569CD6" # vscBlue
     SelectActive:
       Background: "#264F78"
     SelectCopied:
       Background: "#264F78"
+    Header:
+      Bold: false
+    SectionLine:
+      Bold: false
 
 Mode:
   bat:
@@ -33,9 +35,9 @@ Mode:
   man:
     SectionDelimiter: ^[^\s]
     Wrap: "word"
-  markdown:
-    SectionDelimiter: "^#"
-    Wrap: "word"
+  glow:
+    SectionDelimiter: ^\s{0,2}#
+    Wrap: "none"
 
 # Less keybinds taken from https://github.com/noborus/ov/blob/master/ov-less.yaml .
 DefaultKeyBind: "disable"

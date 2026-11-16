@@ -179,6 +179,21 @@ function lt {
     eza "${EZA_COMMON_DISPLAY[@]}" "${EZA_COMMON_LONG[@]}" --long --all --tree "${@}"
 }
 
+function md(){
+    # TODO: https://github.com/charmbracelet/glow/pull/1023 .
+    local style_file
+    if [ "${TERMINAL_COLOR_THEME}" = "light" ]; then
+        style_file="${HOME}/.config/glow/light.json"
+    else
+        style_file="${HOME}/.config/glow/dark.json"
+    fi
+
+    # 20 is the width of the sidebar in ov.
+    local width=$(( (100 - 20) * $(tput cols) / 100 ))
+
+    glow -s "${style_file}" -w  "${width}" "${@}" | ov --view-mode glow --sidebar-mode sections
+}
+
 function mkcd() {
     # shellcheck disable=SC2164
     mkdir -p "${1}" && builtin cd "${1}" # `builtin` to prevent expansion from zoxide.

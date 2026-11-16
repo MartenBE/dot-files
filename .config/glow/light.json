@@ -1,0 +1,185 @@
+{
+    "document": {
+        "block_prefix": "\n",
+        "block_suffix": "\n",
+        "margin": 2
+    },
+    "block_quote": {
+        "indent": 1,
+        "indent_token": "│ ",
+        "color": "#59636E"
+    },
+    "paragraph": {},
+    "list": {
+        "level_indent": 2
+    },
+    "heading": {
+        "block_suffix": "\n",
+        "bold": true
+    },
+    "h1": {
+        "prefix": "# ",
+        "block_suffix": "\n───────────────────────────────────────────────────────────────────────\n"
+    },
+    "h2": {
+        "prefix": "## ",
+        "block_suffix": "\n───────────────────────────────────────────────────────────────────────\n"
+    },
+    "h3": {
+        "prefix": "### "
+    },
+    "h4": {
+        "prefix": "#### "
+    },
+    "h5": {
+        "prefix": "##### "
+    },
+    "h6": {
+        "prefix": "###### ",
+        "color": "#59636E"
+    },
+    "text": {},
+    "strikethrough": {
+        "crossed_out": true
+    },
+    "emph": {
+        "italic": true
+    },
+    "strong": {
+        "bold": true
+    },
+    "hr": {
+        "color": "#D1D9E0",
+        "format": "\n───────────────────────────────────────────────────────────────────────\n"
+    },
+    "item": {
+        "block_prefix": "• "
+    },
+    "enumeration": {
+        "block_prefix": ". "
+    },
+    "task": {
+        "ticked": "[✓] ",
+        "unticked": "[ ] "
+    },
+    "link": {
+        "color": "#0969DA",
+        "underline": true
+    },
+    "link_text": {
+        "color": "#0969DA"
+    },
+    "image": {
+        "color": "#0969DA",
+        "underline": true
+    },
+    "image_text": {
+        "color": "#59636E",
+        "format": "Image: {{.text}} →"
+    },
+    "code": {
+        "prefix": " ",
+        "suffix": " ",
+        "background_color": "#EFF1F3"
+    },
+    "code_block": {
+        "margin": 2,
+        "chroma": {
+            "error": {
+                "color": "#CD3131"
+            },
+            "comment": {
+                "color": "#008000"
+            },
+            "comment_preproc": {
+                "color": "#0000FF"
+            },
+            "keyword": {
+                "color": "#0000FF"
+            },
+            "keyword_reserved": {
+                "color": "#AF00DB"
+            },
+            "keyword_namespace": {
+                "color": "#AF00DB"
+            },
+            "keyword_type": {
+                "color": "#0000FF"
+            },
+            "operator": {
+                "color": "#000000"
+            },
+            "punctuation": {
+                "color": "#000000"
+            },
+            "name": {
+                "color": "#001080"
+            },
+            "name_builtin": {
+                "color": "#795E26"
+            },
+            "name_tag": {
+                "color": "#800000"
+            },
+            "name_attribute": {
+                "color": "#E50000"
+            },
+            "name_class": {
+                "color": "#267F99"
+            },
+            "name_constant": {
+                "color": "#0070C1"
+            },
+            "name_decorator": {
+                "color": "#795E26"
+            },
+            "name_exception": {
+                "color": "#267F99"
+            },
+            "name_function": {
+                "color": "#795E26"
+            },
+            "name_other": {
+                "color": "#001080"
+            },
+            "literal": {},
+            "literal_number": {
+                "color": "#098658"
+            },
+            "literal_date": {},
+            "literal_string": {
+                "color": "#A31515"
+            },
+            "literal_string_escape": {
+                "color": "#EE0000"
+            },
+            "generic_deleted": {
+                "color": "#A31515"
+            },
+            "generic_emph": {
+                "italic": true
+            },
+            "generic_inserted": {
+                "color": "#098658"
+            },
+            "generic_strong": {
+                "bold": true
+            },
+            "generic_subheading": {
+                "color": "#800000",
+                "bold": true
+            },
+            "background": {
+                "background_color": "#FFFFFF"
+            }
+        }
+    },
+    "table": {},
+    "definition_list": {},
+    "definition_term": {},
+    "definition_description": {
+        "block_prefix": ": "
+    },
+    "html_block": {},
+    "html_span": {}
+}
