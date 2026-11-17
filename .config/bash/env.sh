@@ -2,7 +2,7 @@
 
 export VISUAL="nvim"
 export EDITOR="${VISUAL}"
-export PAGER="ov"
+export PAGER="ov --quit-if-one-screen"
 
 # OV uses 20% of the terminal width for the sidebar by default,
 # so we set MANWIDTH to 80% of the terminal width.
