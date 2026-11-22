@@ -37,6 +37,7 @@ vim.opt.fillchars = {
     foldopen = CHEVRONS.down,
     foldsep = " ",
     fold = " ",
+    foldinner = " ",
 }
 vim.opt.listchars = { -- TODO: Change to `vim.o.listchars` when https://github.com/neovim/neovim/issues/20107
     eol = CHARS.eol,

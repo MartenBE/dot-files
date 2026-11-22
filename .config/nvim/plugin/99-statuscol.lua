@@ -31,9 +31,7 @@ require("statuscol").setup({
         },
         {
             -- %C fold column for currently drawn line
-            -- text = { "%C" },
-
-            text = { require("statuscol.builtin").foldfunc }, -- Needed for statuscol functionality like do not print the fold depth digits.
+            text = { "%C" },
             click = "v:lua.ScFa",
         },
         {
