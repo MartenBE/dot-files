@@ -1,7 +1,7 @@
 vim.pack.add({ "https://github.com/lewis6991/gitsigns.nvim" })
 
 require("gitsigns").setup({
-    sign_priority = 100, -- So it doesn't conflict with diagnostic signs (gitsigns left, rest (LSP, ...) right)
+    attach_to_untracked = true,
 })
 
 vim.keymap.set("n", "<leader>gb", "<cmd>Gitsigns blame<cr>", { desc = "Git blame" })

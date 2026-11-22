@@ -47,7 +47,6 @@ LSP_SYMBOLS = {
 }
 
 LUALINE_SYMBOLS = {
-    git = "󰊢", -- nf-md-git
     searchcount = "", -- nf-fa-search
     selectioncount = "󰦨", -- nf-md-text
 }
@@ -76,13 +75,24 @@ GIT_SYMBOLS = {
     conflict = "", -- nf-dev-git_pull_request
 }
 
+CHEVRONS = {
+    up = "", -- nf-fa-chevron_up
+    right = "", -- nf-fa-chevron_right
+    down = "", -- nf-fa-chevron_down
+    left = "", -- nf-fa-chevron_left
+}
+
+LINES = {
+    vertical = "│",
+}
+
 CHARS = {
     diff = "╱",
     tab = "» ",
     space = "•",
     eol = "↲",
     nbsp = "␣",
-    extends = "⟩",
-    precedes = "⟨",
+    extends = CHEVRONS.right,
+    precedes = CHEVRONS.left,
     showbreak = "↪",
 }

@@ -80,8 +80,11 @@ require("lualine").setup({
         },
         lualine_b = {
             {
+                "branch",
+                icon = POWERLINE_SYMBOLS.git_branch,
+            },
+            {
                 "diff",
-                icon = LUALINE_SYMBOLS.git .. " ",
             },
             {
                 "diagnostics",

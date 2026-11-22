@@ -29,6 +29,7 @@ function M.apply_to_config(config)
 	config.audible_bell = "Disabled"
 	config.warn_about_missing_glyphs = false
 	config.ui_key_cap_rendering = "Emacs"
+    config.allow_square_glyphs_to_overflow_width = "Never"
 end
 
 return M

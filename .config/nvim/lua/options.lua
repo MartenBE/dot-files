@@ -6,6 +6,8 @@ vim.o.colorcolumn = "80,120" -- Show col for max line length
 vim.o.confirm = true -- Display confirm dialog when using :q on unsaved files
 vim.o.cursorline = true -- Highlight cursorline
 vim.o.expandtab = true -- Hitting Tab in insert mode will produce the appropriate number of spaces
+vim.o.foldcolumn = "auto" -- Draw the foldcolumn
+vim.o.foldlevelstart = 99 -- Open all folds by default, otherwise all folds are closed by default
 vim.o.ignorecase = true -- Ignore case by default
 vim.o.inccommand = "split" -- Show live preview of substitution
 vim.o.list = false -- Do not show whitespace characters by default
@@ -28,21 +30,28 @@ vim.o.termguicolors = true -- If term supports true color then enable
 vim.o.timeoutlen = 500 -- Don"t wait a full second for mappings to be parsed (notices with Comments.nvim)
 vim.o.winborder = default_border -- Default border style of floating windows
 vim.o.wrap = false -- Don't wrap lines
-vim.o.foldlevelstart = 99 -- Open all folds by default, otherwise all folds are closed by default
 
 vim.opt.fillchars = {
     diff = CHARS.diff, -- Don't use `-------------...` to display lines deleted in local compared to remote in git diff. Note: this is not a regular slash!
+    foldclose = CHEVRONS.right,
+    foldopen = CHEVRONS.down,
+    foldsep = " ",
+    fold = " ",
 }
 vim.opt.listchars = { -- TODO: Change to `vim.o.listchars` when https://github.com/neovim/neovim/issues/20107
-    tab = CHARS.tab,
-    lead = CHARS.space,
-    space = CHARS.space,
-    trail = CHARS.space,
     eol = CHARS.eol,
-    nbsp = CHARS.nbsp,
     extends = CHARS.extends,
+    lead = CHARS.space,
+    nbsp = CHARS.nbsp,
     precedes = CHARS.precedes,
+    space = CHARS.space,
+    tab = CHARS.tab,
+    trail = CHARS.space,
 } -- Symbols to show instead of whitespace characters
+
+vim.o.foldtext = function() -- Keep the original line at the start of closed folds
+    return vim.fn.getline(vim.v.foldstart) .. "..."
+end
 
 if vim.fn.executable("rg") == 1 then
     vim.o.grepprg = "rg --vimgrep --hidden --smart-case" -- Use ripgrep for grepping
