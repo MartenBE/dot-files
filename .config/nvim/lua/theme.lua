@@ -53,6 +53,13 @@ local function set_global_color_theme()
     vim.api.nvim_set_hl(0, "ScrollViewConflictsBottom", { fg = c.vscRed })
     vim.api.nvim_set_hl(0, "EndOfBuffer", { fg = c.vscLineNumber })
 
+    -- TODO: https://github.com/Mofiqul/vscode.nvim/pull/252
+    vim.api.nvim_set_hl(0, "@markup.heading.2.markdown", { fg = c.vscBlue, bg = "NONE", bold = true })
+    vim.api.nvim_set_hl(0, "@markup.heading.3.markdown", { fg = c.vscBlue, bg = "NONE", bold = true })
+    vim.api.nvim_set_hl(0, "@markup.heading.4.markdown", { fg = c.vscBlue, bg = "NONE", bold = true })
+    vim.api.nvim_set_hl(0, "@markup.heading.5.markdown", { fg = c.vscBlue, bg = "NONE", bold = true })
+    vim.api.nvim_set_hl(0, "@markup.heading.6.markdown", { fg = c.vscBlue, bg = "NONE", bold = true })
+
     -- Necessary so that indent-blankline.nvim updates its colors when the background changes.
     require("ibl").update()
 end
