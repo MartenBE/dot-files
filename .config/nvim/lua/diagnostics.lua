@@ -14,8 +14,7 @@ local function diagnostic_format(diagnostic)
     local text = diagnostic_signs[diagnostic.severity]
 
     if diagnostic.source then
-        -- Nerd Font signs need an additional space sometimes.
-        text = text .. "  " .. (shorter_source_names[diagnostic.source] or diagnostic.source)
+        text = text .. " " .. (shorter_source_names[diagnostic.source] or diagnostic.source)
     end
 
     if diagnostic.code then
