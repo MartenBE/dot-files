@@ -33,6 +33,7 @@ vim.o.wrap = false -- Don't wrap lines
 
 vim.opt.fillchars = {
     diff = CHARS.diff, -- Don't use `-------------...` to display lines deleted in local compared to remote in git diff. Note: this is not a regular slash!
+    eob = " ",
     foldclose = CHEVRONS.right,
     foldopen = CHEVRONS.down,
     foldsep = " ",
