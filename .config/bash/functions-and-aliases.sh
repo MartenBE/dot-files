@@ -24,11 +24,11 @@ EZA_COMMON_FILTERING=(--group-directories-first)
 # https://github.com/eza-community/eza?tab=readme-ov-file#long-view-options
 EZA_COMMON_LONG=(--binary --extended --git --git-repos --group --header --links --time-style "+%a %_d %b %Y %R")
 
-function ..() { 
+function ..() {
     up "${@}"
 }
 
-function cat() { 
+function cat() {
     bat "${@}"
 }
 
@@ -36,11 +36,11 @@ function cd() {
     z "${@}"
 }
 
-function clean() { 
+function clean() {
     ~/.nixos/scripts/clean.sh
 }
 
-function colors() { 
+function colors() {
     ~/.config/bash/color-test.sh
 }
 
@@ -49,7 +49,7 @@ function csv() {
 }
 
 function dd() {
-     command dd status=progress "${@}"
+    command dd status=progress "${@}"
 }
 
 function df() {
@@ -74,8 +74,8 @@ function dig() {
     for type in "A" "AAAA"; do
         output=$(command dig +noall +answer +identify "${@}" -q "${name}" -t "${type}")
 
-        records+=$(grep --invert-match '^;;' <<< "${output}")$'\n'
-        servers+=$(sed --quiet "s/^;; Received .* from /${type} records from /p" <<< "${output}")$'\n'
+        records+=$(grep --invert-match '^;;' <<<"${output}")$'\n'
+        servers+=$(sed --quiet "s/^;; Received .* from /${type} records from /p" <<<"${output}")$'\n'
     done
 
     if [[ -z "${records//$'\n'/}" ]]; then
@@ -85,7 +85,7 @@ function dig() {
             --table-columns NAME,TTL,CLASS,TYPE,DATA \
             --table-columns-limit 5 \
             --output-separator '    ' \
-            <<< "${records}"
+            <<<"${records}"
     fi
 
     echo
@@ -93,30 +93,30 @@ function dig() {
     column --table \
         --table-columns-limit 2 \
         --output-separator ' ' \
-        <<< "${servers}"
+        <<<"${servers}"
 }
 
-function du() { 
+function du() {
     dua
 }
 
-function gitd() { 
+function gitd() {
     git diff | delta
 }
 
-function gitds() { 
+function gitds() {
     git diff | delta --side-by-side
 }
 
-function gitg() { 
+function gitg() {
     git-graph --color always | bat
 }
 
-function gits() { 
+function gits() {
     git status
 }
 
-function hexyl() { 
+function hexyl() {
     command hexyl --no-squeezing --character-table ascii "${@}" | ov --quit-if-one-screen
 }
 
@@ -163,23 +163,23 @@ cp myfolder dir/                    cp myfolder dir/
 EOF
 }
 
-function less() { 
+function less() {
     command less --RAW-CONTROL-CHARS "${@}"
 }
 
 function ll {
     eza "${EZA_COMMON_DISPLAY[@]}" "${EZA_COMMON_FILTERING[@]}" "${EZA_COMMON_LONG[@]}" --long --all "${@}"
 }
- 
+
 function ls {
     eza "${EZA_COMMON_DISPLAY[@]}" "${EZA_COMMON_FILTERING[@]}" "${@}"
 }
- 
+
 function lt {
     eza "${EZA_COMMON_DISPLAY[@]}" "${EZA_COMMON_LONG[@]}" --long --all --tree "${@}"
 }
 
-function md(){
+function md() {
     # TODO: https://github.com/charmbracelet/glow/pull/1023 .
     local style_file
     if [ "${TERMINAL_COLOR_THEME}" = "light" ]; then
@@ -189,9 +189,9 @@ function md(){
     fi
 
     # 20 is the width of the sidebar in ov.
-    local width=$(( (100 - 20) * $(tput cols) / 100 ))
+    local width=$(((100 - 20) * $(tput cols) / 100))
 
-    glow -s "${style_file}" -w  "${width}" "${@}" | ov --view-mode glow --sidebar-mode sections
+    glow -s "${style_file}" -w "${width}" "${@}" | ov --view-mode glow --sidebar-mode sections
 }
 
 function mkcd() {
@@ -200,12 +200,13 @@ function mkcd() {
 }
 
 # People seeing my pings won't be able to guess my OS.
-function ping() { 
+function ping() {
     command ping -t 88 "${@}"
-}  
+}
 
-function pubip() { 
-    curl icanhazip.com
+function pubip() {
+    echo "IPv4: $(curl --silent ipv4.icanhazip.com)"
+    echo "IPv6: $(curl --silent ipv6.icanhazip.com)"
 }
 
 function up() {
@@ -223,13 +224,13 @@ function up() {
 
 function rebuild() {
     (
-        builtin cd ~/.nixos \
-        && nix flake update \
-        && sudo nixos-rebuild switch --flake "${HOME}/.nixos#$(hostname)"
+        builtin cd ~/.nixos &&
+            nix flake update &&
+            sudo nixos-rebuild switch --flake "${HOME}/.nixos#$(hostname)"
     )
 }
 
-function sshnk() { 
+function sshnk() {
     ssh -o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no" "${@}"
 }
 
@@ -241,11 +242,11 @@ function update() {
     ~/.nixos/scripts/update.sh
 }
 
-function vi() { 
+function vi() {
     nvim "${@}"
 }
 
-function vim() { 
+function vim() {
     nvim "${@}"
 }
 
