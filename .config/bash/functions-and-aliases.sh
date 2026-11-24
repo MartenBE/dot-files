@@ -204,9 +204,21 @@ function ping() {
     command ping -t 88 "${@}"
 }
 
-function pubip() {
-    echo "IPv4: $(curl --silent ipv4.icanhazip.com)"
-    echo "IPv6: $(curl --silent ipv6.icanhazip.com)"
+pubip() {
+    local ip
+    local none="/"
+
+    ip=$(curl --silent --fail --max-time 5 https://ipv4.icanhazip.com)
+    if [ -z "${ip}" ]; then
+        ip="${none}"
+    fi
+    echo "IPv4: ${ip}"
+
+    ip=$(curl --silent --fail --max-time 5 https://ipv6.icanhazip.com)
+    if [ -z "${ip}" ]; then
+        ip="${none}"
+    fi
+    echo "IPv6: ${ip}"
 }
 
 function up() {
