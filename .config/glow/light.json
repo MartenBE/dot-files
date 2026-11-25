@@ -6,8 +6,9 @@
     },
     "block_quote": {
         "indent": 1,
-        "indent_token": "│ ",
-        "color": "#59636E"
+        "indent_token": "\u001b[38;2;229;229;229m│\u001b[39m ",
+        "color": "#3B3B3B",
+        "background_color": "#F8F8F8"
     },
     "paragraph": {},
     "list": {
@@ -19,11 +20,11 @@
     },
     "h1": {
         "prefix": "# ",
-        "block_suffix": "\n───────────────────────────────────────────────────────────────────────\n"
+        "block_suffix": "\n\u001b[38;2;209;209;209m───────────────────────────────────────────────────────────────────────\u001b[39m\n"
     },
     "h2": {
         "prefix": "## ",
-        "block_suffix": "\n───────────────────────────────────────────────────────────────────────\n"
+        "block_suffix": "\n\u001b[38;2;209;209;209m───────────────────────────────────────────────────────────────────────\u001b[39m\n"
     },
     "h3": {
         "prefix": "### "
@@ -36,7 +37,7 @@
     },
     "h6": {
         "prefix": "###### ",
-        "color": "#59636E"
+        "color": "#3B3B3B"
     },
     "text": {},
     "strikethrough": {
@@ -49,7 +50,7 @@
         "bold": true
     },
     "hr": {
-        "color": "#D1D9E0",
+        "color": "#D1D1D1",
         "format": "\n───────────────────────────────────────────────────────────────────────\n"
     },
     "item": {
@@ -63,24 +64,25 @@
         "unticked": "[ ] "
     },
     "link": {
-        "color": "#0969DA",
+        "color": "#005FB8",
         "underline": true
     },
     "link_text": {
-        "color": "#0969DA"
+        "color": "#005FB8"
     },
     "image": {
-        "color": "#0969DA",
+        "color": "#005FB8",
         "underline": true
     },
     "image_text": {
-        "color": "#59636E",
+        "color": "#3B3B3B",
         "format": "Image: {{.text}} →"
     },
     "code": {
         "prefix": " ",
         "suffix": " ",
-        "background_color": "#EFF1F3"
+        "background_color": "#E0E0E0",
+        "color": "#3B3B3B"
     },
     "code_block": {
         "margin": 2,
@@ -110,7 +112,7 @@
                 "color": "#000000"
             },
             "punctuation": {
-                "color": "#000000"
+                "color": "#3B3B3B"
             },
             "name": {
                 "color": "#001080"
@@ -170,7 +172,7 @@
                 "bold": true
             },
             "background": {
-                "background_color": "#FFFFFF"
+                "background_color": "#F8F8F8"
             }
         }
     },

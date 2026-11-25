@@ -1,88 +1,90 @@
 #!/usr/bin/env bash
 
-# Based on https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua .
+# VS Code's "Dark Modern" / "Light Modern" themes (syntax colors from "Dark+" / "Light+"), from
+# github.com/microsoft/vscode @ d0ba83679483 (main, 2026-11-25). The comments name the VS Code color
+# key or TextMate scope, look them up again with ~/.claude/skills/vscode-modern/scripts/vscode_colors.py .
 
 ### dark #######################################################################
 
-DARK_VSC_FRONT="#d4d4d4"
-DARK_VSC_BACK="#1f1f1f"
+# Interface (workbench color keys).
+DARK_VSC_FOREGROUND="#cccccc" # editor.foreground
+DARK_VSC_BACKGROUND="#1f1f1f" # editor.background
+DARK_VSC_ACCENT="#0078d4" # focusBorder, statusBarItem.remoteBackground
+DARK_VSC_DESCRIPTION="#9d9d9d" # descriptionForeground
+DARK_VSC_SELECTION="#264f78" # editor.selectionBackground
+DARK_VSC_GHOST_TEXT="#6b6b6b" # editorGhostText.foreground, blended onto editor.background
+DARK_VSC_BRACKET_MATCH="#1c261c" # editorBracketMatch.background, blended onto editor.background
+DARK_VSC_LIST_HIGHLIGHT="#2aaaff" # list.highlightForeground
+DARK_VSC_LIST_FOCUS_BACKGROUND="#04395e" # quickInputList.focusBackground
+DARK_VSC_LIST_FOCUS_FOREGROUND="#ffffff" # quickInputList.focusForeground
+DARK_VSC_LIST_FOCUS_HIGHLIGHT="#2aaaff" # quickInputList.focusHighlightForeground
+DARK_VSC_INPUT_PLACEHOLDER="#989898" # input.placeholderForeground
+DARK_VSC_PICKER_GROUP="#3794ff" # pickerGroup.foreground
+DARK_VSC_PICKER_GROUP_BORDER="#3c3c3c" # pickerGroup.border
+DARK_VSC_WIDGET_BORDER="#313131" # widget.border
+DARK_VSC_SCROLLBAR="#434343" # scrollbarSlider.background, blended onto editor.background
+DARK_VSC_LINE_NUMBER="#6e7681" # editorLineNumber.foreground
+DARK_VSC_GIT_ADDED="#81b88b" # gitDecoration.addedResourceForeground
+DARK_VSC_GIT_UNTRACKED="#73c991" # gitDecoration.untrackedResourceForeground
+DARK_VSC_GIT_MODIFIED="#e2c08d" # gitDecoration.modifiedResourceForeground
+DARK_VSC_GIT_DELETED="#c74e39" # gitDecoration.deletedResourceForeground
+DARK_VSC_GIT_RENAMED="#73c991" # gitDecoration.renamedResourceForeground
+DARK_VSC_GIT_IGNORED="#8c8c8c" # gitDecoration.ignoredResourceForeground
+DARK_VSC_GIT_CONFLICTING="#e4676b" # gitDecoration.conflictingResourceForeground
 
-DARK_VSC_GRAY="#808080"
-DARK_VSC_VIOLET="#646695"
-DARK_VSC_BLUE="#569cd6"
-DARK_VSC_ACCENT_BLUE="#4fc1ff"
-DARK_VSC_DARK_BLUE="#223e55"
-DARK_VSC_MEDIUM_BLUE="#18a2fe"
-DARK_VSC_DISABLED_BLUE="#729db3"
-DARK_VSC_LIGHT_BLUE="#9cdcfe"
-DARK_VSC_GREEN="#6a9955"
-DARK_VSC_BLUE_GREEN="#4ec9b0"
-DARK_VSC_LIGHT_GREEN="#b5cea8"
-DARK_VSC_RED="#f44747"
-DARK_VSC_ORANGE="#ce9178"
-DARK_VSC_LIGHT_RED="#d16969"
-DARK_VSC_YELLOW_ORANGE="#d7ba7d"
-DARK_VSC_YELLOW="#dcdcaa"
-DARK_VSC_DARK_YELLOW="#ffd602"
-DARK_VSC_PINK="#c586c0"
+# Syntax (TextMate scopes).
+DARK_VSC_COMMENT="#6a9955" # comment
+DARK_VSC_STRING="#ce9178" # string
+DARK_VSC_KEYWORD_CONTROL="#c586c0" # keyword.control
+DARK_VSC_FUNCTION="#dcdcaa" # entity.name.function
+DARK_VSC_VARIABLE="#9cdcfe" # variable
+DARK_VSC_INVALID="#f44747" # invalid
+DARK_VSC_HEADING="#569cd6" # markup.heading
+DARK_VSC_INLINE_CODE="#ce9178" # markup.inline.raw
 
-DARK_VSC_SPLIT_DARK="#444444"
-DARK_VSC_SPLIT_THUMB="#424242"
-
-DARK_VSC_SUGGESTION="#6a6a6a"
-
-DARK_VSC_CURSOR_LIGHT="#aeafad"
-DARK_VSC_SELECTION="#264f78"
-
-DARK_VSC_TAB_OUTSIDE="#252526"
-DARK_VSC_TAB_OTHER="#2d2d2d"
-
-DARK_VSC_LEFT_MID="#373737"
-
-DARK_VSC_UI_BLUE="#084671"
-
-# https://github.com/sharkdp/bat/commit/25083232640dfe06334c929cb16333a9bd873195
+# bat draws its grid and line numbers in the `gutterForeground` of its theme, which the themes in
+# ~/.config/bat/themes set to editorLineNumber.foreground (`*_VSC_LINE_NUMBER`). Before that, bat used its
+# built-in grid color #444444 (https://github.com/sharkdp/bat/commit/25083232640dfe06334c929cb16333a9bd873195).
 # Mentioned here for reference, so it is easily found when I want to customize
 # the colors of other tools as well to match.
-# BAT_GRID_COLOR="#444444"
 
 ### light ######################################################################
 
-LIGHT_VSC_FRONT="#343434"
-LIGHT_VSC_BACK="#ffffff"
+# Interface (workbench color keys).
+LIGHT_VSC_FOREGROUND="#3b3b3b" # editor.foreground
+LIGHT_VSC_BACKGROUND="#ffffff" # editor.background
+LIGHT_VSC_ACCENT="#005fb8" # focusBorder, statusBarItem.remoteBackground
+LIGHT_VSC_DESCRIPTION="#3b3b3b" # descriptionForeground
+LIGHT_VSC_SELECTION="#add6ff" # editor.selectionBackground
+LIGHT_VSC_GHOST_TEXT="#888888" # editorGhostText.foreground, blended onto editor.background
+LIGHT_VSC_BRACKET_MATCH="#e5efe5" # editorBracketMatch.background, blended onto editor.background
+LIGHT_VSC_LIST_HIGHLIGHT="#0066bf" # list.highlightForeground
+LIGHT_VSC_LIST_FOCUS_BACKGROUND="#005fb8" # quickInputList.focusBackground
+LIGHT_VSC_LIST_FOCUS_FOREGROUND="#ffffff" # quickInputList.focusForeground
+LIGHT_VSC_LIST_FOCUS_HIGHLIGHT="#ffffff" # quickInputList.focusHighlightForeground
+LIGHT_VSC_INPUT_PLACEHOLDER="#767676" # input.placeholderForeground
+LIGHT_VSC_PICKER_GROUP="#8b949e" # pickerGroup.foreground
+LIGHT_VSC_PICKER_GROUP_BORDER="#e5e5e5" # pickerGroup.border
+LIGHT_VSC_WIDGET_BORDER="#e5e5e5" # widget.border
+LIGHT_VSC_SCROLLBAR="#c1c1c1" # scrollbarSlider.background, blended onto editor.background
+LIGHT_VSC_LINE_NUMBER="#6e7681" # editorLineNumber.foreground
+LIGHT_VSC_GIT_ADDED="#587c0c" # gitDecoration.addedResourceForeground
+LIGHT_VSC_GIT_UNTRACKED="#007100" # gitDecoration.untrackedResourceForeground
+LIGHT_VSC_GIT_MODIFIED="#895503" # gitDecoration.modifiedResourceForeground
+LIGHT_VSC_GIT_DELETED="#ad0707" # gitDecoration.deletedResourceForeground
+LIGHT_VSC_GIT_RENAMED="#007100" # gitDecoration.renamedResourceForeground
+LIGHT_VSC_GIT_IGNORED="#8e8e90" # gitDecoration.ignoredResourceForeground
+LIGHT_VSC_GIT_CONFLICTING="#ad0707" # gitDecoration.conflictingResourceForeground
 
-LIGHT_VSC_GRAY="#000000"
-LIGHT_VSC_VIOLET="#000080"
-LIGHT_VSC_BLUE="#0000ff"
-LIGHT_VSC_ACCENT_BLUE="#267f99"
-LIGHT_VSC_DARK_BLUE="#007acc"
-LIGHT_VSC_MEDIUM_BLUE="#18a2fe"
-LIGHT_VSC_DISABLED_BLUE="#729db3"
-LIGHT_VSC_LIGHT_BLUE="#001080"
-LIGHT_VSC_GREEN="#008000"
-LIGHT_VSC_BLUE_GREEN="#16825d"
-LIGHT_VSC_LIGHT_GREEN="#098658"
-LIGHT_VSC_RED="#ff0000"
-LIGHT_VSC_ORANGE="#c72e0f"
-LIGHT_VSC_LIGHT_RED="#a31515"
-LIGHT_VSC_YELLOW_ORANGE="#800000"
-LIGHT_VSC_YELLOW="#795e26"
-LIGHT_VSC_PINK="#af00db"
-
-LIGHT_VSC_SPLIT_DARK="#dddddd"
-LIGHT_VSC_SPLIT_THUMB="#dfdfdf"
-
-LIGHT_VSC_SUGGESTION="#868686"
-
-LIGHT_VSC_CURSOR_DARK="#6f6f6f"
-LIGHT_VSC_SELECTION="#add6ff"
-
-LIGHT_VSC_TAB_OUTSIDE="#e8e8e8"
-LIGHT_VSC_TAB_OTHER="#cecece"
-
-LIGHT_VSC_LEFT_MID="#e5e5e5"
-
-LIGHT_VSC_UI_BLUE="#084671"
+# Syntax (TextMate scopes).
+LIGHT_VSC_COMMENT="#008000" # comment
+LIGHT_VSC_STRING="#a31515" # string
+LIGHT_VSC_KEYWORD_CONTROL="#af00db" # keyword.control
+LIGHT_VSC_FUNCTION="#795e26" # entity.name.function
+LIGHT_VSC_VARIABLE="#001080" # variable
+LIGHT_VSC_INVALID="#cd3131" # invalid
+LIGHT_VSC_HEADING="#800000" # markup.heading
+LIGHT_VSC_INLINE_CODE="#800000" # markup.inline.raw
 
 ### ls colors ##################################################################
 
@@ -102,42 +104,92 @@ fi
 #     export LS_COLORS="${LS_COLORS}di=34:"
 # fi
 
+### eza ########################################################################
+
+# Prints the colors of the git status column of `eza --git` (see eza.sh), like the file names in VS Code's
+# explorer (gitDecoration.*), for the palette with prefix $1 (DARK or LIGHT). eza has one color for "new",
+# which mostly marks untracked files.
+__eza_git_colors() {
+    local theme="${1}" pair name hex colors=""
+    for pair in ga:GIT_UNTRACKED gm:GIT_MODIFIED gd:GIT_DELETED gv:GIT_RENAMED gt:GIT_MODIFIED gi:GIT_IGNORED gc:GIT_CONFLICTING; do
+        name="${theme}_VSC_${pair#*:}"
+        hex="${!name#\#}"
+        colors+="${pair%%:*}=38;2;$((16#${hex:0:2}));$((16#${hex:2:2}));$((16#${hex:4:2})):"
+    done
+    echo "${colors}"
+}
+
+### fzf ########################################################################
+
+# Prints the --color option of fzf for the palette with prefix $1 (DARK or LIGHT), like VS Code's quick
+# open (quickInput*, quickInputList.*). The background stays the terminal's (editor.background).
+__fzf_colors() {
+    local theme="${1}" pair name colors="--color=${1,,}"
+    for pair in fg:FOREGROUND query:FOREGROUND ghost:INPUT_PLACEHOLDER info:DESCRIPTION header:PICKER_GROUP \
+        hl:LIST_HIGHLIGHT bg+:LIST_FOCUS_BACKGROUND fg+:LIST_FOCUS_FOREGROUND hl+:LIST_FOCUS_HIGHLIGHT \
+        pointer:LIST_FOCUS_FOREGROUND prompt:ACCENT marker:ACCENT spinner:ACCENT \
+        border:WIDGET_BORDER separator:PICKER_GROUP_BORDER scrollbar:SCROLLBAR; do
+        name="${theme}_VSC_${pair#*:}"
+        colors+=",${pair%%:*}:${!name}"
+    done
+    echo "${colors},gutter:-1"
+}
+
 ### completion #################################################################
 
+# Notes on the less obvious styles:
+# - flyline colors brackets and quotes alike (rainbow-bracket*). In VS Code the quotes are part of the
+#   string, so all levels use the string color.
+# - matching-char marks the characters matched by fuzzy search: bold list.highlightForeground, as in VS Code.
+# - opening-and-closing-pair is the bracket or quote matching the one at the cursor. VS Code draws a box
+#   (editorBracketMatch.border) around a faint background, the underline stands in for the box.
+# - VS Code doesn't flag unknown commands or variables, `invalid` is the closest scope.
 __flyline_apply_light() {
     flyline set-style --default-theme light \
-        bash-reserved="${LIGHT_VSC_PINK}" \
-        comment="${LIGHT_VSC_GREEN}" \
-        double-quoted-text="${LIGHT_VSC_LIGHT_RED}" \
-        env-var="${LIGHT_VSC_LIGHT_BLUE}" \
-        inline-suggestion="${LIGHT_VSC_SUGGESTION}" \
-        opening-and-closing-pair="${LIGHT_VSC_PINK}" \
-        rainbow-bracket1="${LIGHT_VSC_LIGHT_RED}" \
-        rainbow-bracket2="${LIGHT_VSC_LIGHT_RED}" \
-        rainbow-bracket3="${LIGHT_VSC_LIGHT_RED}" \
-        rainbow-bracket4="${LIGHT_VSC_LIGHT_RED}" \
-        recognised-command="${LIGHT_VSC_YELLOW}" \
-        single-quoted-text="${LIGHT_VSC_LIGHT_RED}" \
-        unrecognised-env-var="${LIGHT_VSC_RED}" \
-        unrecognised-command="${LIGHT_VSC_RED}"
+        bash-reserved="${LIGHT_VSC_KEYWORD_CONTROL}" \
+        comment="${LIGHT_VSC_COMMENT}" \
+        double-quoted-text="${LIGHT_VSC_STRING}" \
+        env-var="${LIGHT_VSC_VARIABLE}" \
+        inline-suggestion="${LIGHT_VSC_GHOST_TEXT}" \
+        markdown-code="${LIGHT_VSC_INLINE_CODE}" \
+        markdown-heading1="bold ${LIGHT_VSC_HEADING}" \
+        markdown-heading2="bold ${LIGHT_VSC_HEADING}" \
+        markdown-heading3="bold ${LIGHT_VSC_HEADING}" \
+        matching-char="bold ${LIGHT_VSC_LIST_HIGHLIGHT}" \
+        opening-and-closing-pair="underline on ${LIGHT_VSC_BRACKET_MATCH}" \
+        rainbow-bracket1="${LIGHT_VSC_STRING}" \
+        rainbow-bracket2="${LIGHT_VSC_STRING}" \
+        rainbow-bracket3="${LIGHT_VSC_STRING}" \
+        rainbow-bracket4="${LIGHT_VSC_STRING}" \
+        recognised-command="${LIGHT_VSC_FUNCTION}" \
+        selected-text="on ${LIGHT_VSC_SELECTION}" \
+        single-quoted-text="${LIGHT_VSC_STRING}" \
+        unrecognised-env-var="${LIGHT_VSC_INVALID}" \
+        unrecognised-command="${LIGHT_VSC_INVALID}"
 }
 
 __flyline_apply_dark() {
     flyline set-style --default-theme dark \
-        bash-reserved="${DARK_VSC_PINK}" \
-        comment="${DARK_VSC_GREEN}" \
-        double-quoted-text="${DARK_VSC_ORANGE}" \
-        env-var="${DARK_VSC_LIGHT_BLUE}" \
-        inline-suggestion="${DARK_VSC_SUGGESTION}" \
-        opening-and-closing-pair="${DARK_VSC_PINK}" \
-        rainbow-bracket1="${DARK_VSC_ORANGE}" \
-        rainbow-bracket2="${DARK_VSC_ORANGE}" \
-        rainbow-bracket3="${DARK_VSC_ORANGE}" \
-        rainbow-bracket4="${DARK_VSC_ORANGE}" \
-        recognised-command="${DARK_VSC_YELLOW}" \
-        single-quoted-text="${DARK_VSC_ORANGE}" \
-        unrecognised-env-var="${DARK_VSC_RED}" \
-        unrecognised-command="${DARK_VSC_RED}"
+        bash-reserved="${DARK_VSC_KEYWORD_CONTROL}" \
+        comment="${DARK_VSC_COMMENT}" \
+        double-quoted-text="${DARK_VSC_STRING}" \
+        env-var="${DARK_VSC_VARIABLE}" \
+        inline-suggestion="${DARK_VSC_GHOST_TEXT}" \
+        markdown-code="${DARK_VSC_INLINE_CODE}" \
+        markdown-heading1="bold ${DARK_VSC_HEADING}" \
+        markdown-heading2="bold ${DARK_VSC_HEADING}" \
+        markdown-heading3="bold ${DARK_VSC_HEADING}" \
+        matching-char="bold ${DARK_VSC_LIST_HIGHLIGHT}" \
+        opening-and-closing-pair="underline on ${DARK_VSC_BRACKET_MATCH}" \
+        rainbow-bracket1="${DARK_VSC_STRING}" \
+        rainbow-bracket2="${DARK_VSC_STRING}" \
+        rainbow-bracket3="${DARK_VSC_STRING}" \
+        rainbow-bracket4="${DARK_VSC_STRING}" \
+        recognised-command="${DARK_VSC_FUNCTION}" \
+        selected-text="on ${DARK_VSC_SELECTION}" \
+        single-quoted-text="${DARK_VSC_STRING}" \
+        unrecognised-env-var="${DARK_VSC_INVALID}" \
+        unrecognised-command="${DARK_VSC_INVALID}"
 }
 
 # Prints `light` or `dark` based on the desktop's color scheme preference.
@@ -157,8 +209,9 @@ __terminal_color_theme() {
     fi
 }
 
-# Re-applies the flyline style only when the desktop theme changed. Preserves
-# `$?` so starship still sees the exit status of the last command.
+# Re-applies the flyline style, and the colors of the other tools that can't follow the terminal's theme
+# by themselves, only when the desktop theme changed. Preserves `$?` so starship still sees the exit status
+# of the last command.
 __flyline_sync_theme() {
     local status=$? theme
     theme=$(__terminal_color_theme)
@@ -167,12 +220,22 @@ __flyline_sync_theme() {
             TERMINAL_COLOR_THEME="light"
             __flyline_apply_light
             starship config palette vscode-light
+            export ATUIN_THEME__NAME="vscode-light" # See ~/.config/atuin/themes.
             export DELTA_FEATURES="vscode-light"
+            EZA_COLORS="${EZA_COLORS_WITHOUT_GIT}$(__eza_git_colors LIGHT)"
+            FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS} $(__fzf_colors LIGHT)"
+            export EZA_COLORS FZF_DEFAULT_OPTS
+            __export_pagers "-light" # See env.sh.
         else
             TERMINAL_COLOR_THEME="dark"
             __flyline_apply_dark
             starship config palette vscode-dark
+            export ATUIN_THEME__NAME="vscode-dark" # See ~/.config/atuin/themes.
             export DELTA_FEATURES="vscode-dark"
+            EZA_COLORS="${EZA_COLORS_WITHOUT_GIT}$(__eza_git_colors DARK)"
+            FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS} $(__fzf_colors DARK)"
+            export EZA_COLORS FZF_DEFAULT_OPTS
+            __export_pagers "" # See env.sh.
         fi
     fi
     return "${status}"

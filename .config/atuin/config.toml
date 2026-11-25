@@ -6,4 +6,6 @@ show_numeric_shortcuts = false
 columns = [{type="datetime", width=18}, "command"]
 
 [theme]
-name = "none"
+# VS Code's Dark Modern, from ./themes (ATUIN_THEME_DIR in ~/.config/bash/atuin.sh). ~/.config/bash/colors.sh
+# switches between vscode-dark and vscode-light with ATUIN_THEME__NAME, which overrides this.
+name = "vscode-dark"

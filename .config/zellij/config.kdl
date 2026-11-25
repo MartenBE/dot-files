@@ -297,12 +297,270 @@ web_client {
 // Theme to use when the host terminal reports a dark color palette.
 // Requires `theme_light` to also be set; otherwise `theme` is used.
 // 
-theme_dark "ansi"
+theme_dark "vscode-dark"
  
 // Theme to use when the host terminal reports a light color palette.
 // Requires `theme_dark` to also be set; otherwise `theme` is used.
 // 
-theme_light "ansi"
+theme_light "vscode-light"
+ 
+// VS Code "Dark Modern" / "Light Modern", from github.com/microsoft/vscode @ d0ba83679483 (main, 2026-11-25).
+// Tabs and modes use the status bar colors, like the WezTerm tab bar, starship and lualine: the accent
+// marks what is active, statusBar.border the other segments. Pickers use the quick input colors.
+themes {
+    vscode-dark {
+        text_unselected {
+            base       204 204 204 // statusBar.foreground
+            background  24  24  24 // statusBar.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        text_selected {
+            base       204 204 204 // editor.foreground
+            background  38  79 120 // editor.selectionBackground
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        ribbon_unselected {
+            base       204 204 204 // statusBar.foreground
+            background  43  43  43 // statusBar.border
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        ribbon_hover {
+            base       255 255 255 // statusBarItem.hoverForeground
+            background  83  83  83 // statusBarItem.hoverBackground, blended
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        ribbon_selected {
+            base       255 255 255 // statusBarItem.remoteForeground
+            background   0 120 212 // statusBarItem.remoteBackground
+            emphasis_0 255 255 255 // statusBarItem.remoteForeground
+            emphasis_1 255 255 255 // statusBarItem.remoteForeground
+            emphasis_2 255 255 255 // statusBarItem.remoteForeground
+            emphasis_3 255 255 255 // statusBarItem.remoteForeground
+        }
+        table_title {
+            base        55 148 255 // pickerGroup.foreground
+            background  34  34  34 // quickInput.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        table_cell_unselected {
+            base       204 204 204 // quickInput.foreground
+            background  34  34  34 // quickInput.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        table_cell_selected {
+            base       255 255 255 // quickInputList.focusForeground
+            background   4  57  94 // quickInputList.focusBackground
+            emphasis_0 255 255 255 // quickInputList.focusForeground
+            emphasis_1  42 170 255 // quickInputList.focusHighlightForeground
+            emphasis_2 255 255 255 // quickInputList.focusForeground
+            emphasis_3 255 255 255 // quickInputList.focusForeground
+        }
+        list_unselected {
+            base       204 204 204 // quickInput.foreground
+            background  34  34  34 // quickInput.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        list_selected {
+            base       255 255 255 // quickInputList.focusForeground
+            background   4  57  94 // quickInputList.focusBackground
+            emphasis_0 255 255 255 // quickInputList.focusForeground
+            emphasis_1  42 170 255 // quickInputList.focusHighlightForeground
+            emphasis_2 255 255 255 // quickInputList.focusForeground
+            emphasis_3 255 255 255 // quickInputList.focusForeground
+        }
+        frame_selected {
+            base         0 120 212 // focusBorder
+            background  31  31  31 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        frame_highlight {
+            base       209 134  22 // charts.orange
+            background  31  31  31 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        exit_code_success {
+            base        27 129 168 // terminalCommandDecoration.successBackground
+            background  31  31  31 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        exit_code_error {
+            base       241  76  76 // terminalCommandDecoration.errorBackground
+            background  31  31  31 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1  42 170 255 // list.highlightForeground
+            emphasis_2 137 209 133 // charts.green
+            emphasis_3 177 128 215 // charts.purple
+        }
+        multiplayer_user_colors {
+            player_1    89 164 249 // charts.blue
+            player_2   177 128 215 // charts.purple
+            player_3   204 167   0 // charts.yellow
+            player_4   137 209 133 // charts.green
+            player_5   209 134  22 // charts.orange
+            player_6   241  76  76 // charts.red
+            player_7    17 168 205 // terminal.ansiCyan
+            player_8   188  63 188 // terminal.ansiMagenta
+            player_9    59 142 234 // terminal.ansiBrightBlue
+            player_10   35 209 139 // terminal.ansiBrightGreen
+        }
+    }
+    vscode-light {
+        text_unselected {
+            base        59  59  59 // statusBar.foreground
+            background 248 248 248 // statusBar.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        text_selected {
+            base        59  59  59 // editor.foreground
+            background 173 214 255 // editor.selectionBackground
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        ribbon_unselected {
+            base        59  59  59 // statusBar.foreground
+            background 229 229 229 // statusBar.border
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        ribbon_hover {
+            base         0   0   0 // statusBarItem.hoverForeground
+            background 216 216 216 // statusBarItem.hoverBackground, blended
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        ribbon_selected {
+            base       255 255 255 // statusBarItem.remoteForeground
+            background   0  95 184 // statusBarItem.remoteBackground
+            emphasis_0 255 255 255 // statusBarItem.remoteForeground
+            emphasis_1 255 255 255 // statusBarItem.remoteForeground
+            emphasis_2 255 255 255 // statusBarItem.remoteForeground
+            emphasis_3 255 255 255 // statusBarItem.remoteForeground
+        }
+        table_title {
+            base       139 148 158 // pickerGroup.foreground
+            background 248 248 248 // quickInput.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        table_cell_unselected {
+            base        59  59  59 // quickInput.foreground
+            background 248 248 248 // quickInput.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        table_cell_selected {
+            base       255 255 255 // quickInputList.focusForeground
+            background   0  95 184 // quickInputList.focusBackground
+            emphasis_0 255 255 255 // quickInputList.focusForeground
+            emphasis_1 255 255 255 // quickInputList.focusHighlightForeground
+            emphasis_2 255 255 255 // quickInputList.focusForeground
+            emphasis_3 255 255 255 // quickInputList.focusForeground
+        }
+        list_unselected {
+            base        59  59  59 // quickInput.foreground
+            background 248 248 248 // quickInput.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        list_selected {
+            base       255 255 255 // quickInputList.focusForeground
+            background   0  95 184 // quickInputList.focusBackground
+            emphasis_0 255 255 255 // quickInputList.focusForeground
+            emphasis_1 255 255 255 // quickInputList.focusHighlightForeground
+            emphasis_2 255 255 255 // quickInputList.focusForeground
+            emphasis_3 255 255 255 // quickInputList.focusForeground
+        }
+        frame_selected {
+            base         0  95 184 // focusBorder
+            background 255 255 255 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        frame_highlight {
+            base       209 134  22 // charts.orange
+            background 255 255 255 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        exit_code_success {
+            base        32 144 211 // terminalCommandDecoration.successBackground
+            background 255 255 255 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        exit_code_error {
+            base       229  20   0 // terminalCommandDecoration.errorBackground
+            background 255 255 255 // editor.background
+            emphasis_0 209 134  22 // charts.orange
+            emphasis_1   0 102 191 // list.highlightForeground
+            emphasis_2  56 138  52 // charts.green
+            emphasis_3 101  45 144 // charts.purple
+        }
+        multiplayer_user_colors {
+            player_1     0  99 211 // charts.blue
+            player_2   101  45 144 // charts.purple
+            player_3   191 136   3 // charts.yellow
+            player_4    56 138  52 // charts.green
+            player_5   209 134  22 // charts.orange
+            player_6   229  20   0 // charts.red
+            player_7     5 152 188 // terminal.ansiCyan
+            player_8   188   5 188 // terminal.ansiMagenta
+            player_9    59 142 234 // terminal.ansiBrightBlue
+            player_10   20 206  20 // terminal.ansiBrightGreen
+        }
+    }
+}
  
 // Choose the base input mode of zellij.
 // Default: normal

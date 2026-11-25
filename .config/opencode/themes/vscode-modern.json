@@ -1,0 +1,299 @@
+{
+    "$schema": "https://opencode.ai/theme.json",
+    "defs": {
+        "dark_charts_green": "#89D185",
+        "dark_diffEditor_insertedLineBackground_blended": "#383E2A",
+        "dark_diffEditor_removedLineBackground_blended": "#4C1919",
+        "dark_editorGutter_addedBackground": "#2EA043",
+        "dark_editorGutter_deletedBackground": "#F85149",
+        "dark_editorInfo_foreground": "#59A4F9",
+        "dark_editorLineNumber_foreground": "#6E7681",
+        "dark_editorWarning_foreground": "#CCA700",
+        "dark_editor_background": "#1F1F1F",
+        "dark_editor_foreground": "#CCCCCC",
+        "dark_errorForeground": "#F85149",
+        "dark_focusBorder": "#0078D4",
+        "dark_list_highlightForeground": "#2AAAFF",
+        "dark_panel_border": "#2B2B2B",
+        "dark_quickInputList_focusForeground": "#FFFFFF",
+        "dark_scope_comment": "#6A9955",
+        "dark_scope_constant_numeric": "#B5CEA8",
+        "dark_scope_entity_name_function": "#DCDCAA",
+        "dark_scope_entity_name_type": "#4EC9B0",
+        "dark_scope_keyword": "#569CD6",
+        "dark_scope_keyword_operator": "#D4D4D4",
+        "dark_scope_markup_bold": "#569CD6",
+        "dark_scope_markup_deleted": "#CE9178",
+        "dark_scope_markup_fenced_code_block_markdown": "#CCCCCC",
+        "dark_scope_markup_heading": "#569CD6",
+        "dark_scope_markup_inline_raw": "#CE9178",
+        "dark_scope_markup_inserted": "#B5CEA8",
+        "dark_scope_markup_italic": "#C586C0",
+        "dark_scope_markup_quote": "#CCCCCC",
+        "dark_scope_markup_underline_link": "#CCCCCC",
+        "dark_scope_markup_underline_link_image_markdown": "#CCCCCC",
+        "dark_scope_meta_diff_header": "#569CD6",
+        "dark_scope_meta_separator_markdown": "#CCCCCC",
+        "dark_scope_punctuation": "#CCCCCC",
+        "dark_scope_punctuation_definition_list_begin_markdown": "#6796E6",
+        "dark_scope_string": "#CE9178",
+        "dark_scope_string_other_link_description_markdown": "#CE9178",
+        "dark_scope_string_other_link_title_markdown": "#CE9178",
+        "dark_scope_variable": "#9CDCFE",
+        "dark_sideBar_background": "#181818",
+        "dark_tab_inactiveForeground": "#9D9D9D",
+        "dark_textCodeBlock_background": "#2B2B2B",
+        "dark_textLink_foreground": "#4DAAFC",
+        "dark_widget_border": "#313131",
+        "light_charts_green": "#388A34",
+        "light_diffEditor_insertedLineBackground_blended": "#EBF1DD",
+        "light_diffEditor_removedLineBackground_blended": "#FFCCCC",
+        "light_editorGutter_addedBackground": "#2EA043",
+        "light_editorGutter_deletedBackground": "#F85149",
+        "light_editorInfo_foreground": "#0063D3",
+        "light_editorLineNumber_foreground": "#6E7681",
+        "light_editorWarning_foreground": "#BF8803",
+        "light_editor_background": "#FFFFFF",
+        "light_editor_foreground": "#3B3B3B",
+        "light_errorForeground": "#F85149",
+        "light_focusBorder": "#005FB8",
+        "light_list_highlightForeground": "#0066BF",
+        "light_panel_border": "#E5E5E5",
+        "light_quickInputList_focusForeground": "#FFFFFF",
+        "light_scope_comment": "#008000",
+        "light_scope_constant_numeric": "#098658",
+        "light_scope_entity_name_function": "#795E26",
+        "light_scope_entity_name_type": "#267F99",
+        "light_scope_keyword": "#0000FF",
+        "light_scope_keyword_operator": "#000000",
+        "light_scope_markup_bold": "#000080",
+        "light_scope_markup_deleted": "#A31515",
+        "light_scope_markup_fenced_code_block_markdown": "#3B3B3B",
+        "light_scope_markup_heading": "#800000",
+        "light_scope_markup_inline_raw": "#800000",
+        "light_scope_markup_inserted": "#098658",
+        "light_scope_markup_italic": "#800080",
+        "light_scope_markup_quote": "#3B3B3B",
+        "light_scope_markup_underline_link": "#3B3B3B",
+        "light_scope_markup_underline_link_image_markdown": "#3B3B3B",
+        "light_scope_meta_diff_header": "#000080",
+        "light_scope_meta_separator_markdown": "#3B3B3B",
+        "light_scope_punctuation": "#3B3B3B",
+        "light_scope_punctuation_definition_list_begin_markdown": "#0451A5",
+        "light_scope_string": "#A31515",
+        "light_scope_string_other_link_description_markdown": "#A31515",
+        "light_scope_string_other_link_title_markdown": "#A31515",
+        "light_scope_variable": "#001080",
+        "light_sideBar_background": "#F8F8F8",
+        "light_tab_inactiveForeground": "#616161",
+        "light_textCodeBlock_background": "#F8F8F8",
+        "light_textLink_foreground": "#005FB8",
+        "light_widget_border": "#E5E5E5"
+    },
+    "theme": {
+        "primary": {
+            "dark": "dark_focusBorder",
+            "light": "light_focusBorder"
+        },
+        "secondary": {
+            "dark": "dark_textLink_foreground",
+            "light": "light_textLink_foreground"
+        },
+        "accent": {
+            "dark": "dark_list_highlightForeground",
+            "light": "light_list_highlightForeground"
+        },
+        "error": {
+            "dark": "dark_errorForeground",
+            "light": "light_errorForeground"
+        },
+        "warning": {
+            "dark": "dark_editorWarning_foreground",
+            "light": "light_editorWarning_foreground"
+        },
+        "success": {
+            "dark": "dark_charts_green",
+            "light": "light_charts_green"
+        },
+        "info": {
+            "dark": "dark_editorInfo_foreground",
+            "light": "light_editorInfo_foreground"
+        },
+        "text": {
+            "dark": "dark_editor_foreground",
+            "light": "light_editor_foreground"
+        },
+        "textMuted": {
+            "dark": "dark_tab_inactiveForeground",
+            "light": "light_tab_inactiveForeground"
+        },
+        "selectedListItemText": {
+            "dark": "dark_quickInputList_focusForeground",
+            "light": "light_quickInputList_focusForeground"
+        },
+        "background": {
+            "dark": "dark_editor_background",
+            "light": "light_editor_background"
+        },
+        "backgroundPanel": {
+            "dark": "dark_sideBar_background",
+            "light": "light_sideBar_background"
+        },
+        "backgroundElement": {
+            "dark": "dark_textCodeBlock_background",
+            "light": "light_textCodeBlock_background"
+        },
+        "border": {
+            "dark": "dark_widget_border",
+            "light": "light_widget_border"
+        },
+        "borderActive": {
+            "dark": "dark_focusBorder",
+            "light": "light_focusBorder"
+        },
+        "borderSubtle": {
+            "dark": "dark_panel_border",
+            "light": "light_panel_border"
+        },
+        "diffAdded": {
+            "dark": "dark_scope_markup_inserted",
+            "light": "light_scope_markup_inserted"
+        },
+        "diffRemoved": {
+            "dark": "dark_scope_markup_deleted",
+            "light": "light_scope_markup_deleted"
+        },
+        "diffContext": {
+            "dark": "dark_editor_foreground",
+            "light": "light_editor_foreground"
+        },
+        "diffHunkHeader": {
+            "dark": "dark_scope_meta_diff_header",
+            "light": "light_scope_meta_diff_header"
+        },
+        "diffHighlightAdded": {
+            "dark": "dark_editorGutter_addedBackground",
+            "light": "light_editorGutter_addedBackground"
+        },
+        "diffHighlightRemoved": {
+            "dark": "dark_editorGutter_deletedBackground",
+            "light": "light_editorGutter_deletedBackground"
+        },
+        "diffAddedBg": {
+            "dark": "dark_diffEditor_insertedLineBackground_blended",
+            "light": "light_diffEditor_insertedLineBackground_blended"
+        },
+        "diffRemovedBg": {
+            "dark": "dark_diffEditor_removedLineBackground_blended",
+            "light": "light_diffEditor_removedLineBackground_blended"
+        },
+        "diffContextBg": {
+            "dark": "dark_editor_background",
+            "light": "light_editor_background"
+        },
+        "diffLineNumber": {
+            "dark": "dark_editorLineNumber_foreground",
+            "light": "light_editorLineNumber_foreground"
+        },
+        "diffAddedLineNumberBg": {
+            "dark": "dark_diffEditor_insertedLineBackground_blended",
+            "light": "light_diffEditor_insertedLineBackground_blended"
+        },
+        "diffRemovedLineNumberBg": {
+            "dark": "dark_diffEditor_removedLineBackground_blended",
+            "light": "light_diffEditor_removedLineBackground_blended"
+        },
+        "markdownText": {
+            "dark": "dark_editor_foreground",
+            "light": "light_editor_foreground"
+        },
+        "markdownHeading": {
+            "dark": "dark_scope_markup_heading",
+            "light": "light_scope_markup_heading"
+        },
+        "markdownLink": {
+            "dark": "dark_scope_markup_underline_link",
+            "light": "light_scope_markup_underline_link"
+        },
+        "markdownLinkText": {
+            "dark": "dark_scope_string_other_link_title_markdown",
+            "light": "light_scope_string_other_link_title_markdown"
+        },
+        "markdownCode": {
+            "dark": "dark_scope_markup_inline_raw",
+            "light": "light_scope_markup_inline_raw"
+        },
+        "markdownBlockQuote": {
+            "dark": "dark_scope_markup_quote",
+            "light": "light_scope_markup_quote"
+        },
+        "markdownEmph": {
+            "dark": "dark_scope_markup_italic",
+            "light": "light_scope_markup_italic"
+        },
+        "markdownStrong": {
+            "dark": "dark_scope_markup_bold",
+            "light": "light_scope_markup_bold"
+        },
+        "markdownHorizontalRule": {
+            "dark": "dark_scope_meta_separator_markdown",
+            "light": "light_scope_meta_separator_markdown"
+        },
+        "markdownListItem": {
+            "dark": "dark_scope_punctuation_definition_list_begin_markdown",
+            "light": "light_scope_punctuation_definition_list_begin_markdown"
+        },
+        "markdownListEnumeration": {
+            "dark": "dark_scope_punctuation_definition_list_begin_markdown",
+            "light": "light_scope_punctuation_definition_list_begin_markdown"
+        },
+        "markdownImage": {
+            "dark": "dark_scope_markup_underline_link_image_markdown",
+            "light": "light_scope_markup_underline_link_image_markdown"
+        },
+        "markdownImageText": {
+            "dark": "dark_scope_string_other_link_description_markdown",
+            "light": "light_scope_string_other_link_description_markdown"
+        },
+        "markdownCodeBlock": {
+            "dark": "dark_scope_markup_fenced_code_block_markdown",
+            "light": "light_scope_markup_fenced_code_block_markdown"
+        },
+        "syntaxComment": {
+            "dark": "dark_scope_comment",
+            "light": "light_scope_comment"
+        },
+        "syntaxKeyword": {
+            "dark": "dark_scope_keyword",
+            "light": "light_scope_keyword"
+        },
+        "syntaxFunction": {
+            "dark": "dark_scope_entity_name_function",
+            "light": "light_scope_entity_name_function"
+        },
+        "syntaxVariable": {
+            "dark": "dark_scope_variable",
+            "light": "light_scope_variable"
+        },
+        "syntaxString": {
+            "dark": "dark_scope_string",
+            "light": "light_scope_string"
+        },
+        "syntaxNumber": {
+            "dark": "dark_scope_constant_numeric",
+            "light": "light_scope_constant_numeric"
+        },
+        "syntaxType": {
+            "dark": "dark_scope_entity_name_type",
+            "light": "light_scope_entity_name_type"
+        },
+        "syntaxOperator": {
+            "dark": "dark_scope_keyword_operator",
+            "light": "light_scope_keyword_operator"
+        },
+        "syntaxPunctuation": {
+            "dark": "dark_scope_punctuation",
+            "light": "light_scope_punctuation"
+        }
+    }
+}

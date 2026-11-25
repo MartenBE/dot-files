@@ -2,7 +2,9 @@
 
 eval "$(fzf --bash)"
 
-export FZF_DEFAULT_OPTS="--no-height --reverse"
+# The colors follow the terminal's light/dark theme: colors.sh adds them.
+FZF_DEFAULT_OPTS_WITHOUT_COLORS="--no-height --reverse"
+export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS}"
 
 # https://github.com/junegunn/fzf/issues/1839
 #

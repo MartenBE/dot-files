@@ -12,32 +12,49 @@ gpgsign = false
 # https://github.com/dandavison/delta/discussions/2134
 # Theme-dependent options live in the `vscode-dark`/`vscode-light` features below,
 # because options in this section would override those of any feature.
+# Colors from VS Code's Dark Modern / Light Modern themes (github.com/microsoft/vscode @ d0ba83679483,
+# 2026-11-25).
 features = vscode-dark
 file-added-label = "+ Added"
 file-copied-label = "+ Copied"
-file-decoration-style = "#444444 ol ul"
 file-modified-label = "~ Modified"
 file-removed-label = "- Removed"
 file-renamed-label = "→ Renamed"
 file-style = "normal bold"
 hunk-header-style = "omit"
 line-numbers = true
-line-numbers-left-style = "#444444"
-line-numbers-right-style = "#444444"
 line-numbers-left-format = "{nm:>4} │"
 line-numbers-right-format = "{np:>4} │"
+line-numbers-minus-style = "#f85149" # editorGutter.deletedBackground, the same in both themes
+line-numbers-plus-style = "#2ea043" # editorGutter.addedBackground, the same in both themes
+line-numbers-zero-style = "#6e7681" # editorLineNumber.foreground, the same in both themes
 navigate = true
 tabs = 4
 
-# `#444444` is the bat color for grid.
+# Changed lines keep their syntax colors on diffEditor.insertedLineBackground / removedLineBackground,
+# changed characters get diffEditor.insertedTextBackground / removedTextBackground on top of that, all
+# blended onto editor.background, as in VS Code. Lines: editorIndentGuide.background1.
 [delta "vscode-dark"]
 dark = true
 syntax-theme = "Dark+"
+file-decoration-style = "#404040 ol ul"
+line-numbers-left-style = "#404040"
+line-numbers-right-style = "#404040"
+minus-style = "syntax #4c1919"
+minus-emph-style = "syntax #701414"
+plus-style = "syntax #383e2a"
+plus-emph-style = "syntax #4c5a2a"
 
-# `#dddddd` is the light counterpart of `#444444`.
 [delta "vscode-light"]
 light = true
 syntax-theme = "Light+"
+file-decoration-style = "#d3d3d3 ol ul"
+line-numbers-left-style = "#d3d3d3"
+line-numbers-right-style = "#d3d3d3"
+minus-style = "syntax #ffcccc"
+minus-emph-style = "syntax #ffa3a3"
+plus-style = "syntax #ebf1dd"
+plus-emph-style = "syntax #d7e8b1"
 
 [diff]
 algorithm = histogram

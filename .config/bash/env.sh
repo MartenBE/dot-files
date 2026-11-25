@@ -2,12 +2,23 @@
 
 export VISUAL="nvim"
 export EDITOR="${VISUAL}"
-export PAGER="ov --quit-if-one-screen"
+
+# ov can't follow the terminal's light/dark theme by itself, so ~/.config/ov/config.yaml has a light
+# variant (`<view mode>-light`) of every view mode used here. colors.sh calls this again with "-light"
+# or "" whenever the theme changes.
+__export_pagers() {
+    OV_VIEW_MODE_SUFFIX="${1:-}" # Also used by functions in functions-and-aliases.sh.
+
+    export PAGER="ov --quit-if-one-screen --view-mode general${OV_VIEW_MODE_SUFFIX}"
+    export BAT_PAGER="ov --quit-if-one-screen --view-mode bat${OV_VIEW_MODE_SUFFIX}"
+    export DELTA_PAGER="${PAGER}" # Otherwise delta uses BAT_PAGER.
+    export MANPAGER="ov --view-mode man${OV_VIEW_MODE_SUFFIX} --sidebar-mode sections"
+}
+__export_pagers
 
 # OV uses 20% of the terminal width for the sidebar by default,
 # so we set MANWIDTH to 80% of the terminal width.
-export MANWIDTH=$(( $(tput cols) * 80 / 100 )) 
-export MANPAGER="ov --view-mode man --sidebar-mode sections"
+export MANWIDTH=$(( $(tput cols) * 80 / 100 ))
 
 # https://specifications.freedesktop.org/basedir/latest/
 export XDG_CONFIG_HOME="${HOME}/.config"

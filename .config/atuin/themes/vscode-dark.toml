@@ -1,0 +1,23 @@
+# VS Code "Dark Modern" for atuin, from github.com/microsoft/vscode @ d0ba83679483 (main, 2026-11-25).
+# The comments name the VS Code color key, or for the Syntax* colors the scope in VS Code's bash grammar.
+# ~/.config/bash/colors.sh picks this theme or its light/dark counterpart with ATUIN_THEME__NAME.
+
+[theme]
+name = "vscode-dark"
+
+[colors]
+AlertInfo = "#59a4f9" # editorInfo.foreground
+AlertWarn = "#cca700" # editorWarning.foreground
+AlertError = "#89d185" # charts.green: atuin also draws the selected command in this color (and "error:" messages)
+Annotation = "#9d9d9d" # tab.inactiveForeground
+Base = "#cccccc" # editor.foreground
+Guidance = "#9d9d9d" # descriptionForeground
+Important = "#2aaaff" # list.highlightForeground
+Title = "#cccccc" # foreground
+Muted = "#989898" # input.placeholderForeground
+SyntaxCommand = "#dcdcaa" # entity.name.function.call.shell entity.name.command.shell
+SyntaxFlag = "#569cd6" # string.unquoted.argument.shell constant.other.option.dash.shell
+SyntaxString = "#ce9178" # string.quoted.double.shell
+SyntaxVariable = "#9cdcfe" # variable.other.normal.shell
+SyntaxOperator = "#d4d4d4" # keyword.operator.pipe.shell
+SyntaxComment = "#6a9955" # comment.line.number-sign.shell

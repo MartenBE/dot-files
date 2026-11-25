@@ -148,11 +148,15 @@ vscode_colors.py get --scope string.regexp --scope "source.css entity.name.tag"
 vscode_colors.py get --semantic macro --semantic variable.readonly
 ```
 
-`--scope` matches like VS Code (most specific rule wins, a scope stack can be given space
-separated), so it also answers language-specific questions (JSON keys, CSS selectors, HTML
-attributes differ in Light+). For a tool that uses its own token names (Pygments, Chroma,
-Tree-sitter captures, Vim groups), map each of its tokens to the TextMate scope VS Code's grammars
-give that kind of text, then resolve that scope. Common ones:
+`--scope` colors a scope stack the way VS Code colors a token (most specific rule wins), so it also
+answers language-specific questions (JSON keys, CSS selectors, HTML attributes differ in Light+).
+Give the whole stack the grammar produces, outermost scope first and space separated: a scope
+without a rule of its own has the color of the scopes around it. Bash command names, for example,
+are `source.shell entity.name.function.call.shell entity.name.command.shell`, which is
+`entity.name.function`'s color; `entity.name.command.shell` alone would wrongly come out as plain
+text. For a tool that uses its own token names (Pygments, Chroma, Tree-sitter captures, Vim groups),
+map each of its tokens to the TextMate scope VS Code's grammars give that kind of text, then
+resolve that scope. Common ones:
 
 | Kind of text | Scope to resolve |
 |---|---|
@@ -194,5 +198,6 @@ Text no rule colors uses `editor.foreground` (Modern: #CCCCCC / #3B3B3B, while o
   plus `editor.*` for background, caret, selection, line highlight. delta also has
   `plus-style`/`minus-style` (section 6).
 - **lazygit, btop, k9s, yazi, …**: their YAML/TOML themes are UI chrome: map with sections 2–6.
-- **GTK/Qt apps, i3/sway, zathura, …**: same idea: background/foreground from section 4, selection
+- **GTK/Qt apps, i3/sway, zathura, …**: only when the user names them (GUI apps and the desktop are
+  out of scope otherwise, see SKILL.md). Same idea: background/foreground from section 4, selection
   and focus from section 3, accents from section 2.

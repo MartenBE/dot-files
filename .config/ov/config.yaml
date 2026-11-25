@@ -3,28 +3,47 @@ SmartCaseSensitive: true
 RegexpSearch: true
 SetTerminalTitle: true
 
-# Colors from https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua .
+# Colors from VS Code's Dark Modern / Light Modern themes (github.com/microsoft/vscode @ d0ba83679483,
+# 2026-11-25). ov can't follow the terminal's light/dark theme by itself: General has the dark colors and
+# every view mode has a `-light` variant with the light ones, which `__export_pagers` in
+# ~/.config/bash/env.sh picks.
 
 General:
   Style:
     SearchHighlight:
-      Background: "#fce094" # NeoVimYellow from CurSearch highlight group
-      Foreground: "#1F1F1F" # Black
+      Background: "#633315" # editor.findMatchHighlightBackground, blended onto editor.background
     SelectActive:
-      Background: "#264F78"
+      Background: "#264F78" # editor.selectionBackground
     SelectCopied:
-      Background: "#264F78"
+      Background: "#264F78" # editor.selectionBackground
+    LineNumber:
+      Foreground: "#6E7681" # editorLineNumber.foreground, the same in both themes
     Header:
       Bold: false
     SectionLine:
       Bold: false
 
+# The styles that differ in Light Modern, for the `-light` view modes. A view mode keeps the General styles
+# it doesn't set.
+.light-style: &light-style
+  SearchHighlight:
+    Background: "#F8C9AA" # editor.findMatchHighlightBackground, blended onto editor.background
+  SelectActive:
+    Background: "#ADD6FF" # editor.selectionBackground
+  SelectCopied:
+    Background: "#ADD6FF" # editor.selectionBackground
+
 Mode:
-  bat:
+  general-light:
+    Style: *light-style
+  bat: &bat
     Header: 3
     LineNumMode: false
     Wrap: "none"
-  csv:
+  bat-light:
+    <<: *bat
+    Style: *light-style
+  csv: &csv
     Align: true
     ColumnDelimiter: ","
     ColumnMode: true
@@ -32,12 +51,21 @@ Mode:
     Header: 1
     LineNumMode: true
     Wrap: "none"
-  man:
+  csv-light:
+    <<: *csv
+    Style: *light-style
+  man: &man
     SectionDelimiter: ^[^\s]
     Wrap: "word"
-  glow:
+  man-light:
+    <<: *man
+    Style: *light-style
+  glow: &glow
     SectionDelimiter: ^\s{0,2}#
     Wrap: "none"
+  glow-light:
+    <<: *glow
+    Style: *light-style
 
 # Less keybinds taken from https://github.com/noborus/ov/blob/master/ov-less.yaml .
 DefaultKeyBind: "disable"

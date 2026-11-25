@@ -27,6 +27,9 @@ EZA_COLORS+="nm=38;5;26:um=38;5;32:" # 1MB -> <1GB : blue
 EZA_COLORS+="ng=38;5;130:ug=1;38;5;166:" # 1GB -> <1TB : orange
 EZA_COLORS+="nt=38;5;160:ut=1;38;5;197:" # 1TB -> +++  : red
 
+# The git status colors follow the terminal's light/dark theme: colors.sh appends them.
+EZA_COLORS_WITHOUT_GIT="${EZA_COLORS}"
+
 export EZA_COLORS
 
 # Open issues:

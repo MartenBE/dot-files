@@ -23,10 +23,15 @@ Examples:
 
 Colors with an alpha channel (#RRGGBBAA) are printed as is; `--blend` adds the color pre-blended
 onto the editor background (or onto --onto), because most tools can't draw transparent colors.
+
+`--scope` colors a scope stack like VS Code colors a token: give the stack the way the grammar produces
+it (outermost scope first), because a scope without a rule of its own has the color of the scopes
+around it. E.g. bash commands: "source.shell entity.name.function.call.shell entity.name.command.shell".
 """
 
 import argparse
 import colorsys
+import functools
 import json
 import os
 import re
@@ -490,8 +495,9 @@ def scope_score(selector, stack):
     return (last, len(parts))
 
 
-def resolve_scope(theme, scope_text):
-    """Like VS Code: per setting, the most specific matching rule wins; later rules win ties."""
+def resolve_probe(theme, scope_text):
+    """How VS Code colors a semantic token from its fallback scope (ColorThemeData.resolveScopes): per
+    setting, the most specific rule matching the scope wins; later rules win ties. No inheritance."""
     stack = scope_text.split()
     best = {}
     for index, rule in enumerate(theme['tokenColors']):
@@ -511,6 +517,158 @@ def resolve_scope(theme, scope_text):
     return result
 
 
+# How VS Code colors a TextMate token, ported from vscode-textmate (src/theme.ts and the scope stack in
+# src/grammar/grammar.ts). The rules go into a trie keyed by the dot-separated parts of their last scope; a
+# new node starts as a copy of its parent, so `keyword.control` keeps what `keyword` sets unless it sets it
+# itself. A token's scopes are applied from the outermost to the innermost: each takes the most specific
+# rule matching it (and its parent scopes), and keeps what the scopes around it set for anything that rule
+# leaves unset. So a scope without a rule of its own has the color of its enclosing scope.
+
+
+class _TrieRule:
+    """What the rules for one scope with one list of parent scopes set: (value, selector) or None each."""
+
+    def __init__(self, depth, parents, foreground=None, font_style=None):
+        self.depth = depth  # number of parts of the scope
+        self.parents = parents  # parent scopes, innermost first; None for the node's main rule
+        self.foreground = foreground
+        self.font_style = font_style
+
+    def clone(self):
+        return _TrieRule(self.depth, self.parents, self.foreground, self.font_style)
+
+    def overwrite(self, depth, foreground, font_style):
+        self.depth = depth
+        if foreground is not None:
+            self.foreground = foreground
+        if font_style is not None:
+            self.font_style = font_style
+
+
+def _cmp_specificity(a, b):
+    """Deeper scopes first, then longer parent scopes, then more parent scopes (ThemeTrieElement)."""
+    if a.depth != b.depth:
+        return b.depth - a.depth
+    pa, pb = a.parents or [], b.parents or []
+    i = j = 0
+    while True:
+        if i < len(pa) and pa[i] == '>':
+            i += 1
+        if j < len(pb) and pb[j] == '>':
+            j += 1
+        if i >= len(pa) or j >= len(pb):
+            break
+        if len(pb[j]) != len(pa[i]):
+            return len(pb[j]) - len(pa[i])
+        i += 1
+        j += 1
+    return len(pb) - len(pa)
+
+
+class _TrieNode:
+    def __init__(self, main, with_parents):
+        self.main = main
+        self.with_parents = with_parents
+        self.children = {}
+
+    def insert(self, depth, scope, parents, foreground, font_style):
+        if scope:
+            head, _, tail = scope.partition('.')
+            if head not in self.children:
+                self.children[head] = _TrieNode(self.main.clone(), [r.clone() for r in self.with_parents])
+            self.children[head].insert(depth + 1, tail, parents, foreground, font_style)
+        elif parents is None:
+            self.main.overwrite(depth, foreground, font_style)
+        else:
+            for rule in self.with_parents:
+                if rule.parents == parents:
+                    rule.overwrite(depth, foreground, font_style)
+                    return
+            self.with_parents.append(_TrieRule(
+                depth, parents, self.main.foreground if foreground is None else foreground,
+                self.main.font_style if font_style is None else font_style))
+
+    def match(self, scope):
+        head, _, tail = scope.partition('.')
+        if scope and head in self.children:
+            return self.children[head].match(tail)
+        return sorted([self.main] + self.with_parents, key=functools.cmp_to_key(_cmp_specificity))
+
+
+def _scope_matches(scope, pattern):
+    return scope == pattern or scope.startswith(pattern + '.')
+
+
+def _parents_match(ancestors, parents):
+    """Whether the enclosing scopes (outermost first) contain the parent scopes (innermost first)."""
+    k = len(ancestors) - 1
+    i = 0
+    while i < len(parents or []):
+        pattern, must_match = parents[i], False
+        if pattern == '>':  # child combinator: the next parent scope must enclose the scope directly
+            if i == len(parents) - 1:
+                return False
+            i += 1
+            pattern, must_match = parents[i], True
+        while k >= 0 and not _scope_matches(ancestors[k], pattern):
+            if must_match:
+                return False
+            k -= 1
+        if k < 0:
+            return False
+        k -= 1
+        i += 1
+    return True
+
+
+def _token_trie(theme):
+    """The rule trie of a theme (built once per theme view)."""
+    if '_trie' not in theme:
+        rules = []
+        for index, rule in enumerate(theme['tokenColors']):
+            settings = rule['settings']
+            foreground = settings.get('foreground')
+            font_style = settings.get('fontStyle')
+            for selector in rule['scope']:
+                parts = selector.split()
+                parents = parts[-2::-1] or None
+                rules.append((parts[-1], parents, index, selector,
+                              (norm_hex(foreground), selector) if isinstance(foreground, str) else None,
+                              (font_style, selector) if isinstance(font_style, str) else None))
+        # Sorted by scope, then by parent scopes (none first, then fewer first), then by position, so a
+        # parent scope's node exists before its children copy it and later rules overwrite earlier ones.
+        rules.sort(key=lambda r: (r[0], (0,) if r[1] is None else (1, len(r[1]), r[1]), r[2]))
+        root = _TrieNode(_TrieRule(0, None), [])
+        for scope, parents, _, _, foreground, font_style in rules:
+            root.insert(0, scope, parents, foreground, font_style)
+        theme['_trie'] = root
+    return theme['_trie']
+
+
+def resolve_scope(theme, scope_text):
+    """Like VS Code colors a token with this scope stack (outermost scope first, space separated)."""
+    stack = scope_text.split()
+    trie = _token_trie(theme)
+    settings = {}
+    for depth in range(1, len(stack) + 1):
+        rule = next((r for r in trie.match(stack[depth - 1]) if _parents_match(stack[:depth - 1], r.parents)), None)
+        if rule is None:
+            continue
+        for setting, value in (('foreground', rule.foreground), ('fontStyle', rule.font_style)):
+            if value is not None:
+                settings[setting] = value + (stack[depth - 1],)
+    if 'foreground' in settings:
+        color, selector, scope = settings['foreground']
+        result = {'foreground': color, 'rule': selector}
+        if scope != stack[-1]:
+            result['from'] = scope  # inherited from an enclosing scope
+    else:
+        result = {'foreground': resolve_key(theme, 'editor.foreground'), 'rule': '(none: editor.foreground)'}
+    if 'fontStyle' in settings:
+        result['fontStyle'] = settings['fontStyle'][0]
+    return result
+
+
 def resolve_semantic(data, theme, token):
     if token in theme['semanticTokenColors']:
         v = theme['semanticTokenColors'][token]
@@ -518,7 +676,7 @@ def resolve_semantic(data, theme, token):
     scopes = data['semanticMap'].get(token) or data['semanticMap'].get(token.split('.')[0])
     if not scopes:
         return {'foreground': None, 'via': 'no default mapping for ' + token}
-    result = resolve_scope(theme, scopes[0])
+    result = resolve_probe(theme, scopes[0])
     return {'foreground': result['foreground'], 'via': 'scope %s, rule %s' % (scopes[0], result['rule'])}
 
 
@@ -569,7 +727,8 @@ def main():
     g.add_argument('--variant', choices=sorted(VARIANTS), default='modern')
     g.add_argument('--theme', choices=('dark', 'light', 'both'), default='both')
     g.add_argument('--key', action='append', default=[], help='workbench color key, e.g. editor.background')
-    g.add_argument('--scope', action='append', default=[], help='TextMate scope; a stack is space separated')
+    g.add_argument('--scope', action='append', default=[],
+                   help='TextMate scope, or a scope stack with the outermost scope first (space separated)')
     g.add_argument('--semantic', action='append', default=[], help='semantic token type[.modifier]')
     g.add_argument('--blend', action='store_true', help='also give alpha colors blended onto --onto')
     g.add_argument('--onto', help='background to blend onto (default: editor.background of the theme)')
@@ -644,8 +803,9 @@ def main():
             print(describe(theme, key, resolve_key(theme, key), onto if args.blend else None))
         for scope in args.scope:
             r = resolve_scope(theme, scope)
-            print('%-45s %s%s   (rule: %s)' % ('scope ' + scope, r['foreground'],
-                                              ' ' + r['fontStyle'] if r.get('fontStyle') else '', r['rule']))
+            print('%-45s %s%s   (rule: %s%s)' % ('scope ' + scope, r['foreground'],
+                                                ' ' + r['fontStyle'] if r.get('fontStyle') else '', r['rule'],
+                                                ', inherited from ' + r['from'] if 'from' in r else ''))
         for token in args.semantic:
             r = resolve_semantic(data, theme, token)
             print('%-45s %s   (%s)' % ('semantic ' + token, r['foreground'], r['via']))

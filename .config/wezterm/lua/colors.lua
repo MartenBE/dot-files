@@ -15,7 +15,7 @@ local colors = {
 		background = "#1f1f1f", -- editor.background
 		cursor = "#cccccc", -- terminalCursor.foreground is unset in Dark Modern: VS Code falls back to terminal.foreground
 		selection = "#264f78", -- editor.selectionBackground
-		scrollbar_thumb = "#444444", -- scrollbarSlider.background, blended
+		scrollbar_thumb = "#434343", -- scrollbarSlider.background, blended onto the background
 		split = "#2b2b2b", -- panel.border
 		compose_cursor = "#ce9178",
 
@@ -33,9 +33,9 @@ local colors = {
 	light = {
 		foreground = "#3b3b3b",
 		background = "#ffffff",
-		cursor = "#005fb8", -- terminalCursor.foreground
+		cursor = "#3b3b3b", -- terminal.foreground, like in dark mode; deliberately not Light Modern's blue terminalCursor.foreground (#005fb8)
 		selection = "#add6ff",
-		scrollbar_thumb = "#bdbdbd",
+		scrollbar_thumb = "#c1c1c1",
 		split = "#e5e5e5",
 		compose_cursor = "#a31515",
 

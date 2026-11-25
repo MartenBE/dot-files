@@ -9,6 +9,13 @@ The goal is that the tool looks like it belongs to VS Code: the same backgrounds
 selection, git and syntax colors, in both the dark and the light variant, taken from VS Code's
 *current* sources instead of from memory.
 
+**Scope: terminal tools only.** This skill is for what runs in or makes up the terminal: terminal
+emulators, shells and prompts, multiplexers, pagers, TUIs, CLI programs and terminal editors. When
+the user asks broadly ("my CLI tools", "everything in my dotfiles"), leave GUI applications
+(screenshot tools, password managers, image editors, …) and the desktop environment (panel,
+compositor, desktop or GTK/Qt themes) alone, even when their config sits next to the others and
+contains colors; at most mention them as left out. Change such an app only when the user names it.
+
 ## 1. Get the real colors
 
 **Target: the latest Dark Modern / Light Modern on VS Code's `main` branch.** That is what this

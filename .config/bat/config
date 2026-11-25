@@ -3,8 +3,9 @@
 # Run `bat --list-themes` for a list of all available themes.
 # We had to add themes manually because of https://github.com/sharkdp/bat/issues/2986
 # Original (Dark only): https://github.com/vidann1/visual-studio-dark-plus.git
-# Light and Dark themes: https://github.com/vbasky/sublime-vscode-plus/tree/238f6558f65b5074b0ce55db783718968fe30ec3
 # --theme="Visual Studio Dark+"
+# Dark+ and Light+ are generated from VS Code's Dark Modern / Light Modern themes (see the `comment` in
+# each file), which replaced https://github.com/vbasky/sublime-vscode-plus/tree/238f6558f65b5074b0ce55db783718968fe30ec3 .
 # Don't forget to run `bat cache --build` after adding new themes to the
 # `~/.config/bat/themes` folder.
 
@@ -18,4 +19,6 @@
 
 # --style='-grid' # Waiting on https://github.com/sharkdp/bat/pull/3407.
 --wrap=never
---pager="ov --quit-if-one-screen --view-mode bat"
+
+# The pager is set with BAT_PAGER in ~/.config/bash/env.sh instead of `--pager`, so it can follow the
+# terminal's light/dark theme (`--pager` here would take precedence over BAT_PAGER).

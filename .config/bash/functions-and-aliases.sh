@@ -117,7 +117,7 @@ function gits() {
 }
 
 function hexyl() {
-    command hexyl --no-squeezing --character-table ascii "${@}" | ov --quit-if-one-screen
+    command hexyl --no-squeezing --character-table ascii "${@}" | ov --quit-if-one-screen --view-mode "general${OV_VIEW_MODE_SUFFIX}"
 }
 
 function hex_to_xterm() {
@@ -191,7 +191,7 @@ function md() {
     # 20 is the width of the sidebar in ov.
     local width=$(((100 - 20) * $(tput cols) / 100))
 
-    glow -s "${style_file}" -w "${width}" "${@}" | ov --view-mode glow --sidebar-mode sections
+    glow -s "${style_file}" -w "${width}" "${@}" | ov --view-mode "glow${OV_VIEW_MODE_SUFFIX}" --sidebar-mode sections
 }
 
 function mkcd() {
