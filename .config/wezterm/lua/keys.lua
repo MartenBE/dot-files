@@ -108,19 +108,19 @@ function M.apply_to_config(config)
 				wezterm.action.ActivateKeyTable(scroll_mode),
 			}),
 		},
-        {
+		{
 			key = "G",
 			mods = "LEADER|SHIFT",
 			action = wezterm.action.Multiple({
-				wezterm.action.ScrollToTop,
+				wezterm.action.ScrollToBottom,
 				wezterm.action.ActivateKeyTable(scroll_mode),
 			}),
 		},
-        {
+		{
 			key = "g",
 			mods = "LEADER",
 			action = wezterm.action.Multiple({
-				wezterm.action.ScrollToBottom,
+				wezterm.action.ScrollToTop,
 				wezterm.action.ActivateKeyTable(scroll_mode),
 			}),
 		},
