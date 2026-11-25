@@ -6,147 +6,94 @@
 
 local wezterm = require("wezterm")
 
--- Based on https://github.com/Mofiqul/vscode.nvim/blob/main/lua/vscode/colors.lua.
+-- VS Code "Dark Modern" / "Light Modern", matching vscode.nvim (~/git/personal/vscode.nvim):
+-- the terminal uses VS Code's integrated terminal colors (terminal.*), the tab bar the status bar
+-- colors that vscode.nvim's lualine theme uses.
 local colors = {
 	dark = {
-		vscFront = "#d4d4d4",
-		vscBack = "#1f1f1f",
+		foreground = "#cccccc", -- editor.foreground
+		background = "#1f1f1f", -- editor.background
+		cursor = "#cccccc", -- terminalCursor.foreground is unset in Dark Modern: VS Code falls back to terminal.foreground
+		selection = "#264f78", -- editor.selectionBackground
+		scrollbar_thumb = "#444444", -- scrollbarSlider.background, blended
+		split = "#2b2b2b", -- panel.border
+		compose_cursor = "#ce9178",
 
-		vscGray = "#808080",
-		vscViolet = "#646695",
-		vscBlue = "#569cd6",
-		vscAccentBlue = "#4fc1ff",
-		vscDarkBlue = "#223e55",
-		vscMediumBlue = "#18a2fe",
-		vscDisabledBlue = "#729db3",
-		vscLightBlue = "#9cdcfe",
-		vscGreen = "#6a9955",
-		vscBlueGreen = "#4ec9b0",
-		vscLightGreen = "#b5cea8",
-		vscRed = "#f44747",
-		vscOrange = "#ce9178",
-		vscLightRed = "#d16969",
-		vscYellowOrange = "#d7ba7d",
-		vscYellow = "#dcdcaa",
-		vscDarkYellow = "#ffd602",
-		vscPink = "#c586c0",
+		-- terminal.ansi*
+		ansi = { "#000000", "#cd3131", "#0dbc79", "#e5e510", "#2472c8", "#bc3fbc", "#11a8cd", "#e5e5e5" },
+		brights = { "#666666", "#f14c4c", "#23d18b", "#f5f543", "#3b8eea", "#d670d6", "#29b8db", "#e5e5e5" },
 
-		vscSplitDark = "#444444",
-		vscSplitThumb = "#424242",
-
-		vscSuggestion = "#6a6a6a",
-
-		vscCursorLight = "#aeafad",
-		vscSelection = "#264f78",
-
-		vscTabOutside = "#252526",
-		vscTabOther = "#2d2d2d",
-
-		vscLeftMid = "#373737",
-
-		vscUiBlue = "#084671",
+		tab_bar = "#181818", -- statusBar.background
+		tab_active_fg = "#ffffff",
+		tab_active_bg = "#0078d4", -- accent (statusBarItem.remoteBackground)
+		tab_inactive_fg = "#cccccc",
+		tab_inactive_bg = "#2b2b2b",
+		tab_hover_bg = "#2a2d2e", -- list.hoverBackground
 	},
 	light = {
-		vscFront = "#343434",
-		vscBack = "#ffffff",
+		foreground = "#3b3b3b",
+		background = "#ffffff",
+		cursor = "#005fb8", -- terminalCursor.foreground
+		selection = "#add6ff",
+		scrollbar_thumb = "#bdbdbd",
+		split = "#e5e5e5",
+		compose_cursor = "#a31515",
 
-		vscGray = "#000000",
-		vscViolet = "#000080",
-		vscBlue = "#0000ff",
-		vscAccentBlue = "#267f99",
-		vscDarkBlue = "#007acc",
-		vscMediumBlue = "#18a2fe",
-		vscDisabledBlue = "#729db3",
-		vscLightBlue = "#001080",
-		vscGreen = "#008000",
-		vscBlueGreen = "#16825d",
-		vscLightGreen = "#098658",
-		vscRed = "#ff0000",
-		vscOrange = "#c72e0f",
-		vscLightRed = "#a31515",
-		vscYellowOrange = "#800000",
-		vscYellow = "#795e26",
-		vscPink = "#af00db",
+		ansi = { "#000000", "#cd3131", "#107c10", "#949800", "#0451a5", "#bc05bc", "#0598bc", "#555555" },
+		brights = { "#666666", "#f14c4c", "#14ce14", "#b5ba00", "#3b8eea", "#d670d6", "#29b8db", "#a5a5a5" },
 
-		vscSplitDark = "#dddddd",
-		vscSplitThumb = "#dfdfdf",
-
-		vscSuggestion = "#868686",
-
-		vscCursorDark = "#6f6f6f",
-		vscSelection = "#add6ff",
-
-		vscTabOutside = "#e8e8e8",
-		vscTabOther = "#cecece",
-
-		vscLeftMid = "#e5e5e5",
-
-		vscUiBlue = "#084671",
+		tab_bar = "#f8f8f8",
+		tab_active_fg = "#ffffff",
+		tab_active_bg = "#005fb8",
+		tab_inactive_fg = "#3b3b3b",
+		tab_inactive_bg = "#e5e5e5",
+		tab_hover_bg = "#f2f2f2",
 	},
 }
 
-local SCHEMES = {
-	dark = {
+local function make_scheme(c)
+	return {
 		-- https://wezterm.org/config/appearance.html#color-scheme
 		colors = {
 			-- The default text color.
-			foreground = colors.dark.vscFront,
+			foreground = c.foreground,
 			-- The default background color.
-			background = colors.dark.vscBack,
+			background = c.background,
 
 			-- Overrides the cell background color when the current cell is
 			-- occupied by the cursor and the cursor style is set to Block.
-			cursor_bg = colors.dark.vscCursorLight,
+			cursor_bg = c.cursor,
 			-- Overrides the text color when the current cell is occupied by the
 			-- cursor.
-			cursor_fg = colors.dark.vscBack,
+			cursor_fg = c.background,
 			-- Specifies the border color of the cursor when the cursor style is
 			-- set to Block, or the color of the vertical or horizontal bar when
 			-- the cursor style is set to Bar or Underline.
-			cursor_border = colors.dark.vscCursorLight,
+			cursor_border = c.cursor,
 
 			-- The foreground color of selected text.
-			selection_fg = colors.dark.vscFront,
+			selection_fg = c.foreground,
 			-- The background color of selected text.
-			selection_bg = colors.dark.vscSelection,
+			selection_bg = c.selection,
 
 			-- The color of the scrollbar "thumb"; the portion that represents
 			-- the current viewport.
-			scrollbar_thumb = colors.dark.vscSplitThumb,
+			scrollbar_thumb = c.scrollbar_thumb,
 
 			-- The color of the split lines between panes.
-			split = colors.dark.vscSplitDark,
+			split = c.split,
 
-			ansi = {
-				colors.dark.vscBack, --  0 black
-				colors.dark.vscRed, --  1 red
-				colors.dark.vscGreen, --  2 green
-				colors.dark.vscYellowOrange, --  3 yellow
-				colors.dark.vscBlue, --  4 blue
-				colors.dark.vscViolet, --  5 magenta
-				colors.dark.vscBlueGreen, --  6 cyan
-				colors.dark.vscFront, --  7 white
-			},
-
-			brights = {
-				colors.dark.vscSuggestion, --  8 bright black
-				colors.dark.vscLightRed, --  9 bright red
-				colors.dark.vscLightGreen, -- 10 bright green
-				colors.dark.vscYellow, -- 11 bright yellow
-				colors.dark.vscLightBlue, -- 12 bright blue
-				colors.dark.vscPink, -- 13 bright magenta
-				colors.dark.vscBlueGreen, -- 14 bright cyan
-				"#ffffff", -- 15 bright white
-			},
+			ansi = c.ansi,
+			brights = c.brights,
 
 			-- When the IME, a dead key or a leader key are being processed and
 			-- are effectively holding input pending the result of input
 			-- composition, change the cursor to this color to give a visual cue
 			-- about the compose state.
-			compose_cursor = colors.dark.vscOrange,
+			compose_cursor = c.compose_cursor,
 
 			tab_bar = {
-				background = colors.dark.vscTabOutside,
+				background = c.tab_bar,
 				inactive_tab_hover = {
 					italic = false,
 					bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
@@ -162,71 +109,16 @@ local SCHEMES = {
 		-- Not part of `colors`: wezterm's TabBarColors has no `tab` field, and
 		-- the retro tab bar is drawn by `format-tab-title` anyway.
 		tabs = {
-			active = { fg = colors.dark.vscFront, bg = colors.dark.vscUiBlue },
-			inactive = { fg = colors.dark.vscFront, bg = colors.dark.vscTabOther },
-			inactive_hover = { fg = colors.dark.vscFront, bg = colors.dark.vscLeftMid },
+			active = { fg = c.tab_active_fg, bg = c.tab_active_bg },
+			inactive = { fg = c.tab_inactive_fg, bg = c.tab_inactive_bg },
+			inactive_hover = { fg = c.tab_inactive_fg, bg = c.tab_hover_bg },
 		},
-	},
-	light = {
-		colors = {
-			foreground = colors.light.vscFront,
-			background = colors.light.vscBack,
+	}
+end
 
-			cursor_bg = colors.light.vscCursorDark,
-			cursor_fg = colors.light.vscBack,
-			cursor_border = colors.light.vscCursorDark,
-
-			selection_fg = colors.light.vscFront,
-			selection_bg = colors.light.vscSelection,
-
-			scrollbar_thumb = colors.light.vscSplitThumb,
-
-			split = colors.light.vscSplitDark,
-
-			ansi = {
-                colors.light.vscFront, -- 0 black
-				colors.light.vscRed, -- 1 red
-				colors.light.vscGreen, -- 2 green
-				colors.light.vscYellowOrange, -- 3 yellow
-				colors.light.vscBlue, -- 4 blue
-				colors.light.vscViolet, -- 5 magenta
-				colors.light.vscBlueGreen, -- 6 cyan
-				colors.light.vscBack, -- 7 white
-			},
-
-			brights = {
-				colors.light.vscSuggestion, -- 8  bright black
-				colors.light.vscLightRed, -- 9  bright red
-				colors.light.vscLightGreen, -- 10 bright green
-				colors.light.vscYellow, -- 11 bright yellow
-				colors.light.vscLightBlue, -- 12 bright blue
-				colors.light.vscPink, -- 13 bright magenta
-				colors.light.vscBlueGreen, -- 14 bright cyan
-				"#ffffff", -- 15 bright white
-			},
-
-			compose_cursor = colors.light.vscOrange,
-
-			tab_bar = {
-				background = colors.light.vscTabOutside,
-				inactive_tab_hover = {
-					italic = false,
-					bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-					fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-				},
-				new_tab_hover = {
-					italic = false,
-					bg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-					fg_color = "#ff0000", -- Hack to make `italic = false` work. Overwritten by tabbar.lua.
-				},
-			},
-		},
-		tabs = {
-			active = { fg = colors.light.vscBack, bg = colors.light.vscUiBlue },
-			inactive = { fg = colors.light.vscFront, bg = colors.light.vscTabOther },
-			inactive_hover = { fg = colors.light.vscFront, bg = colors.light.vscLeftMid },
-		},
-	},
+local SCHEMES = {
+	dark = make_scheme(colors.dark),
+	light = make_scheme(colors.light),
 }
 
 local function scheme_for_appearance(appearance)
@@ -244,6 +136,24 @@ local function current_appearance()
 end
 
 --------------------------------------------------------------------------------
+
+-- Compares two color tables deeply, so a change to any color (not just the background) is noticed.
+local function same_colors(a, b)
+	if type(a) ~= "table" or type(b) ~= "table" then
+		return a == b
+	end
+	for key, value in pairs(a) do
+		if not same_colors(value, b[key]) then
+			return false
+		end
+	end
+	for key in pairs(b) do
+		if a[key] == nil then
+			return false
+		end
+	end
+	return true
+end
 
 local M = {}
 
@@ -264,7 +174,9 @@ function M.apply_to_config(config)
 		local overrides = window:get_config_overrides() or {}
 		local s = scheme_for_appearance(window:get_appearance())
 
-		if overrides.colors == nil or overrides.colors.background ~= s.colors.background then
+		-- Compare all colors: e.g. a changed tab bar color with an unchanged background must still apply.
+		-- Only set overrides when something differs, otherwise this event loops forever.
+		if not same_colors(overrides.colors, s.colors) then
 			overrides.colors = s.colors
 			window:set_config_overrides(overrides)
 		end

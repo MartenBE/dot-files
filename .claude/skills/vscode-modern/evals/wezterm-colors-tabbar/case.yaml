@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: wezterm-colors-tabbar
+expected_outcome: |
+  lua/colors.lua uses the current VS Code Dark Modern / Light Modern colors for the terminal (ANSI
+  colors from VS Code's terminal defaults, Modern text, background, cursor, selection) and for the
+  powerline tab bar (status bar / accent colors). The appearance switching still works, and open
+  windows pick up every changed color, not only a changed background. The config still loads.
+context:
+  scaffold_script: place-files.sh

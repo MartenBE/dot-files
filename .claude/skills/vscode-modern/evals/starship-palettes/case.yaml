@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: starship-palettes
+expected_outcome: |
+  Both palettes in starship.toml use the current VS Code Light Modern / Dark Modern status bar
+  colors: accent segment, inner segment, outer bar, git and warning/error colors. Palette names, the
+  `palette = ...` line and the module definitions are unchanged and starship still renders the prompt.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,84 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+$username\
+[ ](fg:prev_bg bg:b_color_background)\
+$git_branch\
+$git_status\
+$git_metrics\
+[ ](fg:prev_bg bg:c_color_background)\
+$directory\
+$status\
+[](fg:prev_bg bg:none)\
+$line_break\
+$character\
+"""
+
+add_newline = true
+
+# Switched by ~/.config/bash/colors.sh with `starship config palette vscode-light|vscode-dark`
+# when the desktop changes between light and dark.
+palette = "vscode-dark"
+
+[palettes.vscode-light]
+a_color_background = "#007acc"
+a_color_foreground = "#ffffff"
+b_color_background = "#e8e8e8"
+b_color_foreground = "#333333"
+c_color_background = "#f3f3f3"
+c_color_foreground = "#333333"
+error_background = "#f1dfde"
+error_foreground = "#333333"
+git_added = "#008000"
+git_deleted = "#cd3131"
+git_modified = "#795e26"
+hint = "#868686"
+warning = "#795e26"
+
+[palettes.vscode-dark]
+a_color_background = "#007acc"
+a_color_foreground = "#ffffff"
+b_color_background = "#2d2d2d"
+b_color_foreground = "#d4d4d4"
+c_color_background = "#252526"
+c_color_foreground = "#d4d4d4"
+error_background = "#5a1d1d"
+error_foreground = "#d4d4d4"
+git_added = "#6a9955"
+git_deleted = "#f44747"
+git_modified = "#dcdcaa"
+hint = "#6a6a6a"
+warning = "#dcdcaa"
+
+[username]
+show_always = true
+format = "[ $user ]($style)"
+style_user = "fg:a_color_foreground bg:a_color_background"
+
+[git_branch]
+format = "[$symbol$branch ]($style)"
+style = "fg:b_color_foreground bg:b_color_background"
+
+[git_status]
+format = "([\\($all_status$ahead_behind\\) ]($style))"
+style = "fg:git_modified bg:b_color_background"
+
+[git_metrics]
+disabled = false
+format = "([+$added ]($added_style))([-$deleted ]($deleted_style))"
+added_style = "fg:git_added bg:b_color_background"
+deleted_style = "fg:git_deleted bg:b_color_background"
+
+[directory]
+format = "[$path ]($style)([\\($read_only\\) ]($read_only_style))"
+style = "fg:c_color_foreground bg:c_color_background"
+read_only_style = "fg:warning bg:c_color_background"
+
+[status]
+disabled = false
+format = "[](fg:prev_bg bg:error_background)[ $status ]($style)"
+style = "fg:error_foreground bg:error_background"
+
+[character]
+success_symbol = "[ ➜ ](fg:a_color_foreground bg:a_color_background)"
+error_symbol = "[ ➜ ](fg:error_foreground bg:error_background)"

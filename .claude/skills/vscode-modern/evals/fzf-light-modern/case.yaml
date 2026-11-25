@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: fzf-light-modern
+expected_outcome: |
+  FZF_DEFAULT_OPTS in fzf.sh uses the current VS Code Light Modern quick open colors: Light Modern
+  text and background, the selected row like the quick open's focused item, match highlights like
+  VS Code's list highlight, accent-colored prompt/pointer/marker and a subtle border. The rest of
+  fzf.sh is unchanged and the file is valid shell.
+context:
+  scaffold_script: place-files.sh
