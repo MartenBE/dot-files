@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "defaultMode": "plan",
+    "deny": [
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(git reset*)",
+      "Read(//home/martijn/.ssh/**)",
+      "Read(//home/martijn/Nextcloud/keepass/**)"
+    ]
+  },
+  "theme": "custom:vscode-dark"
+}
