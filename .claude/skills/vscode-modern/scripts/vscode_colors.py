@@ -70,6 +70,7 @@ REGISTRY_FILES = [
     'src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts',  # editor.wordHighlight*
     'src/vs/editor/contrib/peekView/browser/peekView.ts',  # peekView*
     'src/vs/workbench/contrib/debug/browser/callStackEditorContribution.ts',  # editor.stackFrameHighlightBackground
+    'src/vs/workbench/contrib/chat/common/widget/chatColors.ts',  # chat.* (request bubbles, slash commands, ...)
 ]
 # Many more colors are registered elsewhere in src/vs/**/contrib; a key from such a file comes back as
 # "not found". Add its file here (search the repo for registerColor('<key>') to find it).

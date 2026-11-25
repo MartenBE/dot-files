@@ -135,6 +135,26 @@ __fzf_colors() {
     echo "${colors},gutter:-1"
 }
 
+### claude code ################################################################
+
+# Sets the theme of new Claude Code sessions to ~/.claude/themes/vscode-$1.json ($1 is light or dark).
+# Claude Code reads its theme when a session starts: a running session keeps its theme until /theme.
+# A theme picked with /theme other than these and the plain auto/dark/light is left alone.
+__claude_code_apply_theme() {
+    local settings="${HOME}/.claude/settings.json" theme="custom:vscode-${1}" current
+    if [ ! -f "${settings}" ] || ! command -v jq &> /dev/null; then
+        return 0
+    fi
+    current=$(jq --raw-output '.theme // "dark"' "${settings}" 2>/dev/null) || return 0
+    case "${current}" in
+        "${theme}") return 0 ;;
+        auto | dark | light | custom:vscode-dark | custom:vscode-light) ;;
+        *) return 0 ;;
+    esac
+    jq --arg theme "${theme}" '.theme = $theme' "${settings}" > "${settings}.tmp" \
+        && mv "${settings}.tmp" "${settings}"
+}
+
 ### completion #################################################################
 
 # Notes on the less obvious styles:
@@ -226,6 +246,7 @@ __flyline_sync_theme() {
             FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS} $(__fzf_colors LIGHT)"
             export EZA_COLORS FZF_DEFAULT_OPTS
             __export_pagers "-light" # See env.sh.
+            __claude_code_apply_theme light
         else
             TERMINAL_COLOR_THEME="dark"
             __flyline_apply_dark
@@ -236,6 +257,7 @@ __flyline_sync_theme() {
             FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS} $(__fzf_colors DARK)"
             export EZA_COLORS FZF_DEFAULT_OPTS
             __export_pagers "" # See env.sh.
+            __claude_code_apply_theme dark
         fi
     fi
     return "${status}"
