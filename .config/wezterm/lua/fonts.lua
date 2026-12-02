@@ -3,6 +3,7 @@ local wezterm = require("wezterm")
 local M = {}
 
 function M.apply_to_config(config)
+    config.font_size = 12.25
 	config.font = wezterm.font({
 		family = "Monaspace Neon",
 		stretch = "Normal",
