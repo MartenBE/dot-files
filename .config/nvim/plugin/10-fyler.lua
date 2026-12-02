@@ -4,10 +4,8 @@ require("fyler").setup({
     integrations = {
         icon = "nvim_web_devicons",
     },
-    views = {
-        finder = {
-            default_explorer = true,
-        },
+    kind_presets = {
+        split_left_most = { width = "10%" },
     },
     ui = {
         hidden_items = {
@@ -17,4 +15,7 @@ require("fyler").setup({
 })
 
 vim.keymap.set("n", "-", "<cmd>Fyler<cr>", { desc = "Open file explorer" })
-vim.keymap.set("n", "<leader>o", "<cmd>Fyler kind=floating<cr>", { desc = "Open file explorer (floating)" })
+vim.keymap.set("n", "<leader>-", "<cmd>Fyler kind=floating<cr>", { desc = "Open file explorer (floating)" })
+vim.keymap.set("n", "<leader>tt", function()
+    require("fyler").toggle({ kind = "split_left_most" })
+end)

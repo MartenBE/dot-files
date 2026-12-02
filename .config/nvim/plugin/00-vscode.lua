@@ -5,6 +5,7 @@ local vscode = require("vscode")
 
 vscode.setup({
     italic_comments = true,
+    italic_inlayhints = true,
     underline_links = true,
 })
 
