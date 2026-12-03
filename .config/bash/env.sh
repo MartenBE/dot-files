@@ -3,11 +3,11 @@
 export VISUAL="nvim"
 export EDITOR="${VISUAL}"
 
-# ov can't follow the terminal's light/dark theme by itself, so ~/.config/ov/config.yaml has a light
-# variant (`<view mode>-light`) of every view mode used here. colors.sh calls this again with "-light"
+# ov can't follow the terminal's light/dark theme by itself, so `~/.config/ov/config.yaml` has a light
+# variant (`<view mode>-light`) of every view mode used here. `colors.sh` calls this again with "-light"
 # or "" whenever the theme changes.
 __export_pagers() {
-    OV_VIEW_MODE_SUFFIX="${1:-}" # Also used by functions in functions-and-aliases.sh.
+    OV_VIEW_MODE_SUFFIX="${1:-}" # Also used by functions in `functions-and-aliases.sh`.
 
     export PAGER="ov --quit-if-one-screen --view-mode general${OV_VIEW_MODE_SUFFIX}"
     export BAT_PAGER="ov --quit-if-one-screen --view-mode bat${OV_VIEW_MODE_SUFFIX}"
@@ -16,8 +16,8 @@ __export_pagers() {
 }
 __export_pagers
 
-# OV uses 20% of the terminal width for the sidebar by default,
-# so we set MANWIDTH to 80% of the terminal width.
+# ov uses 20% of the terminal width for the sidebar by default,
+# so we set `MANWIDTH` to 80% of the terminal width.
 export MANWIDTH=$(( $(tput cols) * 80 / 100 ))
 
 # https://specifications.freedesktop.org/basedir/latest/

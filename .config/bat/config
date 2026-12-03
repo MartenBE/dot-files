@@ -18,7 +18,6 @@
 --italic-text=always
 
 # --style='-grid' # Waiting on https://github.com/sharkdp/bat/pull/3407.
---wrap=never
 
 # The pager is set with BAT_PAGER in ~/.config/bash/env.sh instead of `--pager`, so it can follow the
 # terminal's light/dark theme (`--pager` here would take precedence over BAT_PAGER).
