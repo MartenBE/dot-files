@@ -23,32 +23,9 @@ vim.keymap.set("n", "<leader>dl", dap.run_last, { desc = "Run last" })
 vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Inspect" })
 vim.keymap.set("n", "<leader>dk", dap.terminate, { desc = "Kill" })
 
--- vim.pack.add({ "https://github.com/rcarriga/nvim-dap-ui" })
-
--- local dapui = require("dapui")
--- dapui.setup()
---
--- dap.listeners.before.attach.dapui_config = function()
---     dapui.open()
--- end
---
--- dap.listeners.before.launch.dapui_config = function()
---     dapui.open()
--- end
---
--- dap.listeners.before.event_terminated.dapui_config = function()
---     dapui.close()
--- end
---
--- dap.listeners.before.event_exited.dapui_config = function()
---     dapui.close()
--- end
---
--- vim.keymap.set("n", "<leader>duu", dapui.open, { desc = "Open debugger UI" })
--- vim.keymap.set("n", "<leader>duc", dapui.close, { desc = "Close debugger UI" })
+vim.pack.add({ "https://github.com/igorlfs/nvim-dap-view" })
 
 vim.pack.add({ "https://github.com/theHamsta/nvim-dap-virtual-text" })
-
 require("nvim-dap-virtual-text").setup({})
 
 -- Rust ----------------------------------------------------------------

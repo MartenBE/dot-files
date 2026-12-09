@@ -56,45 +56,6 @@ function df() {
     dysk --units binary --bar-width 18 --cols mount_point+size+used+free+use+type+disk+filesystem --sort mount_point
 }
 
-function dig() {
-    local name="${1}"
-    shift
-
-    if [[ -z "${name}" ]]; then
-        echo "Usage: dig <name> [dig options]"
-        return 1
-    fi
-
-    local output
-    local type
-
-    local records=""
-    local servers=""
-
-    for type in "A" "AAAA"; do
-        output=$(command dig +noall +answer +identify "${@}" -q "${name}" -t "${type}")
-
-        records+=$(grep --invert-match '^;;' <<<"${output}")$'\n'
-        servers+=$(sed --quiet "s/^;; Received .* from /${type} records from /p" <<<"${output}")$'\n'
-    done
-
-    if [[ -z "${records//$'\n'/}" ]]; then
-        echo "No records found for ${name}"
-    else
-        column --table \
-            --table-columns NAME,TTL,CLASS,TYPE,DATA \
-            --table-columns-limit 5 \
-            --output-separator '    ' \
-            <<<"${records}"
-    fi
-
-    echo
-
-    column --table \
-        --table-columns-limit 2 \
-        --output-separator ' ' \
-        <<<"${servers}"
-}
 
 function du() {
     dua
