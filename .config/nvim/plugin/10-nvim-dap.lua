@@ -19,7 +19,7 @@ vim.keymap.set("n", "<leader>dl", dap.run_last, { desc = "Run last" })
 vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Inspect" })
 vim.keymap.set("n", "<leader>dk", dap.terminate, { desc = "Kill" })
 
-vim.pack.add({ src = "https://github.com/igorlfs/nvim-dap-view" })
+vim.pack.add({ "https://github.com/igorlfs/nvim-dap-view" })
 
 require("dap-view").setup({
     auto_toggle = true,
