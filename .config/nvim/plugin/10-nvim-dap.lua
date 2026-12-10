@@ -1,16 +1,12 @@
 vim.pack.add({ "https://github.com/mfussenegger/nvim-dap" })
 
-vim.api.nvim_set_hl(0, "DapBreakpoint", { link = "DiagnosticSignError" })
-vim.api.nvim_set_hl(0, "DapBreakpointCondition", { link = "DiagnosticSignWarn" })
-vim.api.nvim_set_hl(0, "DapBreakpointRejected", { link = "DiagnosticSignError" })
-vim.api.nvim_set_hl(0, "DapLogPoint", { link = "DiagnosticSignInfo" })
-vim.api.nvim_set_hl(0, "DapStopped", { link = "DiagnosticSignHint" })
-
-vim.fn.sign_define("DapBreakpoint", { text = " ", texthl = "DapBreakpoint" })
-vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "DapBreakpointCondition" })
-vim.fn.sign_define("DapBreakpointRejected", { text = "", texthl = "DapBreakpointRejected" })
-vim.fn.sign_define("DapLogPoint", { text = "", texthl = "DapLogPoint" })
-vim.fn.sign_define("DapStopped", { text = "󱋞 ", texthl = "DapStopped", linehl = "debugPC" })
+-- Use colorscheme-defined groups directly: custom highlight groups get cleared
+-- when the colorscheme reloads (auto-dark-mode switching 'background').
+vim.fn.sign_define("DapBreakpoint", { text = " ", texthl = "DiagnosticSignError" })
+vim.fn.sign_define("DapBreakpointCondition", { text = "", texthl = "DiagnosticSignWarn" })
+vim.fn.sign_define("DapBreakpointRejected", { text = "", texthl = "DiagnosticSignError" })
+vim.fn.sign_define("DapLogPoint", { text = "", texthl = "DiagnosticSignInfo" })
+vim.fn.sign_define("DapStopped", { text = "󱋞 ", texthl = "DiagnosticSignHint", linehl = "debugPC" })
 
 local dap = require("dap")
 
@@ -23,10 +19,20 @@ vim.keymap.set("n", "<leader>dl", dap.run_last, { desc = "Run last" })
 vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Inspect" })
 vim.keymap.set("n", "<leader>dk", dap.terminate, { desc = "Kill" })
 
-vim.pack.add({ "https://github.com/igorlfs/nvim-dap-view" })
+vim.pack.add({ src = "https://github.com/igorlfs/nvim-dap-view" })
 
-vim.pack.add({ "https://github.com/theHamsta/nvim-dap-virtual-text" })
-require("nvim-dap-virtual-text").setup({})
+require("dap-view").setup({
+    auto_toggle = true,
+    virtual_text = {
+        enabled = true,
+    },
+    winbar = {
+        controls = {
+            enabled = true,
+        },
+        default_section = "scopes",
+    },
+})
 
 -- Rust ----------------------------------------------------------------
 --

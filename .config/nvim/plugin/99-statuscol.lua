@@ -10,9 +10,13 @@ require("statuscol").setup({
             -- %s sign column for currently drawn line
             -- text = { "%s" },
 
-            -- Don't use `diagnostic/signs` as this is outdated: https://github.com/luukvbaal/statuscol.nvim/pull/171/.
             sign = {
-                namespace = { "diagnostic" },
+                namespace = {
+                    "diagnostic", -- Don't use `diagnostic/signs` as this is outdated: https://github.com/luukvbaal/statuscol.nvim/pull/171/.
+                },
+                name = {
+                    "Dap.*", -- nvim-dap places legacy signs (sign_place); statuscol matches those by name, not namespace.
+                },
             },
 
             click = "v:lua.ScSa",
