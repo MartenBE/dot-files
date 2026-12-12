@@ -179,6 +179,17 @@ local servers = {
     "ts_ls",
 }
 
+-- Run clippy instead of `cargo check` on save so clippy lints show up as diagnostics.
+-- Nothing is lost: clippy runs the same compiler pass as `cargo check` (all rustc errors and
+-- warnings still appear) and only adds its own lints on top.
+vim.lsp.config("rust_analyzer", {
+    settings = {
+        ["rust-analyzer"] = {
+            check = { command = "clippy" },
+        },
+    },
+})
+
 for _, server in ipairs(servers) do
     vim.lsp.enable(server)
 end
