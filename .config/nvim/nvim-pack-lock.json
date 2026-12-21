@@ -16,6 +16,10 @@
       "rev": "c5ebc0aa1cb0c7dc4509be834ca54f2c8364c11b",
       "src": "https://github.com/antonk52/filepaths_ls.nvim"
     },
+    "friendly-snippets": {
+      "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
+      "src": "https://github.com/rafamadriz/friendly-snippets"
+    },
     "fyler.nvim": {
       "rev": "4555d8d6c82d0105c664f815b465e9384c500470",
       "src": "https://github.com/A7Lavinraj/fyler.nvim"
@@ -39,6 +43,10 @@
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
+    "mini.snippets": {
+      "rev": "493cc4678488b6352b54fb722eda739014f65129",
+      "src": "https://github.com/nvim-mini/mini.snippets"
     },
     "nvim-colorizer.lua": {
       "rev": "72a05f62c52241bc7441c820eb53946f92b2e6a4",
@@ -81,11 +89,11 @@
       "src": "https://github.com/kylechui/nvim-surround"
     },
     "nvim-treesitter": {
-      "rev": "b706d642dd20d0922e7e92365dc73617f0fdb4ea",
+      "rev": "76b73e307f1f1f207780457cbdf94107dabbd01a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
-      "rev": "f3061339b8eaf9fda873600bc425b8d2d8502533",
+      "rev": "9606338fcfa98093a17146567ca1a7dfc06fa999",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
     "nvim-treesitter-textobjects": {
@@ -110,7 +118,7 @@
     },
     "vscode.nvim": {
       "rev": "6439ed89d0e10193f07e92268a321d7c6f6e93ee",
-      "src": "file:///home/martijn/git/personal/vscode.nvim"
+      "src": "https://github.com/Mofiqul/vscode.nvim"
     },
     "vscode.nvim-modern": {
       "rev": "38e3926c8c96ff95f36c619ac74f46651e86e6bd",

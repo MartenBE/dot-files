@@ -241,7 +241,6 @@ __flyline_sync_theme() {
             __flyline_apply_light
             starship config palette vscode-light
             export ATUIN_THEME__NAME="vscode-light" # See ~/.config/atuin/themes.
-            export DELTA_FEATURES="vscode-light"
             EZA_COLORS="${EZA_COLORS_WITHOUT_GIT}$(__eza_git_colors LIGHT)"
             FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS} $(__fzf_colors LIGHT)"
             export EZA_COLORS FZF_DEFAULT_OPTS
@@ -252,7 +251,6 @@ __flyline_sync_theme() {
             __flyline_apply_dark
             starship config palette vscode-dark
             export ATUIN_THEME__NAME="vscode-dark" # See ~/.config/atuin/themes.
-            export DELTA_FEATURES="vscode-dark"
             EZA_COLORS="${EZA_COLORS_WITHOUT_GIT}$(__eza_git_colors DARK)"
             FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS} $(__fzf_colors DARK)"
             export EZA_COLORS FZF_DEFAULT_OPTS

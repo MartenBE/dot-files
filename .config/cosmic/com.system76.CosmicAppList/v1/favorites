@@ -5,4 +5,5 @@
     "com.system76.CosmicSettings",
     "io.missioncenter.MissionCenter",
     "org.wezfurlong.wezterm",
+    "org.jellyfin.JellyfinDesktop",
 ]

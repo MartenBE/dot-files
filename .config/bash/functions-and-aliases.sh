@@ -37,7 +37,7 @@ function cd() {
 }
 
 function clean() {
-    ~/.nixos/scripts/clean.sh
+    ~/.nixos/scripts/clean.sh "$@"
 }
 
 function colors() {
@@ -212,7 +212,7 @@ function tree {
 }
 
 function update() {
-    ~/.nixos/scripts/update.sh
+    ~/.nixos/scripts/update.sh "$@"
 }
 
 function vi() {

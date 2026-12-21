@@ -10,11 +10,11 @@ gpgsign = false
 
 [delta]
 # https://github.com/dandavison/delta/discussions/2134
-# Theme-dependent options live in the `vscode-dark`/`vscode-light` features below,
-# because options in this section would override those of any feature.
+# Theme-dependent options live in the `[delta "dark"]`/`[delta "light"]` mode sections below (delta
+# 0.24+): delta detects the terminal's background and applies only the matching section, whose options
+# override those in this section. See https://dandavison.github.io/delta/custom-themes.html.
 # Colors from VS Code's Dark Modern / Light Modern themes (github.com/microsoft/vscode @ d0ba83679483,
 # 2026-11-25).
-features = vscode-dark
 file-added-label = "+ Added"
 file-copied-label = "+ Copied"
 file-modified-label = "~ Modified"
@@ -34,8 +34,7 @@ tabs = 4
 # Changed lines keep their syntax colors on diffEditor.insertedLineBackground / removedLineBackground,
 # changed characters get diffEditor.insertedTextBackground / removedTextBackground on top of that, all
 # blended onto editor.background, as in VS Code. Lines: editorIndentGuide.background1.
-[delta "vscode-dark"]
-dark = true
+[delta "dark"]
 syntax-theme = "Dark+"
 file-decoration-style = "#404040 ol ul"
 line-numbers-left-style = "#404040"
@@ -45,8 +44,7 @@ minus-emph-style = "syntax #701414"
 plus-style = "syntax #383e2a"
 plus-emph-style = "syntax #4c5a2a"
 
-[delta "vscode-light"]
-light = true
+[delta "light"]
 syntax-theme = "Light+"
 file-decoration-style = "#d3d3d3 ol ul"
 line-numbers-left-style = "#d3d3d3"
