@@ -48,6 +48,14 @@ function csv() {
     ov --quit-if-one-screen --view-mode csv "${1}"
 }
 
+function d() {
+    if [[ ! "$1" =~ ^[1-9][0-9]*$ ]]; then
+        echo "usage: d SIDES  (SIDES must be a positive whole number)" >&2
+        return 1
+    fi
+    shuf --head-count 1 --input-range "1-${1}"
+}
+
 function dd() {
     command dd status=progress "${@}"
 }
@@ -55,7 +63,6 @@ function dd() {
 function df() {
     dysk --units binary --bar-width 18 --cols mount_point+size+used+free+use+type+disk+filesystem --sort mount_point
 }
-
 
 function du() {
     dua
@@ -165,7 +172,7 @@ function ping() {
     command ping -t 88 "${@}"
 }
 
-pubip() {
+function pubip() {
     local ip
     local none="/"
 
@@ -180,6 +187,10 @@ pubip() {
         ip="${none}"
     fi
     echo "IPv6: ${ip}"
+}
+
+function py() {
+    python "${@}"
 }
 
 function up() {
