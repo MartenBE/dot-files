@@ -32,6 +32,9 @@
 
 # Reload using `exec bash`
 
+# Must be first as the files below use what it loads (e.g. `flyline`).
+source "${HOME}/.config/bash/imports.sh"
+
 source "${HOME}/.config/bash/env.sh"
 source "${HOME}/.config/bash/functions-and-aliases.sh"
 

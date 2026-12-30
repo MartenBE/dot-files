@@ -16,17 +16,18 @@ export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS_WITHOUT_COLORS}"
 # - cat **<Tab> # files and directories
 # - cd **<Tab> # directories
 
-FZF_FD_OPTS="--hidden --follow --exclude '.git'"
+FZF_FD_OPTS="--hidden --follow --exclude .git"
 # export FZF_DEFAULT_COMMAND= `| fzf` can also work on a list of strings that aren't files
 export FZF_CTRL_T_COMMAND="fd ${FZF_FD_OPTS}"
 export FZF_ALT_C_COMMAND="fd --type d ${FZF_FD_OPTS}"
 
 _fzf_compgen_path() {
-    fd ${=FZF_FD_OPTS} . "${1}"
+    # `${FZF_FD_OPTS}` unquoted on purpose so it is split into separate options.
+    fd ${FZF_FD_OPTS} . "${1}"
 }
 
 _fzf_compgen_dir() {
-    fd --type d ${=FZF_FD_OPTS} . "${1}"
+    fd --type d ${FZF_FD_OPTS} . "${1}"
 }
 
 export FZF_CTRL_R_OPTS="--no-sort"
